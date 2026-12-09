@@ -223,6 +223,20 @@ a.card{text-decoration:none}
 .ats-sec h4{margin:0 0 6px;font-size:16px}
 .ats-sec ul{margin:4px 0 10px;padding-left:20px}
 .ats-sec p{margin:6px 0}
+.bld-formgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}
+.bld-entry{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;background:var(--surface2)}
+.bld-entry .row{margin:8px 0 0}
+.bld-resume h2{margin:18px 0 8px}
+.bld-tpl-classic .bld-name{text-align:center}
+.bld-tpl-classic .bld-role,.bld-tpl-classic .bld-contact{text-align:center}
+.bld-tpl-classic h2{text-align:center;text-transform:uppercase;letter-spacing:.08em;font-size:17px;border-bottom:1px solid #999;padding-bottom:4px}
+.bld-tpl-modern .bld-name{color:#0f2040}
+.bld-tpl-modern h2{text-transform:uppercase;font-size:16px;color:#0f2040;border-bottom:2px solid #0f2040;padding-bottom:4px}
+.bld-tpl-compact{font-size:14px;line-height:1.45}
+.bld-tpl-compact .bld-name{font-size:22px}
+.bld-tpl-compact h2{font-size:15px;margin:12px 0 5px}
+.bld-tpl-compact p{margin:0 0 5px}
+.bld-tpl-compact li{margin-bottom:2px}
 </style>
 <script type="application/ld+json">
 {
@@ -309,7 +323,7 @@ a.card{text-decoration:none}
 <main class="wrap">
   <section class="section" id="tools">
     <h2>All tools</h2>
-    <p class="sub">15 free tools. No sign-up, no watermark. Tap any tool to open it below.</p>
+    <p class="sub">16 free tools. No sign-up, no watermark. Tap any tool to open it below.</p>
     <div class="grid" id="gridAll"></div>
   </section>
 
@@ -323,7 +337,7 @@ a.card{text-decoration:none}
 <details><summary>How do I delete a page?</summary><p>Tap the delete button on that page&#x27;s thumbnail, then export. The page is gone from the new PDF; your original file is untouched.</p></details>
 <details><summary>Is my PDF uploaded?</summary><p>No. Everything happens in your browser. Your file never leaves your device.</p></details>
 <h2>Related tools and guides</h2><ul><li><a href="/split-pdf/">Split PDF</a> — Split a PDF into single pages or page ranges free. Extract one page or a range, in your browser. No sign-up, no watermark.</li><li><a href="/watermark-pdf/">Watermark PDF</a> — Add a watermark to a PDF free. Stamp CONFIDENTIAL, DRAFT or your own text across every page — no sign-up, no upload, no watermark.</li><li><a href="/compress-pdf/">Compress PDF</a> — Compress a PDF to an exact size — 100KB, 200KB, 500KB or 1MB. Free, no sign-up, no upload. Perfect for job portals and visa forms.</li><li><a href="/guides/extract-pages-from-pdf/">Guide: How to Extract Pages from a PDF (One Page or a Range)</a></li><li><a href="/guides/split-pdf-into-separate-files/">Guide: How to Split a PDF Into Separate Files</a></li></ul>
-<p><a href="/guides/"><b>See all how-to guides &rarr;</b></a> &nbsp;·&nbsp; <a href="/#tools"><b>All 15 free tools &rarr;</b></a></p>
+<p><a href="/guides/"><b>See all how-to guides &rarr;</b></a> &nbsp;·&nbsp; <a href="/#tools"><b>All 16 free tools &rarr;</b></a></p>
 </div></section>
 <section class="section" style="padding-top:0">
     <div class="workspace" id="workspace">
@@ -351,7 +365,7 @@ a.card{text-decoration:none}
       <div class="info"><h3>Merge reports, forms and scans into one PDF</h3><p>Add your PDFs, drag them into order with the ↑ ↓ buttons, and download one combined file — handy for applications, invoices and assignments.</p><p><a href="/merge-pdf/" data-open-tool="merge"><b>Open Merge PDF →</b></a></p></div>
       <div class="info"><h3>Turn phone photos into a single PDF</h3><p>Select your JPG, PNG or WebP photos, set the page order, and export one clean PDF — no scanner or app install needed.</p><p><a href="/jpg-to-pdf/" data-open-tool="jpg2pdf"><b>Open JPG to PDF →</b></a></p></div>
       <div class="info"><h3>Convert a Word file to PDF — or a PDF back to Word</h3><p>Two free basic converters, right in your browser. Word to PDF keeps text, headings, lists, basic tables and images from your .docx file. PDF to Word extracts your PDF's text into an editable .docx — handy for editing a document you only have as a PDF.</p><p><a href="/word-to-pdf/" data-open-tool="word2pdf"><b>Open Word to PDF →</b></a> &nbsp;·&nbsp; <a href="/pdf-to-word/" data-open-tool="pdf2word"><b>Open PDF to Word →</b></a></p></div>
-      <div class="info"><h3>Check your CV before you apply</h3><p>Paste your resume and get an ATS score out of 100, the keywords you are missing from the job ad, and the top 5 fixes — or get a full section-by-section CV review with example wording.</p><p><a href="/ats-resume-checker/" data-open-tool="atscheck"><b>Open ATS Resume Checker →</b></a> &nbsp;·&nbsp; <a href="/cv-review/" data-open-tool="cvreview"><b>Open CV Review →</b></a></p></div>
+      <div class="info"><h3>Check your CV before you apply</h3><p>Paste your resume and get an ATS score out of 100, the keywords you are missing from the job ad, and the top 5 fixes — or get a full section-by-section CV review with example wording — or build a new ATS-friendly resume from scratch with the ATS Resume Builder.</p><p><a href="/ats-resume-checker/" data-open-tool="atscheck"><b>Open ATS Resume Checker →</b></a> &nbsp;·&nbsp; <a href="/cv-review/" data-open-tool="cvreview"><b>Open CV Review →</b></a> &nbsp;·&nbsp; <a href="/ats-resume-builder/" data-open-tool="atsbuilder"><b>Open ATS Resume Builder →</b></a></p></div>
       <div class="info"><h3>Remove the background from a product photo</h3><p>For product photos, logos and portraits on a plain backdrop: open Background Remover, adjust the Tolerance slider, and download a transparent PNG.</p><p><a href="/remove-background/" data-open-tool="bgremove"><b>Open Background Remover →</b></a></p></div>
     </div>
   </section>
@@ -360,13 +374,13 @@ a.card{text-decoration:none}
     <h2>Frequently asked questions</h2>
     <p class="sub"></p>
     <details><summary>Are my files really not uploaded?</summary><p>Correct. Every tool runs with JavaScript inside your browser tab. Your file is read from your device, processed in memory, and the result is downloaded back to you. You can even load this page, switch on airplane mode, and the tools still work.</p></details>
-    <details><summary>Is it really free? What is the catch?</summary><p>Yes — all 15 tools are free with no sign-up and no watermark. Because the tools run in your browser instead of on our servers, they cost us almost nothing to run, so there is no catch.</p></details>
+    <details><summary>Is it really free? What is the catch?</summary><p>Yes — all 16 tools are free with no sign-up and no watermark. Because the tools run in your browser instead of on our servers, they cost us almost nothing to run, so there is no catch.</p></details>
     <details><summary>How does “compress to 100 KB” work?</summary><p>Pick the target size and the tool re-renders your PDF's pages as optimised images, adjusting quality until the output is at or under your target. It works best for scanned and photo-heavy PDFs — exactly the files that portals and application forms reject for being too big. Text becomes part of the page image, so use “Balanced” quality when you still need crisp reading.</p></details>
     <details><summary>What file sizes can I use?</summary><p>For smooth browser processing, keep PDFs under about 50–100 MB. Very large files can run out of memory on phones. There is no artificial task limit — the limit is your own device.</p></details>
     <details><summary>Which tool should I use to reorder or delete pages?</summary><p>Use “Organize PDF”. It shows every page as a thumbnail — rotate, delete or move pages, then export a new PDF in your chosen order.</p></details>
     <details><summary>How does the free Background Remover work?</summary><p>It runs in your browser like every other tool here — free, with no sign-up and no upload. It detects the background colour from the corners of your image and removes the connected area of similar colour, feathering the edge, then gives you a transparent PNG. It works best on solid or near-solid backgrounds — product photos, logos, portraits on a plain backdrop. If too much or too little is removed, adjust the Tolerance slider and the preview updates.</p></details>
     <details><summary>How good are the free Word to PDF and PDF to Word converters?</summary><p>They are basic free versions that run in your browser. Word to PDF keeps your text, headings, lists, basic tables and images, but complex Word formatting — fancy fonts, headers and footers, page numbers, tracked changes — may not carry over exactly. PDF to Word extracts the text of your PDF into an editable Word (.docx) file, page by page; the original layout, columns and images are not preserved. For simple documents both work well; a formatting-perfect conversion needs a server-based converter.</p></details>
-    <details><summary>Are all 15 tools really free?</summary><p>Yes. Word to PDF, PDF to Word, ATS Resume Checker, CV Review, Merge, Compress, Split, JPG to PDF, PDF to JPG/PNG, Organize, Watermark, Image Compressor, Image Resizer, Image Converter and Background Remover are all free for everyone, with no account and no watermark on your downloads.</p></details>
+    <details><summary>Are all 16 tools really free?</summary><p>Yes. Word to PDF, PDF to Word, ATS Resume Checker, CV Review, ATS Resume Builder, Merge, Compress, Split, JPG to PDF, PDF to JPG/PNG, Organize, Watermark, Image Compressor, Image Resizer, Image Converter and Background Remover are all free for everyone, with no account and no watermark on your downloads.</p></details>
   </section>
 </main>
 </div><!-- /homeView -->
@@ -437,7 +451,7 @@ a.card{text-decoration:none}
       <h2>About PDF Hero Tools</h2>
       <p>PDF Hero Tools is a free set of PDF and image tools that run entirely in your browser. No sign-up. No uploads. No cost.</p>
       <h3>What you can do here</h3>
-      <p>All 15 tools are free, with no limits on how often you use them:</p>
+      <p>All 16 tools are free, with no limits on how often you use them:</p>
       <ul>
         <li><b>Merge PDF</b> — combine multiple PDF files into one.</li>
         <li><b>Compress PDF</b> — shrink a PDF to an exact size: 100 KB, 200 KB, 500 KB, or 1 MB.</li>
@@ -452,6 +466,9 @@ a.card{text-decoration:none}
         <li><b>Background Remover</b> — remove the background from a photo.</li>
         <li><b>Word to PDF</b> — convert a Word (.docx) file to PDF (basic free version: text, headings, lists, basic tables and images).</li>
         <li><b>PDF to Word</b> — extract a PDF's text into an editable Word (.docx) file (basic free version: text only, layout not preserved).</li>
+        <li><b>ATS Resume Checker</b> — score your resume against ATS rules, 0–100, with keyword matching against the job ad.</li>
+        <li><b>CV Review</b> — section-by-section CV feedback with example fixes.</li>
+        <li><b>ATS Resume Builder</b> — build a professional ATS-friendly resume from a form, with 3 clean templates and PDF &amp; Word download.</li>
       </ul>
       <h3>Why browser-based?</h3>
       <p>Most PDF tools upload your files to a server, process them there, and delete them later. We do it differently: everything happens in your browser, on your own device. That means:</p>
@@ -503,6 +520,7 @@ a.card{text-decoration:none}
       <li><a href="/pdf-to-word/" data-open-tool="pdf2word">PDF to Word</a></li>
       <li><a href="/ats-resume-checker/" data-open-tool="atscheck">ATS Resume Checker</a></li>
       <li><a href="/cv-review/" data-open-tool="cvreview">CV Review</a></li>
+      <li><a href="/ats-resume-builder/" data-open-tool="atsbuilder">ATS Resume Builder</a></li>
       <li><a href="/merge-pdf/" data-open-tool="merge">Merge PDF</a></li>
       <li><a href="/compress-pdf/" data-open-tool="compress">Compress PDF</a></li>
       <li><a href="/jpg-to-pdf/" data-open-tool="jpg2pdf">JPG to PDF</a></li>
@@ -538,12 +556,13 @@ function baseName(f){ return f.name.replace(/\.[^.]+$/,""); }
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
 /* ---------- Tool registry & cards ---------- */
-const TOOL_SLUGS = {"word2pdf": "word-to-pdf", "pdf2word": "pdf-to-word", "merge": "merge-pdf", "compress": "compress-pdf", "jpg2pdf": "jpg-to-pdf", "pdf2img": "pdf-to-jpg", "split": "split-pdf", "organize": "organize-pdf", "watermark": "watermark-pdf", "imgcompress": "compress-image", "imgresize": "resize-image", "imgconvert": "convert-image", "bgremove": "remove-background", "atscheck": "ats-resume-checker", "cvreview": "cv-review"};
+const TOOL_SLUGS = {"word2pdf": "word-to-pdf", "pdf2word": "pdf-to-word", "merge": "merge-pdf", "compress": "compress-pdf", "jpg2pdf": "jpg-to-pdf", "pdf2img": "pdf-to-jpg", "split": "split-pdf", "organize": "organize-pdf", "watermark": "watermark-pdf", "imgcompress": "compress-image", "imgresize": "resize-image", "imgconvert": "convert-image", "bgremove": "remove-background", "atscheck": "ats-resume-checker", "cvreview": "cv-review", "atsbuilder": "ats-resume-builder"};
 const TOOLS = [
  {id:"word2pdf", name:"Word to PDF", desc:"Convert a Word (.docx) file to PDF — free basic version, in your browser.", icon:"M6 3h9l4 4v14H6zM15 3v4h4M9 12h6M9 16h6", tag:"New · Free basic"},
  {id:"pdf2word", name:"PDF to Word", desc:"Turn a PDF into an editable Word (.docx) file — free basic version, text only.", icon:"M6 3h9l4 4v14H6zM15 3v4h4M9 13l1.5 4L12 14l1.5 3L15 13", tag:"New · Free basic"},
  {id:"atscheck", name:"ATS Resume Checker", desc:"Score your resume against ATS rules — 0–100, keyword match and the top 5 fixes. Free, in your browser.", icon:"M5 3h14v18H5zM9 8h6M9 12h6M9 16h4", tag:"New · Free"},
  {id:"cvreview", name:"CV Review", desc:"Section-by-section CV feedback with example fixes — free, in your browser.", icon:"M4 5h16v14H4zM8 9h8M8 13h8", tag:"New · Free"},
+ {id:"atsbuilder", name:"ATS Resume Builder", desc:"Build a professional ATS-friendly resume from a form — 3 clean templates, PDF & Word download. Free, in your browser.", icon:"M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z", tag:"New · Free"},
  {id:"merge", name:"Merge PDF", desc:"Combine multiple PDFs into one, in your order.", icon:"M4 7h13M4 12h13M4 17h9", tag:"Most popular"},
  {id:"compress", name:"Compress PDF", desc:"Shrink a PDF — or hit an exact size: 100 KB, 200 KB, 500 KB, 1 MB.", icon:"M12 3v10m0 0l-4-4m4 4l4-4M4 19h16", tag:"Exact-size"},
  {id:"jpg2pdf", name:"JPG to PDF", desc:"Turn JPG, PNG or WebP images into one clean PDF.", icon:"M5 4h14v16H5zM9 14l2-3 2 2 2-3 2 4", tag:"High demand"},
@@ -556,7 +575,7 @@ const TOOLS = [
  {id:"imgconvert", name:"Image Converter", desc:"Convert between JPG, PNG and WebP in one click.", icon:"M4 8h13m0 0l-3-3m3 3l-3 3l-3M20 16H7m0 0l3 3m-3-3l3-3", tag:"Images"},
  {id:"bgremove", name:"Background Remover", desc:"Remove a solid background and download a transparent PNG. Free, in your browser.", icon:"M4 4h6v6H4zM14 14h6v6h-6zM14 4l6 6M20 4l-6 6M4 20l5-5", tag:"New · Free"}
 ];
-/* All 15 tools render exactly once, in TOOLS order — Word to PDF and PDF to Word first. */
+/* All 16 tools render exactly once, in TOOLS order — Word to PDF and PDF to Word first. */
 function makeCard(t){
   const b=document.createElement("a"); b.className="card"; b.dataset.id=t.id;
   b.href="/"+(TOOL_SLUGS[t.id]||t.id)+"/";
@@ -1582,6 +1601,294 @@ panel("cvreview", dropHTML("in-cv",".pdf,.docx,.txt,application/pdf,application/
  '<div id="cvResult"></div>');
 wireDrop("in-cv");
 $("#go-cv").onclick = ()=>runAtsAnalysis($("#in-cv").files[0]||null, $("#cvPaste").value, $("#cvJd").value, $("#st-cvreview"), $("#cvResult"), "cv");
+
+/* ================= ATS RESUME BUILDER ================= */
+/* 100% client-side: the visitor fills a form, picks one of three plain
+   ATS-safe templates (single column, standard headings, normal fonts — no
+   tables, columns, graphics, photos or icons), and downloads a PDF
+   (html2canvas + jsPDF, same as Word to PDF) or a real .docx (docx lib,
+   same as PDF to Word). The built resume can be scored with the shared
+   analyzeResume engine — build → check in one flow. Nothing is uploaded. */
+let bldTpl = "classic";
+const BLD_TPL_DESC = {
+  classic: "Classic — centred name, traditional headings. The look recruiters expect.",
+  modern: "Modern — bold navy headings with a thin accent line. Clean and current.",
+  compact: "Compact — tighter spacing, more on one page. Best if you have 5+ years of experience."
+};
+panel("atsbuilder",
+ '<p style="color:var(--muted);font-size:14px">Fill in the form and your professional resume builds itself below — in one of three ATS-safe templates. Everything runs in your browser: your details never leave your device.</p>'+
+ '<p style="color:var(--muted);font-size:13px"><b>Why the templates look plain:</b> ATS software fails on fancy designs — columns, tables, graphics, photos and icons. These three templates are deliberately plain (single column, standard headings, normal fonts) because that is what an ATS can actually read.</p>'+
+ '<h4 style="margin:16px 0 6px">1. Choose a template</h4>'+
+ '<div class="chips" id="bldTpls"><span class="chip sel" data-tpl="classic">Classic</span><span class="chip" data-tpl="modern">Modern</span><span class="chip" data-tpl="compact">Compact</span></div>'+
+ '<p id="bldTplDesc" style="color:var(--muted);font-size:13px;margin:8px 0 0">Classic — centred name, traditional headings. The look recruiters expect.</p>'+
+ '<h4 style="margin:16px 0 6px">2. Your details</h4>'+
+ '<div id="bldForm">'+
+ '<div class="bld-formgrid">'+
+ '<label class="fld">Full name<input type="text" id="bldName" value="Ayesha Khan"></label>'+
+ '<label class="fld">Job title<input type="text" id="bldTitle" value="Customer Service Representative"></label>'+
+ '<label class="fld">Email<input type="text" id="bldEmail" value="ayesha.khan@email.com"></label>'+
+ '<label class="fld">Phone<input type="text" id="bldPhone" value="+92 300 1234567"></label>'+
+ '<label class="fld">LinkedIn<input type="text" id="bldLinked" value="linkedin.com/in/ayeshakhan"></label>'+
+ '<label class="fld">Location (City, Country)<input type="text" id="bldLoc" value="Lahore, Pakistan"></label>'+
+ '</div>'+
+ '<p style="color:var(--muted);font-size:13px;margin:14px 0 0"><b>Professional summary</b> — 3–4 lines: who you are, how many years, your strongest result.</p>'+
+ '<textarea id="bldSummary" class="ats-ta" rows="3">Customer-focused service representative with 3 years of experience helping customers by phone and email. Known for resolving complaints quickly and keeping customers happy.</textarea>'+
+ '<h4 style="margin:16px 0 6px">Work experience</h4>'+
+ '<div id="bldJobs"></div>'+
+ '<div class="row"><button class="btn ghost" id="bldAddJob" type="button">+ Add another job</button></div>'+
+ '<h4 style="margin:16px 0 6px">Education</h4>'+
+ '<div id="bldEdus"></div>'+
+ '<div class="row"><button class="btn ghost" id="bldAddEdu" type="button">+ Add education</button></div>'+
+ '<p style="color:var(--muted);font-size:13px;margin:14px 0 0"><b>Skills</b> — separated by commas.</p>'+
+ '<input type="text" id="bldSkills" value="Customer Service, Communication, Problem Solving, MS Excel, CRM, Teamwork">'+
+ '<p style="color:var(--muted);font-size:13px;margin:14px 0 0"><b>Certifications</b> (optional) — one per line.</p>'+
+ '<textarea id="bldCerts" class="ats-ta" rows="2">Customer Service Excellence Certificate, 2023</textarea>'+
+ '<p style="color:var(--muted);font-size:13px;margin:14px 0 0"><b>Job description</b> (optional — for keyword matching and the ATS score).</p>'+
+ '<textarea id="bldJd" class="ats-ta" rows="3" placeholder="Paste the job ad here (optional)…"></textarea>'+
+ '</div>'+
+ '<div id="bldHints" style="margin-top:12px"></div>'+
+ '<div class="row"><button class="btn" id="bldPdf">Download PDF</button><button class="btn secondary" id="bldDocx">Download Word (.docx)</button><button class="btn secondary" id="bldScore">Check my ATS score</button></div>'+
+ '<div id="bldScoreResult"></div>'+
+ '<h4 style="margin:20px 0 6px">Live preview — exactly what you will download</h4>'+
+ '<div class="docwrap" id="bldWrap"><div class="docpage" id="bldPage"></div></div>'+
+ '<p style="color:var(--muted);font-size:13px;margin-top:14px">Your resume never leaves your device — built entirely in your browser. This tool does not write your content with AI: you write your own words, and it gives you the structure, wording tips and the score. Want a human expert to polish it? <a href="#contact"><b>Contact us →</b></a></p>');
+
+function bldJobHTML(){
+  return '<div class="bld-entry" data-kind="job">'+
+  '<div class="bld-formgrid">'+
+  '<label class="fld">Job title<input type="text" class="bld-job-title"></label>'+
+  '<label class="fld">Company<input type="text" class="bld-job-co"></label>'+
+  '<label class="fld">Dates (e.g. Jan 2022 – Present)<input type="text" class="bld-job-dates"></label>'+
+  '</div>'+
+  '<p style="color:var(--muted);font-size:13px;margin:10px 0 0"><b>Bullet points</b> — one per line. Start each with a strong verb (Led, Delivered, Improved…) and add a number where you can.</p>'+
+  '<textarea class="ats-ta bld-job-bullets" rows="3"></textarea>'+
+  '<div class="row" style="margin:8px 0 0"><button class="mini bld-del" type="button">Remove this job</button></div>'+
+  '</div>';
+}
+function bldEduHTML(){
+  return '<div class="bld-entry" data-kind="edu">'+
+  '<div class="bld-formgrid">'+
+  '<label class="fld">Degree / qualification<input type="text" class="bld-edu-degree"></label>'+
+  '<label class="fld">Institution<input type="text" class="bld-edu-inst"></label>'+
+  '<label class="fld">Year<input type="text" class="bld-edu-year"></label>'+
+  '</div>'+
+  '<div class="row" style="margin:8px 0 0"><button class="mini bld-del" type="button">Remove</button></div>'+
+  '</div>';
+}
+function bldCollect(){
+  const v = id => (document.getElementById(id).value || "").trim();
+  const jobs = [];
+  document.querySelectorAll("#bldJobs .bld-entry").forEach(function(el){
+    const q = s => (el.querySelector(s).value || "").trim();
+    const bullets = q(".bld-job-bullets").split("\n").map(function(b){ return b.trim(); }).filter(Boolean);
+    if(q(".bld-job-title") || q(".bld-job-co") || bullets.length)
+      jobs.push({title: q(".bld-job-title"), co: q(".bld-job-co"), dates: q(".bld-job-dates"), bullets: bullets});
+  });
+  const edus = [];
+  document.querySelectorAll("#bldEdus .bld-entry").forEach(function(el){
+    const q = s => (el.querySelector(s).value || "").trim();
+    if(q(".bld-edu-degree") || q(".bld-edu-inst"))
+      edus.push({degree: q(".bld-edu-degree"), inst: q(".bld-edu-inst"), year: q(".bld-edu-year")});
+  });
+  return {name: v("bldName"), title: v("bldTitle"), email: v("bldEmail"), phone: v("bldPhone"),
+    linked: v("bldLinked"), loc: v("bldLoc"), summary: v("bldSummary"), jobs: jobs, edus: edus,
+    skills: v("bldSkills"),
+    certs: v("bldCerts").split("\n").map(function(c){ return c.trim(); }).filter(Boolean),
+    jd: v("bldJd")};
+}
+/* Plain-text version of the built resume — the same text the ATS checker
+   reads, so the score matches what a real ATS would see. */
+function bldResumeText(d){
+  const L = [];
+  if(d.name) L.push(d.name);
+  if(d.title) L.push(d.title);
+  const contact = [d.loc, d.phone, d.email, d.linked].filter(Boolean).join(" · ");
+  if(contact) L.push(contact);
+  L.push("");
+  if(d.summary){ L.push("SUMMARY"); L.push(d.summary); L.push(""); }
+  if(d.jobs.length){
+    L.push("EXPERIENCE");
+    d.jobs.forEach(function(j){
+      L.push([j.title, j.co, j.dates].filter(Boolean).join(" - "));
+      j.bullets.forEach(function(b){ L.push("- " + b); });
+    });
+    L.push("");
+  }
+  if(d.edus.length){
+    L.push("EDUCATION");
+    d.edus.forEach(function(e){ L.push([e.degree, e.inst, e.year].filter(Boolean).join(", ")); });
+    L.push("");
+  }
+  if(d.skills){ L.push("SKILLS"); L.push(d.skills); L.push(""); }
+  if(d.certs.length){ L.push("CERTIFICATIONS"); d.certs.forEach(function(c){ L.push("- " + c); }); }
+  return L.join("\n");
+}
+function bldPreviewHTML(d, tpl){
+  const h = [];
+  h.push('<div class="bld-resume bld-tpl-' + tpl + '">');
+  if(d.name) h.push('<h1 class="bld-name">' + esc(d.name) + '</h1>');
+  if(d.title) h.push('<p class="bld-role">' + esc(d.title) + '</p>');
+  const contact = [d.loc, d.phone, d.email, d.linked].filter(Boolean).join(" · ");
+  if(contact) h.push('<p class="bld-contact">' + esc(contact) + '</p>');
+  if(d.summary) h.push('<h2>Summary</h2><p>' + esc(d.summary) + '</p>');
+  if(d.jobs.length){
+    h.push('<h2>Experience</h2>');
+    d.jobs.forEach(function(j){
+      h.push('<p class="bld-jobhead"><b>' + esc(j.title) + '</b>' + (j.co ? ' — ' + esc(j.co) : '') + (j.dates ? ', ' + esc(j.dates) : '') + '</p>');
+      if(j.bullets.length) h.push('<ul>' + j.bullets.map(function(b){ return '<li>' + esc(b) + '</li>'; }).join("") + '</ul>');
+    });
+  }
+  if(d.edus.length){
+    h.push('<h2>Education</h2>');
+    d.edus.forEach(function(e){ h.push('<p>' + [e.degree, e.inst, e.year].filter(Boolean).map(esc).join(", ") + '</p>'); });
+  }
+  if(d.skills) h.push('<h2>Skills</h2><p>' + esc(d.skills) + '</p>');
+  if(d.certs.length) h.push('<h2>Certifications</h2><ul>' + d.certs.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>');
+  if(!d.name && !d.title && !d.summary && !d.jobs.length && !d.edus.length && !d.skills)
+    h.push('<p style="color:var(--muted)">Fill in the form above — your resume preview appears here.</p>');
+  h.push('</div>');
+  return h.join("");
+}
+/* Action-verb hints: flag bullets that start with a weak phrase, or with a
+   word that is not a strong verb — using the same verb lists as the checker. */
+function bldVerbHints(d){
+  const tips = [];
+  d.jobs.forEach(function(j){
+    j.bullets.forEach(function(b){
+      const low = b.toLowerCase().trim();
+      const weak = ATS_WEAK.find(function(w){ return low.indexOf(w) === 0; });
+      const short = b.length > 40 ? b.slice(0, 40) + '…' : b;
+      if(weak){ tips.push('"' + short + '" starts with "' + weak + '" — try Led, Delivered, Improved, Increased or Streamlined instead.'); return; }
+      const first = low.split(/[^a-z]+/)[0];
+      if(first && ATS_VERBS.indexOf(first) === -1 && !/^\d/.test(low))
+        tips.push('"' + short + '" starts with "' + first + '" — a strong verb (Led, Built, Cut, Grew…) makes the bullet hit harder.');
+    });
+  });
+  if(!tips.length) return "";
+  return '<p style="margin:0 0 6px"><b>Wording tips</b> — ' + tips.length + ' bullet' + (tips.length > 1 ? 's' : '') + ' could start stronger:</p><ul style="margin:0;padding-left:20px">' +
+    tips.slice(0, 3).map(function(t){ return '<li style="font-size:13px;color:var(--muted)">' + esc(t) + '</li>'; }).join("") + '</ul>';
+}
+function bldRender(){
+  const d = bldCollect();
+  document.getElementById("bldPage").innerHTML = bldPreviewHTML(d, bldTpl);
+  document.getElementById("bldTplDesc").textContent = BLD_TPL_DESC[bldTpl];
+  document.getElementById("bldHints").innerHTML = bldVerbHints(d);
+}
+function bldFileName(d, ext){
+  return (d.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "resume") + ext;
+}
+async function bldDownloadPDF(){
+  const st = document.getElementById("st-atsbuilder"), d = bldCollect();
+  if(!d.name){ status(st, "Add at least your name first.", "err"); return; }
+  if(!window.html2canvas || !window.jspdf){ status(st, "PDF libraries are still loading — try again in a few seconds.", "err"); return; }
+  try{
+    status(st, "Building your PDF…", "work");
+    const el = document.getElementById("bldPage");
+    const canvas = await html2canvas(el, {scale: 2, useCORS: true, backgroundColor: "#ffffff", logging: false});
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({unit: "pt", format: "a4", orientation: "portrait"});
+    const pageW = 595.28, pageH = 841.89;
+    const sliceH = Math.floor(canvas.width * pageH / pageW);
+    let rendered = 0, pageNo = 0;
+    while(rendered < canvas.height){
+      const h = Math.min(sliceH, canvas.height - rendered);
+      const pc = document.createElement("canvas"); pc.width = canvas.width; pc.height = h;
+      const pctx = pc.getContext("2d"); pctx.fillStyle = "#fff"; pctx.fillRect(0, 0, pc.width, pc.height);
+      pctx.drawImage(canvas, 0, rendered, canvas.width, h, 0, 0, canvas.width, h);
+      if(pageNo > 0) pdf.addPage();
+      pdf.addImage(pc.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, pageW, h * pageW / canvas.width);
+      rendered += h; pageNo++;
+    }
+    const fname = bldFileName(d, ".pdf");
+    pdf.save(fname);
+    status(st, "Done — <b>" + esc(fname) + "</b> downloaded (" + pageNo + " page" + (pageNo > 1 ? "s" : "") + ").", "ok");
+  }catch(e){ status(st, "Could not build the PDF. Try a shorter resume, or refresh the page and try again.", "err"); }
+}
+async function bldDownloadDocx(){
+  const st = document.getElementById("st-atsbuilder"), d = bldCollect();
+  if(!d.name){ status(st, "Add at least your name first.", "err"); return; }
+  if(!window.docx){ status(st, "The Word writer is still loading — check your connection and try again in a few seconds.", "err"); return; }
+  try{
+    const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType } = window.docx;
+    const align = bldTpl === "classic" ? AlignmentType.CENTER : AlignmentType.LEFT;
+    const children = [];
+    const para = (text, bold, size) => new Paragraph({children: [new TextRun({text: text, bold: !!bold, size: size || 22})]});
+    const heading = t => new Paragraph({heading: HeadingLevel.HEADING_2, spacing: {before: 280, after: 80}, children: [new TextRun({text: t, bold: true, size: 26})]});
+    children.push(new Paragraph({alignment: align, children: [new TextRun({text: d.name, bold: true, size: 56})]}));
+    if(d.title) children.push(new Paragraph({alignment: align, children: [new TextRun({text: d.title, size: 26, color: "444444"})]}));
+    const contact = [d.loc, d.phone, d.email, d.linked].filter(Boolean).join("  |  ");
+    if(contact) children.push(new Paragraph({alignment: align, children: [new TextRun({text: contact, size: 20, color: "555555"})]}));
+    if(d.summary){ children.push(heading("SUMMARY")); children.push(para(d.summary)); }
+    if(d.jobs.length){
+      children.push(heading("EXPERIENCE"));
+      d.jobs.forEach(function(j){
+        children.push(new Paragraph({spacing: {before: 120, after: 40}, children: [new TextRun({text: [j.title, j.co, j.dates].filter(Boolean).join(" - "), bold: true, size: 22})]}));
+        j.bullets.forEach(function(b){ children.push(new Paragraph({bullet: {level: 0}, children: [new TextRun({text: b, size: 22})]})); });
+      });
+    }
+    if(d.edus.length){
+      children.push(heading("EDUCATION"));
+      d.edus.forEach(function(e){ children.push(para([e.degree, e.inst, e.year].filter(Boolean).join(", "))); });
+    }
+    if(d.skills){ children.push(heading("SKILLS")); children.push(para(d.skills)); }
+    if(d.certs.length){
+      children.push(heading("CERTIFICATIONS"));
+      d.certs.forEach(function(c){ children.push(new Paragraph({bullet: {level: 0}, children: [new TextRun({text: c, size: 22})]})); });
+    }
+    const doc = new Document({sections: [{properties: {page: {margin: {top: 720, bottom: 720, left: 720, right: 720}}}, children: children}]});
+    const blob = await Packer.toBlob(doc);
+    const fname = bldFileName(d, ".docx");
+    download(blob, fname);
+    status(st, "Done — <b>" + esc(fname) + "</b> downloaded as a real Word document (single column, standard headings).", "ok");
+  }catch(e){ status(st, "Could not build the Word file. Try again in a few seconds.", "err"); }
+}
+function bldCheckScore(){
+  const st = document.getElementById("st-atsbuilder"), d = bldCollect();
+  if(!d.name && !d.summary && !d.jobs.length){ status(st, "Fill in at least your name and one job first — there is nothing to score yet.", "err"); return; }
+  const a = analyzeResume(bldResumeText(d), d.jd || "");
+  document.getElementById("bldScoreResult").innerHTML = atsScoreHTML(a) +
+    '<p style="color:var(--muted);font-size:13px">This is the same automated rule-based check as the ATS Resume Checker — not a human recruiter and not a real ATS. Fix the items above, then download your resume again.</p>';
+  status(st, "Your built resume scores " + a.score + " / 100 (" + a.grade + "). See the breakdown below.", "ok");
+}
+/* Sample entries so the preview is alive on first open. */
+(function(){
+  const jobs = document.getElementById("bldJobs");
+  jobs.innerHTML = bldJobHTML();
+  jobs.querySelector(".bld-job-title").value = "Customer Service Representative";
+  jobs.querySelector(".bld-job-co").value = "ABC Pvt Ltd";
+  jobs.querySelector(".bld-job-dates").value = "Jan 2022 – Present";
+  jobs.querySelector(".bld-job-bullets").value = "Helped customers with orders and complaints by phone and email\nResolved 40+ customer issues every week and raised satisfaction scores by 18%\nTrained 5 new team members on the helpdesk system";
+  jobs.insertAdjacentHTML("beforeend", bldJobHTML());
+  const job2 = jobs.querySelectorAll(".bld-entry")[1];
+  job2.querySelector(".bld-job-title").value = "Sales Associate";
+  job2.querySelector(".bld-job-co").value = "XYZ Retail";
+  job2.querySelector(".bld-job-dates").value = "Jun 2020 – Dec 2021";
+  job2.querySelector(".bld-job-bullets").value = "Grew monthly sales by 12% through friendly upselling\nHandled cash and card payments for 100+ customers a day";
+  const edus = document.getElementById("bldEdus");
+  edus.innerHTML = bldEduHTML();
+  edus.querySelector(".bld-edu-degree").value = "BBA";
+  edus.querySelector(".bld-edu-inst").value = "University of Karachi";
+  edus.querySelector(".bld-edu-year").value = "2021";
+})();
+document.getElementById("bldAddJob").onclick = function(){ document.getElementById("bldJobs").insertAdjacentHTML("beforeend", bldJobHTML()); bldRender(); };
+document.getElementById("bldAddEdu").onclick = function(){ document.getElementById("bldEdus").insertAdjacentHTML("beforeend", bldEduHTML()); bldRender(); };
+document.getElementById("panel-atsbuilder").addEventListener("input", bldRender);
+document.getElementById("panel-atsbuilder").addEventListener("click", function(e){
+  if(e.target.classList && e.target.classList.contains("bld-del")){
+    const entry = e.target.closest(".bld-entry");
+    if(entry){ entry.remove(); bldRender(); }
+  }
+  const chip = e.target.closest ? e.target.closest("#bldTpls .chip") : null;
+  if(chip){
+    bldTpl = chip.dataset.tpl;
+    document.querySelectorAll("#bldTpls .chip").forEach(function(c){ c.classList.toggle("sel", c === chip); });
+    bldRender();
+  }
+});
+document.getElementById("bldPdf").onclick = bldDownloadPDF;
+document.getElementById("bldDocx").onclick = bldDownloadDocx;
+document.getElementById("bldScore").onclick = bldCheckScore;
+bldRender();
 
 activate("merge", false);
 </script>
