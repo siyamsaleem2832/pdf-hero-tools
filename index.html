@@ -264,6 +264,12 @@ a.card{text-decoration:none}
 </div></div>
 
 <main class="wrap">
+  <section class="section" id="resume-tools">
+    <h2>Resume Tools</h2>
+    <p class="sub">Check your CV before you apply — free, in your browser, nothing uploaded.</p>
+    <div class="grid" id="gridResume"></div>
+  </section>
+
   <section class="section" id="tools">
     <h2>All tools</h2>
     <p class="sub">15 free tools. No sign-up, no watermark. Tap any tool to open it below.</p>
@@ -501,7 +507,7 @@ const TOOLS = [
  {id:"imgconvert", name:"Image Converter", desc:"Convert between JPG, PNG and WebP in one click.", icon:"M4 8h13m0 0l-3-3m3 3l-3 3l-3M20 16H7m0 0l3 3m-3-3l3-3", tag:"Images"},
  {id:"bgremove", name:"Background Remover", desc:"Remove a solid background and download a transparent PNG. Free, in your browser.", icon:"M4 4h6v6H4zM14 14h6v6h-6zM14 4l6 6M20 4l-6 6M4 20l5-5", tag:"New · Free"}
 ];
-/* All 15 tools render exactly once, in TOOLS order — Word to PDF and PDF to Word first. */
+/* Resume tools render in #gridResume; the other 13 render in #gridAll — each tool exactly once, in TOOLS order. */
 function makeCard(t){
   const b=document.createElement("a"); b.className="card"; b.dataset.id=t.id;
   b.href="/"+(TOOL_SLUGS[t.id]||t.id)+"/";
@@ -510,7 +516,10 @@ function makeCard(t){
   return b;
 }
 const gridAll=document.getElementById("gridAll");
-TOOLS.forEach(t=>gridAll.appendChild(makeCard(t)));
+const gridResume=document.getElementById("gridResume");
+const RESUME_IDS=["atscheck","cvreview"];
+TOOLS.filter(t=>RESUME_IDS.includes(t.id)).forEach(t=>gridResume.appendChild(makeCard(t)));
+TOOLS.filter(t=>!RESUME_IDS.includes(t.id)).forEach(t=>gridAll.appendChild(makeCard(t)));
 function activate(id, scroll){
   document.querySelectorAll(".card").forEach(c=>c.classList.toggle("active", c.dataset.id===id));
   document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on", p.id==="panel-"+id));
