@@ -213,6 +213,16 @@ a.card{text-decoration:none}
 .guidebody h3{font-size:17px;margin:20px 0 6px}
 .guidebody ul,.guidebody ol{padding-left:20px;margin:6px 0}
 .guidebody .lede{font-size:17px;color:var(--ink)}
+.ats-ta{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);margin-top:6px;resize:vertical}
+.ats-score{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+.ats-bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:10px}
+.ats-bar div{height:100%;border-radius:999px}
+.ats-cat{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.ats-ic{width:24px;height:24px;flex:none;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.ats-sec{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
+.ats-sec h4{margin:0 0 6px;font-size:16px}
+.ats-sec ul{margin:4px 0 10px;padding-left:20px}
+.ats-sec p{margin:6px 0}
 </style>
 <script type="application/ld+json">
 {
@@ -299,7 +309,7 @@ a.card{text-decoration:none}
 <main class="wrap">
   <section class="section" id="tools">
     <h2>All tools</h2>
-    <p class="sub">13 free tools. No sign-up, no watermark. Tap any tool to open it below.</p>
+    <p class="sub">15 free tools. No sign-up, no watermark. Tap any tool to open it below.</p>
     <div class="grid" id="gridAll"></div>
   </section>
 
@@ -313,7 +323,7 @@ a.card{text-decoration:none}
 <details><summary>Why won&#x27;t my PDF go below 100KB?</summary><p>Some PDFs cannot reach 100 KB — for example a text-only PDF that is already small, or a file that is already compressed. Try splitting it first, or re-scanning at a lower DPI.</p></details>
 <details><summary>Is my PDF uploaded?</summary><p>No. Compression happens inside your browser. Your file never leaves your device.</p></details>
 <h2>Related tools and guides</h2><ul><li><a href="/merge-pdf/">Merge PDF</a> — Merge PDF files online free. Combine several PDFs into one file, in the order you choose — no sign-up, no watermark, and your files are never uploaded.</li><li><a href="/split-pdf/">Split PDF</a> — Split a PDF into single pages or page ranges free. Extract one page or a range, in your browser. No sign-up, no watermark.</li><li><a href="/jpg-to-pdf/">JPG to PDF</a> — Convert JPG, PNG or WebP images to PDF free. Combine multiple photos into one PDF, in your browser. No upload, no watermark.</li><li><a href="/guides/compress-pdf-to-100kb/">Guide: How to Compress a PDF to 100KB (Free, Exact Size)</a></li><li><a href="/guides/compress-pdf-to-200kb/">Guide: How to Compress a PDF to 200KB for Job &amp; Visa Forms</a></li><li><a href="/guides/compress-pdf-without-losing-quality/">Guide: How to Compress a PDF Without Losing Quality</a></li></ul>
-<p><a href="/guides/"><b>See all how-to guides &rarr;</b></a> &nbsp;·&nbsp; <a href="/#tools"><b>All 13 free tools &rarr;</b></a></p>
+<p><a href="/guides/"><b>See all how-to guides &rarr;</b></a> &nbsp;·&nbsp; <a href="/#tools"><b>All 15 free tools &rarr;</b></a></p>
 </div></section>
 <section class="section" style="padding-top:0">
     <div class="workspace" id="workspace">
@@ -341,6 +351,7 @@ a.card{text-decoration:none}
       <div class="info"><h3>Merge reports, forms and scans into one PDF</h3><p>Add your PDFs, drag them into order with the ↑ ↓ buttons, and download one combined file — handy for applications, invoices and assignments.</p><p><a href="/merge-pdf/" data-open-tool="merge"><b>Open Merge PDF →</b></a></p></div>
       <div class="info"><h3>Turn phone photos into a single PDF</h3><p>Select your JPG, PNG or WebP photos, set the page order, and export one clean PDF — no scanner or app install needed.</p><p><a href="/jpg-to-pdf/" data-open-tool="jpg2pdf"><b>Open JPG to PDF →</b></a></p></div>
       <div class="info"><h3>Convert a Word file to PDF — or a PDF back to Word</h3><p>Two free basic converters, right in your browser. Word to PDF keeps text, headings, lists, basic tables and images from your .docx file. PDF to Word extracts your PDF's text into an editable .docx — handy for editing a document you only have as a PDF.</p><p><a href="/word-to-pdf/" data-open-tool="word2pdf"><b>Open Word to PDF →</b></a> &nbsp;·&nbsp; <a href="/pdf-to-word/" data-open-tool="pdf2word"><b>Open PDF to Word →</b></a></p></div>
+      <div class="info"><h3>Check your CV before you apply</h3><p>Paste your resume and get an ATS score out of 100, the keywords you are missing from the job ad, and the top 5 fixes — or get a full section-by-section CV review with example wording.</p><p><a href="/ats-resume-checker/" data-open-tool="atscheck"><b>Open ATS Resume Checker →</b></a> &nbsp;·&nbsp; <a href="/cv-review/" data-open-tool="cvreview"><b>Open CV Review →</b></a></p></div>
       <div class="info"><h3>Remove the background from a product photo</h3><p>For product photos, logos and portraits on a plain backdrop: open Background Remover, adjust the Tolerance slider, and download a transparent PNG.</p><p><a href="/remove-background/" data-open-tool="bgremove"><b>Open Background Remover →</b></a></p></div>
     </div>
   </section>
@@ -349,13 +360,13 @@ a.card{text-decoration:none}
     <h2>Frequently asked questions</h2>
     <p class="sub"></p>
     <details><summary>Are my files really not uploaded?</summary><p>Correct. Every tool runs with JavaScript inside your browser tab. Your file is read from your device, processed in memory, and the result is downloaded back to you. You can even load this page, switch on airplane mode, and the tools still work.</p></details>
-    <details><summary>Is it really free? What is the catch?</summary><p>Yes — all 13 tools are free with no sign-up and no watermark. Because the tools run in your browser instead of on our servers, they cost us almost nothing to run, so there is no catch.</p></details>
+    <details><summary>Is it really free? What is the catch?</summary><p>Yes — all 15 tools are free with no sign-up and no watermark. Because the tools run in your browser instead of on our servers, they cost us almost nothing to run, so there is no catch.</p></details>
     <details><summary>How does “compress to 100 KB” work?</summary><p>Pick the target size and the tool re-renders your PDF's pages as optimised images, adjusting quality until the output is at or under your target. It works best for scanned and photo-heavy PDFs — exactly the files that portals and application forms reject for being too big. Text becomes part of the page image, so use “Balanced” quality when you still need crisp reading.</p></details>
     <details><summary>What file sizes can I use?</summary><p>For smooth browser processing, keep PDFs under about 50–100 MB. Very large files can run out of memory on phones. There is no artificial task limit — the limit is your own device.</p></details>
     <details><summary>Which tool should I use to reorder or delete pages?</summary><p>Use “Organize PDF”. It shows every page as a thumbnail — rotate, delete or move pages, then export a new PDF in your chosen order.</p></details>
     <details><summary>How does the free Background Remover work?</summary><p>It runs in your browser like every other tool here — free, with no sign-up and no upload. It detects the background colour from the corners of your image and removes the connected area of similar colour, feathering the edge, then gives you a transparent PNG. It works best on solid or near-solid backgrounds — product photos, logos, portraits on a plain backdrop. If too much or too little is removed, adjust the Tolerance slider and the preview updates.</p></details>
     <details><summary>How good are the free Word to PDF and PDF to Word converters?</summary><p>They are basic free versions that run in your browser. Word to PDF keeps your text, headings, lists, basic tables and images, but complex Word formatting — fancy fonts, headers and footers, page numbers, tracked changes — may not carry over exactly. PDF to Word extracts the text of your PDF into an editable Word (.docx) file, page by page; the original layout, columns and images are not preserved. For simple documents both work well; a formatting-perfect conversion needs a server-based converter.</p></details>
-    <details><summary>Are all 13 tools really free?</summary><p>Yes. Word to PDF, PDF to Word, Merge, Compress, Split, JPG to PDF, PDF to JPG/PNG, Organize, Watermark, Image Compressor, Image Resizer, Image Converter and Background Remover are all free for everyone, with no account and no watermark on your downloads.</p></details>
+    <details><summary>Are all 15 tools really free?</summary><p>Yes. Word to PDF, PDF to Word, ATS Resume Checker, CV Review, Merge, Compress, Split, JPG to PDF, PDF to JPG/PNG, Organize, Watermark, Image Compressor, Image Resizer, Image Converter and Background Remover are all free for everyone, with no account and no watermark on your downloads.</p></details>
   </section>
 </main>
 </div><!-- /homeView -->
@@ -426,7 +437,7 @@ a.card{text-decoration:none}
       <h2>About PDF Hero Tools</h2>
       <p>PDF Hero Tools is a free set of PDF and image tools that run entirely in your browser. No sign-up. No uploads. No cost.</p>
       <h3>What you can do here</h3>
-      <p>All 13 tools are free, with no limits on how often you use them:</p>
+      <p>All 15 tools are free, with no limits on how often you use them:</p>
       <ul>
         <li><b>Merge PDF</b> — combine multiple PDF files into one.</li>
         <li><b>Compress PDF</b> — shrink a PDF to an exact size: 100 KB, 200 KB, 500 KB, or 1 MB.</li>
@@ -490,6 +501,8 @@ a.card{text-decoration:none}
     <div><b>Popular tools</b><ul class="flinks">
       <li><a href="/word-to-pdf/" data-open-tool="word2pdf">Word to PDF</a></li>
       <li><a href="/pdf-to-word/" data-open-tool="pdf2word">PDF to Word</a></li>
+      <li><a href="/ats-resume-checker/" data-open-tool="atscheck">ATS Resume Checker</a></li>
+      <li><a href="/cv-review/" data-open-tool="cvreview">CV Review</a></li>
       <li><a href="/merge-pdf/" data-open-tool="merge">Merge PDF</a></li>
       <li><a href="/compress-pdf/" data-open-tool="compress">Compress PDF</a></li>
       <li><a href="/jpg-to-pdf/" data-open-tool="jpg2pdf">JPG to PDF</a></li>
@@ -525,10 +538,12 @@ function baseName(f){ return f.name.replace(/\.[^.]+$/,""); }
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
 /* ---------- Tool registry & cards ---------- */
-const TOOL_SLUGS = {"word2pdf": "word-to-pdf", "pdf2word": "pdf-to-word", "merge": "merge-pdf", "compress": "compress-pdf", "jpg2pdf": "jpg-to-pdf", "pdf2img": "pdf-to-jpg", "split": "split-pdf", "organize": "organize-pdf", "watermark": "watermark-pdf", "imgcompress": "compress-image", "imgresize": "resize-image", "imgconvert": "convert-image", "bgremove": "remove-background"};
+const TOOL_SLUGS = {"word2pdf": "word-to-pdf", "pdf2word": "pdf-to-word", "merge": "merge-pdf", "compress": "compress-pdf", "jpg2pdf": "jpg-to-pdf", "pdf2img": "pdf-to-jpg", "split": "split-pdf", "organize": "organize-pdf", "watermark": "watermark-pdf", "imgcompress": "compress-image", "imgresize": "resize-image", "imgconvert": "convert-image", "bgremove": "remove-background", "atscheck": "ats-resume-checker", "cvreview": "cv-review"};
 const TOOLS = [
  {id:"word2pdf", name:"Word to PDF", desc:"Convert a Word (.docx) file to PDF — free basic version, in your browser.", icon:"M6 3h9l4 4v14H6zM15 3v4h4M9 12h6M9 16h6", tag:"New · Free basic"},
  {id:"pdf2word", name:"PDF to Word", desc:"Turn a PDF into an editable Word (.docx) file — free basic version, text only.", icon:"M6 3h9l4 4v14H6zM15 3v4h4M9 13l1.5 4L12 14l1.5 3L15 13", tag:"New · Free basic"},
+ {id:"atscheck", name:"ATS Resume Checker", desc:"Score your resume against ATS rules — 0–100, keyword match and the top 5 fixes. Free, in your browser.", icon:"M5 3h14v18H5zM9 8h6M9 12h6M9 16h4", tag:"New · Free"},
+ {id:"cvreview", name:"CV Review", desc:"Section-by-section CV feedback with example fixes — free, in your browser.", icon:"M4 5h16v14H4zM8 9h8M8 13h8", tag:"New · Free"},
  {id:"merge", name:"Merge PDF", desc:"Combine multiple PDFs into one, in your order.", icon:"M4 7h13M4 12h13M4 17h9", tag:"Most popular"},
  {id:"compress", name:"Compress PDF", desc:"Shrink a PDF — or hit an exact size: 100 KB, 200 KB, 500 KB, 1 MB.", icon:"M12 3v10m0 0l-4-4m4 4l4-4M4 19h16", tag:"Exact-size"},
  {id:"jpg2pdf", name:"JPG to PDF", desc:"Turn JPG, PNG or WebP images into one clean PDF.", icon:"M5 4h14v16H5zM9 14l2-3 2 2 2-3 2 4", tag:"High demand"},
@@ -541,7 +556,7 @@ const TOOLS = [
  {id:"imgconvert", name:"Image Converter", desc:"Convert between JPG, PNG and WebP in one click.", icon:"M4 8h13m0 0l-3-3m3 3l-3 3l-3M20 16H7m0 0l3 3m-3-3l3-3", tag:"Images"},
  {id:"bgremove", name:"Background Remover", desc:"Remove a solid background and download a transparent PNG. Free, in your browser.", icon:"M4 4h6v6H4zM14 14h6v6h-6zM14 4l6 6M20 4l-6 6M4 20l5-5", tag:"New · Free"}
 ];
-/* All 13 tools render exactly once, in TOOLS order — Word to PDF and PDF to Word first. */
+/* All 15 tools render exactly once, in TOOLS order — Word to PDF and PDF to Word first. */
 function makeCard(t){
   const b=document.createElement("a"); b.className="card"; b.dataset.id=t.id;
   b.href="/"+(TOOL_SLUGS[t.id]||t.id)+"/";
@@ -1184,6 +1199,389 @@ $("#go-p2w").onclick = async ()=>{
     status(st,"Done — <b>"+esc(baseName(f))+".docx</b> downloaded ("+pdf.numPages+" page"+(pdf.numPages>1?"s":"")+", "+totalLines+" lines of editable text). Layout and images are not carried over in this free basic version.","ok");
   }catch(e){ status(st,"Could not convert this PDF. It may be damaged or password-protected.","err"); }
 };
+
+
+/* ================= ATS RESUME CHECKER + CV REVIEW (shared analyzer) ================= */
+/* 100% client-side: text is extracted with pdf.js (PDF) or Mammoth (DOCX), or read
+   from pasted text / .txt. Nothing is uploaded. This is an automated rule-based
+   check — not a human recruiter and not a real ATS (real ATS systems vary). */
+const ATS_SKILLS = ["leadership","communication","teamwork","collaboration","problem solving","critical thinking","project management","time management","data analysis","budget management","negotiation","customer service","sales","marketing","social media","content writing","research","presentation","public speaking","mentoring","training","recruiting","onboarding","quality assurance","process improvement","supply chain","inventory","accounting","bookkeeping","financial analysis","excel","microsoft office","powerpoint","google sheets","sql","python","javascript","html","css","java","data entry","crm","salesforce","seo","email marketing","digital marketing","analytics","google analytics","photoshop","canva","graphic design","video editing","power bi","tableau","machine learning","cloud computing","technical support","troubleshooting","multitasking","adaptability","attention to detail","decision making","strategic planning","risk management","logistics","operations","administration","scheduling","documentation","reporting","compliance","auditing"];
+const ATS_VERBS = ["led","managed","delivered","improved","increased","reduced","launched","built","designed","developed","created","implemented","achieved","drove","grew","streamlined","automated","negotiated","trained","mentored","coached","organized","coordinated","supervised","directed","founded","established","expanded","transformed","optimized","accelerated","generated","secured","resolved","introduced","pioneered","spearheaded","executed","oversaw","administered","analyzed","evaluated","presented","published","doubled","tripled","saved","boosted","raised"];
+const ATS_WEAK = ["responsible for","helped","worked on","assisted","duties included","involved in","tasked with","was responsible"];
+const ATS_STOPWORDS = ["with","that","this","your","will","have","from","into","their","them","they","were","been","being","about","after","before","under","over","between","through","during","within","should","would","could","using","based","able","make","made","also","more","most","other","some","such","than","then","when","where","which","while","work","role","team","company","years","experience","need","needs","must","required","candidate","looking","seeking","position","responsibilities","qualifications","join","apply","including","include","includes","minimum","preferred","plus","strong","excellent","good","ability","skills","skill"];
+
+async function atsExtractText(file){
+  const name = (file.name || "").toLowerCase();
+  if(name.endsWith(".pdf")){
+    if(!window.pdfjsLib) throw new Error("pdf-lib-loading");
+    const pdf = await pdfjsLib.getDocument({data: await file.arrayBuffer()}).promise;
+    const parts = [];
+    for(let p = 1; p <= pdf.numPages; p++){
+      const page = await pdf.getPage(p);
+      const tc = await page.getTextContent();
+      const byY = {};
+      tc.items.forEach(function(it){
+        if(!it.str) return;
+        const y = Math.round(it.transform[5]);
+        (byY[y] = byY[y] || []).push({x: it.transform[4], str: it.str});
+      });
+      Object.keys(byY).map(Number).sort(function(a,b){ return b - a; }).forEach(function(y){
+        byY[y].sort(function(a,b){ return a.x - b.x; });
+        parts.push(byY[y].map(function(i){ return i.str; }).join(" ").replace(/\s+/g, " ").trim());
+      });
+    }
+    const text = parts.filter(Boolean).join("\n");
+    return {text: text, pages: pdf.numPages, scanned: text.replace(/\s/g, "").length < 50};
+  }
+  if(name.endsWith(".docx")){
+    if(!window.mammoth) throw new Error("mammoth-loading");
+    const r = await mammoth.extractRawText({arrayBuffer: await file.arrayBuffer()});
+    const text = r.value || "";
+    return {text: text, pages: null, scanned: text.replace(/\s/g, "").length < 50};
+  }
+  const t = await file.text();
+  return {text: t, pages: null, scanned: false};
+}
+
+function analyzeResume(rawText, jobDesc){
+  const text = (rawText || "").replace(/\r\n?/g, "\n");
+  const lower = text.toLowerCase();
+  const words = text.match(/[A-Za-z][A-Za-z\-']*/g) || [];
+  const wc = words.length;
+  const lines = text.split("\n").map(function(l){ return l.trim(); }).filter(Boolean);
+  const headerText = lines.slice(0, 8).join(" ");
+  const cats = [];
+  function addCat(id, name, max, pts, status, detail){
+    cats.push({id: id, name: name, max: max, pts: pts, status: status, detail: detail});
+  }
+  /* 1 — Contact & header (15) */
+  const hasEmail = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(text);
+  const hasPhone = /(\+\d[\d\s\-()]{7,}\d|03\d{2}[-.\s]?\d{7}|\b\d{3}[-.\s]\d{3}[-.\s]\d{4}\b)/.test(text);
+  const hasLinked = /linkedin\.com\/in\/[a-z0-9\-_]+/i.test(text);
+  const hasLoc = /[A-Z][a-z]{2,},\s*[A-Z][a-z]{2,}/.test(headerText);
+  const missingC = [];
+  if(!hasEmail) missingC.push("email address");
+  if(!hasPhone) missingC.push("phone number");
+  if(!hasLinked) missingC.push("LinkedIn URL");
+  if(!hasLoc) missingC.push("location (city, country)");
+  const p1 = (hasEmail ? 5 : 0) + (hasPhone ? 5 : 0) + (hasLinked ? 3 : 0) + (hasLoc ? 2 : 0);
+  addCat("contact", "Contact & header", 15, p1, p1 >= 13 ? "pass" : (p1 >= 8 ? "warn" : "fail"),
+    p1 === 15 ? "Email, phone, LinkedIn and location are all present at the top." : "Missing: " + missingC.join(", ") + ".");
+  /* 2 — Sections present (15) */
+  const secRe = {
+    summary: /(^|\n)\s*(summary|profile|objective|about me|professional summary|career summary)\b/i,
+    experience: /(^|\n)\s*(experience|work experience|work history|employment|employment history|professional experience|career history)\b/i,
+    education: /(^|\n)\s*(education|academic|qualifications|academic background)\b/i,
+    skills: /(^|\n)\s*(skills|core skills|key skills|technical skills|core competencies|competencies|expertise)\b/i
+  };
+  const foundSec = {};
+  Object.keys(secRe).forEach(function(k){ foundSec[k] = secRe[k].test(text); });
+  const missingS = Object.keys(foundSec).filter(function(k){ return !foundSec[k]; });
+  const p2 = (foundSec.summary ? 4 : 0) + (foundSec.experience ? 5 : 0) + (foundSec.education ? 3 : 0) + (foundSec.skills ? 3 : 0);
+  addCat("sections", "Sections present", 15, p2, p2 >= 13 ? "pass" : (p2 >= 8 ? "warn" : "fail"),
+    p2 === 15 ? "Summary, Experience, Education and Skills sections all found." : "Missing section" + (missingS.length > 1 ? "s" : "") + ": " + missingS.join(", ") + ". Use standard headings so an ATS can find them.");
+  /* 3 — Length (10) */
+  const estPages = Math.max(1, Math.round(wc / 500));
+  let p3, lenDetail;
+  if(wc >= 300 && wc <= 900){ p3 = 10; lenDetail = wc + " words (about " + estPages + " page" + (estPages > 1 ? "s" : "") + ") — a good length for most jobs."; }
+  else if((wc >= 200 && wc < 300) || (wc > 900 && wc <= 1200)){ p3 = 7; lenDetail = wc + " words (about " + estPages + " pages) — close to ideal; aim for 300–900 words (1–2 pages)."; }
+  else if((wc >= 100 && wc < 200) || (wc > 1200 && wc <= 1600)){ p3 = 4; lenDetail = wc + " words (about " + estPages + " pages) — " + (wc < 200 ? "very short; an ATS sees little to match." : "very long; recruiters skim, and long CVs get cut."); }
+  else { p3 = 2; lenDetail = wc + " words (about " + estPages + " pages) — far from the 1–2 page ideal (300–900 words)."; }
+  addCat("length", "Length", 10, p3, p3 >= 10 ? "pass" : (p3 >= 7 ? "warn" : "fail"), lenDetail);
+  /* 4 — Keywords & skills (20) */
+  const foundSkills = ATS_SKILLS.filter(function(s){ return lower.indexOf(s) !== -1; });
+  let jdTotal = 0, jdMatched = 0, jdMissing = [];
+  if(jobDesc && jobDesc.trim()){
+    const jdWords = (jobDesc.toLowerCase().match(/[a-z][a-z\-']{3,}/g) || []);
+    const freq = {};
+    jdWords.forEach(function(w){ if(ATS_STOPWORDS.indexOf(w) === -1) freq[w] = (freq[w] || 0) + 1; });
+    const ranked = Object.keys(freq).sort(function(a, b){ return freq[b] - freq[a]; }).slice(0, 20);
+    jdTotal = ranked.length;
+    function stem(w){ const s = w.replace(/(ing|ed|es|s)$/, ""); return s.length >= 4 ? s : w; }
+    ranked.forEach(function(w){
+      if(lower.indexOf(w) !== -1 || lower.indexOf(stem(w)) !== -1) jdMatched++;
+      else jdMissing.push(w);
+    });
+  }
+  let p4, kwDetail;
+  if(jdTotal > 0){
+    p4 = Math.min(10, foundSkills.length) + Math.round(jdMatched / jdTotal * 10);
+    kwDetail = foundSkills.length + " of " + ATS_SKILLS.length + " common professional keywords found; " + jdMatched + " of " + jdTotal + " keywords from the job description matched (" + Math.round(jdMatched / jdTotal * 100) + "%).";
+  } else {
+    p4 = Math.min(20, foundSkills.length * 2);
+    kwDetail = foundSkills.length + " of " + ATS_SKILLS.length + " common professional keywords found. Paste the job description above to also check the exact keywords that job asks for.";
+  }
+  addCat("keywords", "Keywords & skills", 20, p4, p4 >= 15 ? "pass" : (p4 >= 9 ? "warn" : "fail"), kwDetail);
+  /* 5 — Action verbs (10) */
+  const foundVerbs = ATS_VERBS.filter(function(v){ return new RegExp("\\b" + v + "\\b", "i").test(lower); });
+  const weakFound = ATS_WEAK.filter(function(w){ return lower.indexOf(w) !== -1; });
+  let p5 = foundVerbs.length >= 8 ? 10 : (foundVerbs.length >= 5 ? 7 : (foundVerbs.length >= 3 ? 4 : 2));
+  if(weakFound.length) p5 = Math.max(0, p5 - 2);
+  addCat("verbs", "Action verbs", 10, p5, p5 >= 8 ? "pass" : (p5 >= 4 ? "warn" : "fail"),
+    foundVerbs.length + " strong action verbs found (" + (foundVerbs.slice(0, 6).join(", ") || "none") + (foundVerbs.length > 6 ? ", …" : "") + ")" +
+    (weakFound.length ? ". Weak phrasing found: \"" + weakFound.join("\", \"") + "\" — replace with a strong verb." : ". No weak phrasing found."));
+  /* 6 — Quantified results (15) */
+  const numHits = text.match(/\d[\d,]*(\.\d+)?\s*(%|percent|million|billion|crore|lakh)?|\$\s?[\d,]+/g) || [];
+  const numCount = numHits.length;
+  const p6 = numCount >= 5 ? 15 : (numCount >= 3 ? 10 : (numCount >= 1 ? 5 : 0));
+  addCat("numbers", "Quantified results", 15, p6, p6 >= 10 ? "pass" : (p6 >= 5 ? "warn" : "fail"),
+    numCount === 0 ? "No numbers found at all — no %, amounts or counts. Add proof: “increased sales by 25%”, “managed a team of 6”." :
+    numCount + " numbers found. Recruiters and ATS keyword checks both favour results with numbers — aim for at least 5.");
+  /* 7 — Formatting / ATS parseability (15) */
+  let p7 = 15;
+  const fmtNotes = [];
+  const capsLines = lines.filter(function(l){
+    const letters = l.replace(/[^A-Za-z]/g, "");
+    /* Short all-caps lines are usually section headings (SUMMARY, SKILLS) — normal.
+       Only long all-caps lines (whole sentences) are a problem. */
+    return letters.length >= 4 && l.length > 30 && letters === letters.toUpperCase();
+  }).length;
+  if(capsLines > 3){ p7 -= 5; fmtNotes.push(capsLines + " lines in ALL CAPS — ATS parsers can misread shouting text; keep capitals to headings only."); }
+  const pipeLines = lines.filter(function(l){ return l.indexOf("|") !== -1 || l.indexOf("\t") !== -1; }).length;
+  if(pipeLines >= 3){ p7 -= 4; fmtNotes.push("Many lines use | or tabs (" + pipeLines + ") — a sign of tables or columns, which many ATS systems read in the wrong order."); }
+  const nonAscii = (text.match(/[^\x00-\x7F]/g) || []).length;
+  if(nonAscii > 20){ p7 -= 3; fmtNotes.push("Many special characters found — unusual symbols and fancy bullets can confuse an ATS; use plain • or - bullets."); }
+  const hasYear = /(19|20)\d{2}/.test(text);
+  if(foundSec.experience && !hasYear){ p7 -= 3; fmtNotes.push("Your Experience section has no dates — add years (e.g. “Jan 2021 – Present”) so an ATS can order your jobs."); }
+  p7 = Math.max(0, p7);
+  addCat("format", "Formatting / ATS parseability", 15, p7, p7 >= 12 ? "pass" : (p7 >= 8 ? "warn" : "fail"),
+    fmtNotes.length ? fmtNotes.join(" ") : "Clean, simple layout: standard headings, no tables, no unusual characters — easy for an ATS to read.");
+  /* Score + grade */
+  const score = cats.reduce(function(s, c){ return s + c.pts; }, 0);
+  const grade = score >= 90 ? "Excellent" : (score >= 70 ? "Good" : (score >= 50 ? "Needs work" : "At risk"));
+  /* Top fixes — biggest lost points first */
+  const fixText = {
+    contact: "Add the missing contact details at the top: " + (missingC.join(", ") || "—") + ". A recruiter cannot contact you without them.",
+    sections: "Add a " + (missingS.join(" and ") || "—") + " section with a standard heading — an ATS looks for these exact headings.",
+    length: wc < 300 ? "Your CV is only " + wc + " words — add detail to your jobs: what you did, how, and what changed." : "Your CV is " + wc + " words (about " + estPages + " pages) — cut the oldest or least relevant jobs to reach 1–2 pages.",
+    keywords: jdMissing.length ? "Add these keywords from the job description (only where they are true of you): " + jdMissing.slice(0, 8).join(", ") + "." : "Add more professional keywords — skills, tools and terms from your field — so the ATS has something to match.",
+    verbs: "Start each bullet with a strong verb. Replace “" + (weakFound[0] || "responsible for") + "” with something like “Led a team of 5 and cut delivery time by 20%”.",
+    numbers: "Add numbers to your achievements: “increased sales by 25%”, “managed a budget of $10,000”, “trained 12 new staff”.",
+    format: fmtNotes[0] || "Simplify the layout: one column, standard headings, plain bullets — no tables or text boxes."
+  };
+  const fixes = cats.slice().sort(function(a, b){ return (b.max - b.pts) - (a.max - a.pts); })
+    .filter(function(c){ return c.pts < c.max; }).slice(0, 5)
+    .map(function(c){ return fixText[c.id]; });
+  return {
+    score: score, grade: grade, cats: cats, wc: wc, estPages: estPages,
+    foundSkills: foundSkills, jdTotal: jdTotal, jdMatched: jdMatched, jdMissing: jdMissing,
+    foundVerbs: foundVerbs, weakFound: weakFound, numCount: numCount,
+    foundSec: foundSec, hasEmail: hasEmail, hasPhone: hasPhone, hasLinked: hasLinked, hasLoc: hasLoc,
+    fixes: fixes, scanned: false
+  };
+}
+
+function atsScoreHTML(a){
+  const barColor = a.score >= 70 ? "#0e7a4f" : (a.score >= 50 ? "#b45309" : "#d92323");
+  const icon = {pass: "✓", warn: "!", fail: "✗"}; 
+  const rows = a.cats.map(function(c){
+    const col = c.status === "pass" ? "#0e7a4f" : (c.status === "warn" ? "#b45309" : "#d92323");
+    return '<div class="ats-cat"><span class="ats-ic" style="background:' + col + '">' + icon[c.status] + '</span>' +
+      '<div style="flex:1"><b>' + esc(c.name) + '</b> — ' + c.pts + '/' + c.max +
+      '<br><span style="color:var(--muted);font-size:13px">' + esc(c.detail) + '</span></div></div>';
+  }).join("");
+  const missing = a.jdMissing.length ?
+    '<h4 style="margin:18px 0 6px">Missing keywords from the job description</h4><p style="color:var(--muted);font-size:13px;margin:0 0 6px">Add these where they are true of you — do not copy words you cannot back up.</p><div class="chips">' +
+    a.jdMissing.slice(0, 15).map(function(w){ return '<span class="chip" style="cursor:default">' + esc(w) + '</span>'; }).join("") + '</div>' : "";
+  const fixes = a.fixes.length ?
+    '<h4 style="margin:18px 0 6px">Top 5 fixes — do these first</h4><ol style="margin:6px 0;padding-left:20px">' +
+    a.fixes.map(function(f){ return '<li style="margin-bottom:6px">' + esc(f) + '</li>'; }).join("") + '</ol>' : "";
+  return '<div class="ats-score"><div style="font-size:15px;color:var(--muted)">Your ATS score</div>' +
+    '<div style="font-size:40px;font-weight:800;line-height:1.1">' + a.score + ' <span style="font-size:20px;color:var(--muted)">/ 100</span></div>' +
+    '<div style="font-size:18px;font-weight:700;color:' + barColor + '">' + esc(a.grade) + '</div>' +
+    '<div class="ats-bar"><div style="width:' + a.score + '%;background:' + barColor + '"></div></div>' +
+    '<p style="color:var(--muted);font-size:13px;margin:8px 0 0">' + a.wc + ' words, about ' + a.estPages + ' page' + (a.estPages > 1 ? "s" : "") +
+    ' · ' + a.foundSkills.length + ' professional keywords · ' + a.foundVerbs.length + ' strong verbs · ' + a.numCount + ' numbers</p></div>' +
+    '<h4 style="margin:18px 0 6px">Category breakdown</h4>' + rows + missing + fixes;
+}
+
+function atsReportText(a, title){
+  const L = [];
+  L.push(title);
+  L.push("Generated by PDF Hero Tools — free automated rule-based check, in your browser.");
+  L.push("");
+  L.push("SCORE: " + a.score + " / 100 — " + a.grade);
+  L.push("Words: " + a.wc + " (about " + a.estPages + " pages) | Keywords found: " + a.foundSkills.length +
+    " | Strong verbs: " + a.foundVerbs.length + " | Numbers: " + a.numCount);
+  L.push("");
+  L.push("CATEGORY BREAKDOWN");
+  a.cats.forEach(function(c){ L.push("- " + c.name + ": " + c.pts + "/" + c.max + " — " + c.detail); });
+  if(a.jdMissing.length){
+    L.push("");
+    L.push("MISSING KEYWORDS FROM THE JOB DESCRIPTION");
+    L.push(a.jdMissing.join(", "));
+  }
+  if(a.fixes.length){
+    L.push("");
+    L.push("TOP FIXES");
+    a.fixes.forEach(function(f, i){ L.push((i + 1) + ". " + f); });
+  }
+  L.push("");
+  L.push("Note: this is an automated rule-based check, not a human recruiter and not a real");
+  L.push("ATS. Real ATS systems vary. Use the score to find gaps, then check the final CV yourself.");
+  return L.join("\n");
+}
+
+/* Section-by-section written feedback, built from the same analysis. */
+function buildCvReview(a){
+  const secs = [];
+  const goodC = [], missC = [];
+  if(a.hasEmail) goodC.push("email address present"); else missC.push("email address");
+  if(a.hasPhone) goodC.push("phone number present"); else missC.push("phone number");
+  if(a.hasLinked) goodC.push("LinkedIn URL present"); else missC.push("LinkedIn URL");
+  if(a.hasLoc) goodC.push("location present"); else missC.push("location (city, country)");
+  secs.push({name: "Header / Contact",
+    good: goodC.length ? goodC : ["Nothing to praise yet — the header needs work."],
+    missing: missC.length ? missC : [],
+    fix: missC.length ? "Put one clean line under your name: “City, Country · +92 300 1234567 · name@email.com · linkedin.com/in/name”. Recruiters decide in seconds whether they can reach you." : "Your header is complete — keep it to one line so it never wraps onto a second page."});
+  const sumWords = a.foundSec.summary;
+  secs.push({name: "Summary",
+    good: sumWords ? ["A Summary section exists — an ATS and a recruiter both look for it first."] : [],
+    missing: sumWords ? (a.wc < 300 ? ["Your whole CV is short, so the summary has little to summarise — add detail to your jobs first."] : []) : ["No Summary section found — without it, a recruiter reads your oldest job first instead of your pitch."],
+    fix: sumWords ? "Keep the summary to 3–4 lines: who you are, how many years, your strongest result. Example: “Customer-focused sales associate with 3 years of experience who grew regional sales by 22% in one year.”" : "Add a 3–4 line Summary at the top. Example: “Customer-focused sales associate with 3 years of experience who grew regional sales by 22% in one year.”"});
+  const verbs = a.foundVerbs, weak = a.weakFound, nums = a.numCount;
+  const expGood = [];
+  if(a.foundSec.experience) expGood.push("Experience section present with standard heading.");
+  if(verbs.length >= 5) expGood.push(verbs.length + " strong action verbs found (" + verbs.slice(0, 5).join(", ") + ").");
+  if(nums >= 3) expGood.push(nums + " numbers found — your results have proof.");
+  const expMiss = [];
+  if(!a.foundSec.experience) expMiss.push("No Experience section found under a standard heading.");
+  if(verbs.length < 5) expMiss.push("Too few strong action verbs — bullets read like a list of duties.");
+  if(weak.length) expMiss.push("Weak phrasing: “" + weak.join("”, “") + "”.");
+  if(nums < 3) expMiss.push("Almost no numbers — achievements without numbers are hard to believe.");
+  secs.push({name: "Experience",
+    good: expGood.length ? expGood : ["Nothing to praise yet — the Experience section needs the most work."],
+    missing: expMiss,
+    fix: "Rewrite one bullet like this: “Led a team of 6 and cut order processing time by 30% in 6 months.” One verb, one number, one result — do that for every bullet."});
+  secs.push({name: "Education",
+    good: a.foundSec.education ? ["Education section present with a standard heading."] : [],
+    missing: a.foundSec.education ? [] : ["No Education section found — add your degree, institution and year, even if your experience matters more."],
+    fix: a.foundSec.education ? "Check every entry has degree, institution and year — e.g. “BSc Computer Science, University of Karachi, 2021”. Drop school-level detail once you have a degree." : "Add it like this: “BSc Computer Science, University of Karachi, 2021”. One line per qualification is enough."});
+  const skGood = [];
+  if(a.foundSec.skills) skGood.push("Skills section present with a standard heading.");
+  if(a.foundSkills.length) skGood.push(a.foundSkills.length + " recognisable professional keywords found (" + a.foundSkills.slice(0, 6).join(", ") + (a.foundSkills.length > 6 ? ", …" : "") + ").");
+  const skMiss = [];
+  if(!a.foundSec.skills) skMiss.push("No Skills section found — an ATS matches keywords against this section first.");
+  if(a.jdMissing.length) skMiss.push("Missing keywords from the job description: " + a.jdMissing.slice(0, 8).join(", ") + ".");
+  if(a.foundSkills.length < 5) skMiss.push("Very few professional keywords found — the ATS has almost nothing to match.");
+  secs.push({name: "Skills",
+    good: skGood.length ? skGood : ["Nothing to praise yet — the Skills section needs work."],
+    missing: skMiss,
+    fix: "List the exact terms from the job ad — but only skills you truly have. Example: “Excel, Data Analysis, Customer Service, Team Leadership”. Never copy a keyword you cannot back up in an interview."});
+  const verdict = a.score >= 70 ? "This CV is in good shape — fix the items above and it is ready to send." :
+    (a.score >= 50 ? "This CV has a solid base, but the gaps above would cost it interviews — work through the top fixes before you apply." :
+    "This CV would struggle to get past an ATS or a 6-second recruiter scan — start with the top fixes, especially the missing sections and numbers.");
+  secs.push({name: "Overall verdict", good: [], missing: [], fix: verdict + " Your score is " + a.score + " / 100 (" + a.grade + ")."});
+  return secs;
+}
+
+function cvReviewHTML(a){
+  const secs = buildCvReview(a);
+  let out = '<div class="ats-score"><div style="font-size:15px;color:var(--muted)">Your CV score</div>' +
+    '<div style="font-size:40px;font-weight:800;line-height:1.1">' + a.score + ' <span style="font-size:20px;color:var(--muted)">/ 100</span></div>' +
+    '<div style="font-size:18px;font-weight:700">' + esc(a.grade) + '</div>' +
+    '<p style="color:var(--muted);font-size:13px;margin:8px 0 0">' + a.wc + ' words, about ' + a.estPages + ' page' + (a.estPages > 1 ? "s" : "") + '</p></div>';
+  secs.forEach(function(s){
+    out += '<div class="ats-sec"><h4>' + esc(s.name) + '</h4>';
+    if(s.good.length) out += '<p><b style="color:#0e7a4f">What’s good</b></p><ul>' + s.good.map(function(g){ return "<li>" + esc(g) + "</li>"; }).join("") + '</ul>';
+    if(s.missing.length) out += '<p><b style="color:#d92323">What’s missing / issues</b></p><ul>' + s.missing.map(function(g){ return "<li>" + esc(g) + "</li>"; }).join("") + '</ul>';
+    out += '<p><b>Fix it like this</b></p><p>' + esc(s.fix) + '</p></div>';
+  });
+  out += '<p style="margin-top:16px">Want a human expert to review it? <a href="#contact"><b>Contact us →</b></a></p>';
+  return out;
+}
+
+function cvReportText(a){
+  const L = [];
+  L.push("CV REVIEW — PDF Hero Tools (free automated feedback)");
+  L.push("Score: " + a.score + " / 100 — " + a.grade + " | Words: " + a.wc + " (about " + a.estPages + " pages)");
+  L.push("");
+  buildCvReview(a).forEach(function(s){
+    L.push("== " + s.name.toUpperCase() + " ==");
+    if(s.good.length){ L.push("What's good:"); s.good.forEach(function(g){ L.push("  + " + g); }); }
+    if(s.missing.length){ L.push("What's missing / issues:"); s.missing.forEach(function(g){ L.push("  - " + g); }); }
+    L.push("Fix it like this: " + s.fix);
+    L.push("");
+  });
+  if(a.jdMissing.length){
+    L.push("MISSING KEYWORDS FROM THE JOB DESCRIPTION");
+    L.push(a.jdMissing.join(", "));
+    L.push("");
+  }
+  L.push("Note: automated feedback from a rule-based engine — not a human recruiter.");
+  L.push("For a human expert review, contact us via the Contact page on pdfherotools.com.");
+  return L.join("\n");
+}
+
+let atsLast = null, cvLast = null, atsFileName = "resume", cvFileName = "resume";
+async function runAtsAnalysis(file, pasteText, jdText, st, resultEl, mode){
+  try{
+    let text, pages = null, scanned = false, srcName = "pasted text";
+    if(file){
+      status(st, "Reading your resume…", "work");
+      const ex = await atsExtractText(file);
+      text = ex.text; pages = ex.pages; scanned = ex.scanned; srcName = file.name;
+    } else if(pasteText && pasteText.trim()){
+      text = pasteText;
+    } else {
+      status(st, "Add your resume file, or paste your resume text first.", "err");
+      return;
+    }
+    if(!text || !text.trim()){
+      status(st, "No readable text was found. If this is a scanned PDF (a photo of pages), it has no text to check — use a PDF with real, selectable text instead.", "err");
+      return;
+    }
+    if(scanned){
+      status(st, "This PDF looks like a scan — almost no selectable text was found. ATS systems cannot read scanned CVs either, so use a text-based PDF. The score below is based only on the little text that could be read.", "err");
+    }
+    const a = analyzeResume(text, jdText || "");
+    a.scanned = scanned;
+    if(mode === "ats"){
+      atsLast = a; atsFileName = srcName;
+      resultEl.innerHTML = atsScoreHTML(a) +
+        '<div class="row"><button class="btn secondary" id="dl-ats">Download my score report (.txt)</button></div>';
+      document.getElementById("dl-ats").onclick = function(){
+        download(new Blob([atsReportText(atsLast, "ATS RESUME CHECKER — SCORE REPORT")], {type: "text/plain"}),
+          "ats-score-report.txt");
+      };
+      if(!scanned) status(st, "Done — your score is " + a.score + " / 100 (" + a.grade + "). See the breakdown below.", "ok");
+    } else {
+      cvLast = a; cvFileName = srcName;
+      resultEl.innerHTML = cvReviewHTML(a) +
+        '<div class="row"><button class="btn secondary" id="dl-cv">Download feedback report (.txt)</button></div>';
+      document.getElementById("dl-cv").onclick = function(){
+        download(new Blob([cvReportText(cvLast)], {type: "text/plain"}), "cv-feedback-report.txt");
+      };
+      if(!scanned) status(st, "Done — your CV scored " + a.score + " / 100 (" + a.grade + "). Read the section-by-section feedback below.", "ok");
+    }
+  }catch(e){
+    status(st, "Could not read this file. It may be damaged, password-protected, or in an unsupported format — try a PDF, DOCX or TXT file.", "err");
+  }
+}
+
+/* ================= ATS RESUME CHECKER ================= */
+panel("atscheck", dropHTML("in-ats",".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain",false,"Add your resume (PDF, DOCX or TXT)") +
+ '<p style="color:var(--muted);font-size:13px;margin:12px 0 0"><b>Or paste your resume text:</b></p>'+
+ '<textarea id="atsPaste" class="ats-ta" rows="6" placeholder="Paste your resume text here\u2026"></textarea>'+
+ '<p style="color:var(--muted);font-size:13px;margin:12px 0 0"><b>Job description (optional — for keyword matching):</b></p>'+
+ '<textarea id="atsJd" class="ats-ta" rows="4" placeholder="Paste the job ad here \u2014 the checker will list which of its keywords your resume is missing\u2026"></textarea>'+
+ '<p style="color:var(--muted);font-size:13px">Your resume never leaves your device \u2014 checked entirely in your browser. This is an automated rule-based check, not a human recruiter and not a real ATS (real ATS systems vary); it checks what can be checked from text.</p>'+
+ '<div class="row"><button class="btn" id="go-ats">Check my resume</button></div>'+
+ '<div id="atsResult"></div>');
+wireDrop("in-ats");
+$("#go-ats").onclick = ()=>runAtsAnalysis($("#in-ats").files[0]||null, $("#atsPaste").value, $("#atsJd").value, $("#st-atscheck"), $("#atsResult"), "ats");
+
+/* ================= CV REVIEW ================= */
+panel("cvreview", dropHTML("in-cv",".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain",false,"Add your CV (PDF, DOCX or TXT)") +
+ '<p style="color:var(--muted);font-size:13px;margin:12px 0 0"><b>Or paste your CV text:</b></p>'+
+ '<textarea id="cvPaste" class="ats-ta" rows="6" placeholder="Paste your CV text here\u2026"></textarea>'+
+ '<p style="color:var(--muted);font-size:13px;margin:12px 0 0"><b>Job description (optional — for keyword suggestions):</b></p>'+
+ '<textarea id="cvJd" class="ats-ta" rows="4" placeholder="Paste the job ad here (optional)\u2026"></textarea>'+
+ '<p style="color:var(--muted);font-size:13px">Your resume never leaves your device \u2014 checked entirely in your browser. This is automated feedback from the same rule-based engine as the ATS checker, not a human review.</p>'+
+ '<div class="row"><button class="btn" id="go-cv">Review my CV</button></div>'+
+ '<div id="cvResult"></div>');
+wireDrop("in-cv");
+$("#go-cv").onclick = ()=>runAtsAnalysis($("#in-cv").files[0]||null, $("#cvPaste").value, $("#cvJd").value, $("#st-cvreview"), $("#cvResult"), "cv");
 
 activate("merge", false);
 </script>
