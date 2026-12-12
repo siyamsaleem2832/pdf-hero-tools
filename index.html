@@ -1406,7 +1406,7 @@ function buildCvReview(a){
   secs.push({name: "Header / Contact",
     good: goodC.length ? goodC : ["Nothing to praise yet — the header needs work."],
     missing: missC.length ? missC : [],
-    fix: missC.length ? "Put one clean line under your name: “City, Country · +92 300 1234567 · name@email.com · linkedin.com/in/name”. Recruiters decide in seconds whether they can reach you." : "Your header is complete — keep it to one line so it never wraps onto a second page."});
+    fix: missC.length ? "Put one clean line under your name: “Austin, TX · +1 (555) 014-2288 · name@email.com · linkedin.com/in/name”. Recruiters decide in seconds whether they can reach you." : "Your header is complete — keep it to one line so it never wraps onto a second page."});
   const sumWords = a.foundSec.summary;
   secs.push({name: "Summary",
     good: sumWords ? ["A Summary section exists — an ATS and a recruiter both look for it first."] : [],
@@ -1429,7 +1429,7 @@ function buildCvReview(a){
   secs.push({name: "Education",
     good: a.foundSec.education ? ["Education section present with a standard heading."] : [],
     missing: a.foundSec.education ? [] : ["No Education section found — add your degree, institution and year, even if your experience matters more."],
-    fix: a.foundSec.education ? "Check every entry has degree, institution and year — e.g. “BSc Computer Science, University of Karachi, 2021”. Drop school-level detail once you have a degree." : "Add it like this: “BSc Computer Science, University of Karachi, 2021”. One line per qualification is enough."});
+    fix: a.foundSec.education ? "Check every entry has degree, institution and year — e.g. “BSc Computer Science, University of Texas at Austin, 2021”. Drop school-level detail once you have a degree." : "Add it like this: “BSc Computer Science, University of Texas at Austin, 2021”. One line per qualification is enough."});
   const skGood = [];
   if(a.foundSec.skills) skGood.push("Skills section present with a standard heading.");
   if(a.foundSkills.length) skGood.push(a.foundSkills.length + " recognisable professional keywords found (" + a.foundSkills.slice(0, 6).join(", ") + (a.foundSkills.length > 6 ? ", …" : "") + ").");
@@ -1578,12 +1578,12 @@ panel("atsbuilder",
  '<h4 style="margin:16px 0 6px">2. Your details</h4>'+
  '<div id="bldForm">'+
  '<div class="bld-formgrid">'+
- '<label class="fld">Full name<input type="text" id="bldName" value="Ayesha Khan"></label>'+
+ '<label class="fld">Full name<input type="text" id="bldName" value="Emily Carter"></label>'+
  '<label class="fld">Job title<input type="text" id="bldTitle" value="Customer Service Representative"></label>'+
- '<label class="fld">Email<input type="text" id="bldEmail" value="ayesha.khan@email.com"></label>'+
- '<label class="fld">Phone<input type="text" id="bldPhone" value="+92 300 1234567"></label>'+
- '<label class="fld">LinkedIn<input type="text" id="bldLinked" value="linkedin.com/in/ayeshakhan"></label>'+
- '<label class="fld">Location (City, Country)<input type="text" id="bldLoc" value="Lahore, Pakistan"></label>'+
+ '<label class="fld">Email<input type="text" id="bldEmail" value="emily.carter@email.com"></label>'+
+ '<label class="fld">Phone<input type="text" id="bldPhone" value="+1 (555) 014-2288"></label>'+
+ '<label class="fld">LinkedIn<input type="text" id="bldLinked" value="linkedin.com/in/emilycarter"></label>'+
+ '<label class="fld">Location (City, Country)<input type="text" id="bldLoc" value="Austin, TX"></label>'+
  '</div>'+
  '<p style="color:var(--muted);font-size:13px;margin:14px 0 0"><b>Professional summary</b> — 3–4 lines: who you are, how many years, your strongest result.</p>'+
  '<textarea id="bldSummary" class="ats-ta" rows="3">Customer-focused service representative with 3 years of experience helping customers by phone and email. Known for resolving complaints quickly and keeping customers happy.</textarea>'+
@@ -1809,7 +1809,7 @@ function bldCheckScore(){
   const jobs = document.getElementById("bldJobs");
   jobs.innerHTML = bldJobHTML();
   jobs.querySelector(".bld-job-title").value = "Customer Service Representative";
-  jobs.querySelector(".bld-job-co").value = "ABC Pvt Ltd";
+  jobs.querySelector(".bld-job-co").value = "ABC Inc.";
   jobs.querySelector(".bld-job-dates").value = "Jan 2022 – Present";
   jobs.querySelector(".bld-job-bullets").value = "Helped customers with orders and complaints by phone and email\nResolved 40+ customer issues every week and raised satisfaction scores by 18%\nTrained 5 new team members on the helpdesk system";
   jobs.insertAdjacentHTML("beforeend", bldJobHTML());
@@ -1821,7 +1821,7 @@ function bldCheckScore(){
   const edus = document.getElementById("bldEdus");
   edus.innerHTML = bldEduHTML();
   edus.querySelector(".bld-edu-degree").value = "BBA";
-  edus.querySelector(".bld-edu-inst").value = "University of Karachi";
+  edus.querySelector(".bld-edu-inst").value = "University of Texas at Austin";
   edus.querySelector(".bld-edu-year").value = "2021";
 })();
 document.getElementById("bldAddJob").onclick = function(){ document.getElementById("bldJobs").insertAdjacentHTML("beforeend", bldJobHTML()); bldRender(); };
