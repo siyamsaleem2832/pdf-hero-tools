@@ -97,6 +97,12 @@ nav.main a:hover{background:var(--navy2);color:#fff}
 .docpage table{border-collapse:collapse;width:100%;margin:0 0 .8em;font-size:14px}
 .docpage td,.docpage th{border:1px solid #c9ced6;padding:6px 8px;text-align:left}
 .docpage img{max-width:100%;height:auto}
+/* Builder live preview: the sheet is a fixed 794px A4 page. On narrow screens
+   it is scaled down to fit its container (JS sets the wrapper size), so the
+   right edge is never cut off. Desktop (scale 1) is unchanged. */
+#bldWrap{overflow:hidden}
+.docscale{margin:0 auto}
+#bldPage{margin:0;transform-origin:top left}
 .drop input{display:none}
 .filelist{margin:14px 0 0;padding:0;list-style:none}
 .filelist li{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px}
@@ -290,6 +296,59 @@ a.card{text-decoration:none}
 .bp-degree{font-weight:800;color:var(--bp-main)}
 .bp-foot{margin:28px 0 0;border-top:1px solid #b9c4cf;padding-top:9px;font-size:11.5px;color:#666;text-align:left}
 .bld-tpl-executive .bp-foot{border-top-color:#d8c9a3}
+/* Scroll-reveal (JS adds .reveal, then .in; no-JS and reduced-motion stay visible) */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
+/* Homepage resume-tools hero banner */
+.resume-hero{background:linear-gradient(135deg,#0f2040 0%,#16294f 58%,#1d3560 100%);color:#fff;border-radius:18px;padding:30px;display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:center;overflow:hidden;margin-bottom:20px;border-bottom:5px solid var(--red)}
+.resume-hero .rh-eyebrow{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ff8a7a}
+.resume-hero h2{color:#fff;font-size:clamp(26px,3.6vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px}
+.resume-hero p{color:#c6d0e2;font-size:16px;margin:0 0 20px;max-width:520px}
+.rh-btns{display:flex;gap:10px;flex-wrap:wrap}
+.rh-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:10px;font-family:"Archivo";font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff}
+.rh-btn:hover{background:rgba(255,255,255,.18);color:#fff}
+.rh-btn.primary{background:var(--red);border-color:var(--red)}
+.rh-btn.primary:hover{background:var(--red-dark)}
+.rh-art svg{width:100%;height:auto;display:block}
+@media(max-width:760px){
+  .resume-hero{grid-template-columns:1fr;padding:24px 20px;gap:18px}
+  .rh-art{max-width:340px;margin:0 auto;width:100%}
+  .rh-btn{flex:1 1 150px}
+}
+/* Builder landing page rich sections */
+.bldpage{max-width:980px}
+.bldpage>p,.bldpage li{color:var(--muted);font-size:15px}
+.bldpage h2{font-size:24px;margin:30px 0 10px;letter-spacing:-.01em}
+.bld-hero{background:linear-gradient(135deg,#0f2040 0%,#16294f 58%,#1d3560 100%);color:#fff;border-radius:18px;padding:30px;border-bottom:5px solid var(--red);margin-bottom:22px}
+.bld-hero h2{color:#fff;font-size:clamp(25px,3.4vw,36px);line-height:1.1;margin:0 0 12px}
+.bld-hero p{color:#c6d0e2;font-size:16px;margin:0 0 18px;max-width:640px}
+.bld-hero .priv-line{display:flex;align-items:center;gap:8px;color:#a7f3d0;font-size:13px;font-weight:700;margin:14px 0 0}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}
+.tpl-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px}
+.tpl-card h3{margin:0;font-size:16px}
+.tpl-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tpl-use{padding:10px 14px;font-size:14px;align-self:flex-start}
+.tpl-mock{height:148px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;position:relative;padding:14px;box-sizing:border-box}
+.mock-line{display:block;height:6px;border-radius:3px;background:#d5dbe5;margin-bottom:7px}
+.mock-name{display:block;height:13px;border-radius:3px;margin-bottom:8px}
+.mock-head{display:block;height:8px;border-radius:3px;margin:13px 0 8px}
+.mock-classic .mock-name{background:#0f2040;width:62%}
+.mock-classic .mock-head{background:#0f2040;width:38%}
+.mock-modern{padding:0}
+.mock-modern .mm-band{background:#2e3a4a;height:44px;position:relative}
+.mock-modern .mm-photo{position:absolute;left:14px;top:12px;width:44px;height:44px;border-radius:50%;background:#0f2040;border:4px solid #fff;box-sizing:border-box}
+.mock-modern .mm-side{position:absolute;left:0;top:44px;bottom:0;width:34%;background:#e9e9e9;padding:26px 10px 0;box-sizing:border-box}
+.mock-modern .mm-main{position:absolute;left:34%;right:0;top:44px;bottom:0;padding:14px 14px 0 18px;box-sizing:border-box}
+.mock-pro .mock-name{background:#16324f;width:74%}
+.mock-pro .mock-head{background:#16324f;width:46%}
+.mock-pro .mock-accent{background:#3d6185;width:56%}
+.mock-exec .mock-name{background:#23272f;width:70%}
+.mock-exec .mock-head{background:#23272f;width:44%}
+.mock-exec .mock-accent{background:#b08d3e;width:54%}
+.cta-band{background:var(--navy);color:#fff;border-radius:16px;padding:26px;text-align:center;margin-top:30px}
+.cta-band h2{color:#fff;margin:0 0 8px}
+.cta-band p{color:#c6d0e2;margin:0 auto 18px;max-width:560px}
 </style>
 <script type="application/ld+json">
 {
@@ -693,6 +752,7 @@ function activate(id, scroll){
   document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on", p.id==="panel-"+id));
   const t = TOOLS.find(x=>x.id===id);
   $("#wsTitle").textContent = t.name; $("#wsDesc").textContent = t.desc;
+  if(id==="atsbuilder" && typeof bldFitPreview==="function") requestAnimationFrame(bldFitPreview);
   if(scroll) $("#workspace").scrollIntoView({behavior:"smooth", block:"start"});
 }
 /* Guide & footer shortcuts that open a specific tool */
@@ -1707,7 +1767,7 @@ $("#go-cv").onclick = ()=>runAtsAnalysis($("#in-cv").files[0]||null, $("#cvPaste
 
 /* ================= ATS RESUME BUILDER ================= */
 /* 100% client-side: the visitor fills a form, picks one of four designer
-   templates (Classic, Modern, Professional, Executive), and downloads a PDF
+   templates (Classic, Modern, Professional / Europass CV and Resume, Executive), and downloads a PDF
    that keeps the designer look (html2canvas + jsPDF, same as Word to PDF) or
    a real .docx (docx lib, same as PDF to Word) that is always a clean
    single-column ATS version. The built resume can be scored with the shared
@@ -1717,14 +1777,14 @@ let bldPhoto = "";
 const BLD_TPL_DESC = {
   classic: "Classic — left-aligned with bold navy headings and a thin accent line. Clean and current.",
   modern: "Modern — designer look: navy header band, your photo, grey sidebar and a timeline. Best as PDF for human readers.",
-  professional: "Professional — navy and steel-blue with structured sections and core competencies. Corporate and clean.",
+  professional: "Professional / Europass CV and Resume — navy and steel-blue with structured sections and core competencies. Corporate and clean.",
   executive: "Executive — charcoal and gold with an elegant serif name. A premium, senior-level feel."
 };
 panel("atsbuilder",
  '<p style="color:var(--muted);font-size:14px">Fill in the form and your professional resume builds itself below — pick from four designer templates. Everything runs in your browser: your details never leave your device.</p>'+
  '<p style="color:var(--muted);font-size:13px"><b>Designer look, ATS-safe file:</b> the PDF download keeps the full designer look of the template you pick. The Word (.docx) download is a clean single-column ATS version of your resume — standard headings, normal fonts — because that is what applicant tracking software reads best. Send the Word file when a job portal asks you to upload a resume; send the PDF when a human will read it.</p>'+
  '<h4 style="margin:16px 0 6px">1. Choose a template</h4>'+
- '<div class="chips" id="bldTpls"><span class="chip sel" data-tpl="classic">Classic</span><span class="chip" data-tpl="modern">Modern</span><span class="chip" data-tpl="professional">Professional</span><span class="chip" data-tpl="executive">Executive</span></div>'+
+ '<div class="chips" id="bldTpls"><span class="chip sel" data-tpl="classic">Classic</span><span class="chip" data-tpl="modern">Modern</span><span class="chip" data-tpl="professional">Professional / Europass CV and Resume</span><span class="chip" data-tpl="executive">Executive</span></div>'+
  '<p id="bldTplDesc" style="color:var(--muted);font-size:13px;margin:8px 0 0">Classic — left-aligned with bold navy headings and a thin accent line. Clean and current.</p>'+
  '<h4 style="margin:16px 0 6px">2. Your details</h4>'+
  '<div id="bldForm">'+
@@ -1757,7 +1817,7 @@ panel("atsbuilder",
  '<div class="row"><button class="btn" id="bldPdf">Download PDF</button><button class="btn secondary" id="bldDocx">Download Word (.docx)</button><button class="btn secondary" id="bldScore">Check my ATS score</button></div>'+
  '<div id="bldScoreResult"></div>'+
  '<h4 style="margin:20px 0 6px">Live preview — exactly what your PDF will look like</h4>'+
- '<div class="docwrap" id="bldWrap"><div class="docpage" id="bldPage"></div></div>'+
+ '<div class="docwrap" id="bldWrap"><div class="docscale" id="bldScale"><div class="docpage" id="bldPage"></div></div></div>'+
  '<p style="color:var(--muted);font-size:13px;margin-top:14px">Your resume never leaves your device — built entirely in your browser. This tool does not write your content with AI: you write your own words, and it gives you the structure, wording tips and the score. Want a human expert to polish it? <a href="#contact"><b>Contact us →</b></a></p>');
 
 function bldJobHTML(){
@@ -1977,7 +2037,33 @@ function bldRender(){
   document.getElementById("bldPage").innerHTML = bldPreviewHTML(d, bldTpl);
   document.getElementById("bldTplDesc").textContent = BLD_TPL_DESC[bldTpl];
   document.getElementById("bldHints").innerHTML = bldVerbHints(d);
+  bldFitPreview();
 }
+/* Scale the fixed 794px preview sheet to fit its container on narrow
+   screens; the wrapper takes the scaled size so layout height stays right.
+   Scale is capped at 1, so desktop rendering is unchanged. */
+function bldPreviewScale(availableWidth){
+  return Math.min(1, availableWidth / 794);
+}
+function bldFitPreview(){
+  const wrap = document.getElementById("bldWrap");
+  const scaleEl = document.getElementById("bldScale");
+  const page = document.getElementById("bldPage");
+  if(!wrap || !scaleEl || !page) return;
+  requestAnimationFrame(function(){
+    const available = wrap.clientWidth - 28; /* .docwrap padding 14px each side */
+    if(available <= 0) return; /* panel hidden — refit happens on activate */
+    const scale = bldPreviewScale(available);
+    page.style.transform = scale < 1 ? "scale(" + scale + ")" : "";
+    scaleEl.style.width = Math.round(794 * scale) + "px";
+    scaleEl.style.height = Math.round(page.offsetHeight * scale) + "px";
+  });
+}
+let bldFitTimer = null;
+window.addEventListener("resize", function(){
+  clearTimeout(bldFitTimer);
+  bldFitTimer = setTimeout(bldFitPreview, 120);
+});
 function bldFileName(d, ext){
   return (d.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "resume") + ext;
 }
@@ -1987,8 +2073,21 @@ async function bldDownloadPDF(){
   if(!window.html2canvas || !window.jspdf){ status(st, "PDF libraries are still loading — try again in a few seconds.", "err"); return; }
   try{
     status(st, "Building your PDF…", "work");
-    const el = document.getElementById("bldPage");
-    const canvas = await html2canvas(el, {scale: 2, useCORS: true, backgroundColor: "#ffffff", logging: false});
+    /* Render an unscaled off-screen clone at the full 794px sheet width, so
+       the mobile preview scaling never reduces PDF size or quality. */
+    const holder = document.createElement("div");
+    holder.style.cssText = "position:absolute;left:-99999px;top:0;width:794px;background:#fff";
+    const clone = document.getElementById("bldPage").cloneNode(true);
+    clone.removeAttribute("id");
+    clone.style.transform = "";
+    holder.appendChild(clone);
+    document.body.appendChild(holder);
+    let canvas;
+    try{
+      canvas = await html2canvas(clone, {scale: 2, useCORS: true, backgroundColor: "#ffffff", logging: false, width: 794, windowWidth: 1200});
+    }finally{
+      holder.remove();
+    }
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({unit: "pt", format: "a4", orientation: "portrait"});
     const pageW = 595.28, pageH = 841.89;
