@@ -205,6 +205,9 @@ footer .flinks{list-style:none;margin:0;padding:0;line-height:2}
 <meta name="robots" content="index, follow"/>
 <style>
 a.card{text-decoration:none}
+/* Sticky header is ~62px tall: anchored sections (workspace after a hero
+   button click, #tools/#how/#faq) must land below it, not under it. */
+.section,#workspace{scroll-margin-top:76px}
 .cardlink{display:block;font-size:12px;font-weight:700;color:var(--red);margin-top:2px}
 .toolintro{max-width:780px}
 .toolintro p,.toolintro li{color:var(--muted);font-size:15px}
@@ -418,7 +421,7 @@ a.card{text-decoration:none}
   <a class="logo" href="#top"><span class="logo-mark">H</span><span><b>PDF<span>Hero</span>Tools</b><small>PDFHeroTools.com — free PDF &amp; image tools</small></span></a>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="main" id="mainNav">
-    <a href="#tools">All tools</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="/#tools">All tools</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
   <span class="badge-free">100% FREE · NO SIGN-UP</span>
 </div></header>
@@ -433,11 +436,6 @@ a.card{text-decoration:none}
 </div></div>
 
 <main class="wrap">
-  <section class="section" id="tools">
-    <h2>All tools</h2>
-    <p class="sub">16 free tools. No sign-up, no watermark. Tap any tool to open it below.</p>
-    <div class="grid" id="gridAll"></div>
-  </section>
 
   
 <section class="section" style="padding-top:0"><div class="bldpage">
@@ -509,7 +507,7 @@ a.card{text-decoration:none}
 </div></section>
 <section class="section" style="padding-top:0">
     <div class="workspace" id="workspace">
-      <div class="ws-head"><div><h3 id="wsTitle">Merge PDF</h3><p id="wsDesc">Combine multiple PDFs into one file, in the order you choose.</p></div></div>
+      <div class="ws-head"><div><h3 id="wsTitle">ATS Resume Builder</h3><p id="wsDesc">Build a professional resume free, in your browser. Four designer templates, live preview, PDF &amp; ATS Word download, plus an ATS score — no sign-up.</p></div></div>
       <div class="ws-body" id="wsBody"><!-- panels injected --></div>
     </div>
     <p style="color:var(--muted);font-size:13px;margin-top:12px">Best results with files under 50–100 MB per tool — very large PDFs use a lot of browser memory. If a file is password-protected, remove the password first in your PDF reader.</p>
@@ -752,7 +750,7 @@ function makeCard(t){
   return b;
 }
 const gridAll=document.getElementById("gridAll");
-TOOLS.forEach(t=>gridAll.appendChild(makeCard(t)));
+if(gridAll) TOOLS.forEach(t=>gridAll.appendChild(makeCard(t)));
 function activate(id, scroll){
   document.querySelectorAll(".card").forEach(c=>c.classList.toggle("active", c.dataset.id===id));
   document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on", p.id==="panel-"+id));
@@ -764,6 +762,7 @@ function activate(id, scroll){
 /* Guide & footer shortcuts that open a specific tool */
 document.querySelectorAll("[data-open-tool]").forEach(a=>{
   a.addEventListener("click", e=>{
+    if(a.dataset.openTool!=="atsbuilder") return; /* follow the link to that tool's page */
     e.preventDefault();
     showPage("home");
     activate(a.dataset.openTool, true);
@@ -853,542 +852,6 @@ function showToast(msg){ let t=document.getElementById("toast"); if(!t){ t=docum
 const needLib = ()=>{ if(!window.PDFLib){ showToast("PDF library is still loading — check your connection and try again in a few seconds."); return false; } return true; };
 </script>
 <script>
-/* ================= MERGE ================= */
-panel("merge", dropHTML("in-merge","application/pdf",true,"Add 2 or more PDFs") + '<div class="row"><span style="color:var(--muted);font-size:13px">Use ↑ ↓ on each file to set the order they will be joined.</span></div><button class="btn" id="go-merge">Merge PDFs</button>');
-wireDrop("in-merge");
-$("#go-merge").onclick = async ()=>{
-  const st=$("#st-merge"), files=Array.from($("#in-merge").files);
-  if(files.length<2){ status(st,"Please add at least 2 PDF files.","err"); return; }
-  if(!needLib()) return;
-  try{
-    status(st,"Merging "+files.length+" files…","work");
-    const {PDFDocument}=PDFLib; const out=await PDFDocument.create();
-    for(const f of files){ const src=await PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true}); const pages=await out.copyPages(src, src.getPageIndices()); pages.forEach(p=>out.addPage(p)); }
-    const bytes=await out.save();
-    download(new Blob([bytes],{type:"application/pdf"}), "merged.pdf");
-    status(st,"Done — <b>merged.pdf</b> downloaded ("+fmt(bytes.length)+", "+out.getPageCount()+" pages).","ok");
-  }catch(e){ status(st,"Could not merge these files. One of them may be damaged or password-protected.","err"); }
-};
-
-/* ================= COMPRESS ================= */
-let compTarget = 200*1024;
-panel("compress", dropHTML("in-comp","application/pdf",false,"Add one PDF to compress") +
- '<div class="row"><label class="fld"><span>Target size</span><div class="chips" id="compChips">'+
- '<button class="chip" data-kb="100">100 KB</button><button class="chip sel" data-kb="200">200 KB</button><button class="chip" data-kb="500">500 KB</button><button class="chip" data-kb="1024">1 MB</button><button class="chip" data-kb="0">Balanced (no target)</button></div></label></div>'+
- '<p style="color:var(--muted);font-size:13px;margin:0">Pages are re-rendered as optimised images and quality is adjusted until the file is at or under your target. Best for scanned &amp; photo-heavy PDFs and for portal/form uploads with a size limit.</p>'+
- '<div class="row"><button class="btn" id="go-comp">Compress PDF</button></div><div class="result" id="compResult"></div>');
-wireDrop("in-comp");
-document.querySelectorAll("#compChips .chip").forEach(c=>c.onclick=()=>{ document.querySelectorAll("#compChips .chip").forEach(x=>x.classList.remove("sel")); c.classList.add("sel"); compTarget = parseInt(c.dataset.kb)*1024; });
-async function buildCompressed(file, scale, quality){
-  const data = await file.arrayBuffer();
-  const pdf = await pdfjsLib.getDocument({data: data.slice(0)}).promise;
-  const {PDFDocument}=PDFLib; const out=await PDFDocument.create();
-  for(let i=1;i<=pdf.numPages;i++){
-    const page=await pdf.getPage(i);
-    const v1=page.getViewport({scale:1}); const v=page.getViewport({scale:scale});
-    const cv=document.createElement("canvas"); cv.width=v.width; cv.height=v.height;
-    await page.render({canvasContext:cv.getContext("2d"), viewport:v}).promise;
-    const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",quality));
-    const img=await out.embedJpg(await blob.arrayBuffer());
-    const pg=out.addPage([v1.width, v1.height]); pg.drawImage(img,{x:0,y:0,width:v1.width,height:v1.height});
-  }
-  return out.save();
-}
-$("#go-comp").onclick = async ()=>{
-  const st=$("#st-compress"), f=$("#in-comp").files[0];
-  if(!f){ status(st,"Please add a PDF first.","err"); return; }
-  if(!needLib()||!window.pdfjsLib){ status(st,"Libraries are still loading — try again in a few seconds.","err"); return; }
-  try{
-    let bytes, label="";
-    if(compTarget===0){
-      status(st,"Compressing (balanced quality)…","work");
-      bytes=await buildCompressed(f,1.6,0.62); label="balanced quality";
-    } else {
-      const attempts=[{s:1.7,q:.72},{s:1.5,q:.55},{s:1.3,q:.42},{s:1.1,q:.3},{s:.9,q:.2}];
-      for(let i=0;i<attempts.length;i++){
-        status(st,"Compressing… attempt "+(i+1)+" of "+attempts.length+" (target "+fmt(compTarget)+")","work");
-        bytes=await buildCompressed(f,attempts[i].s,attempts[i].q);
-        label="quality step "+(i+1);
-        if(bytes.length<=compTarget) break;
-      }
-    }
-    download(new Blob([bytes],{type:"application/pdf"}), baseName(f)+"-compressed.pdf");
-    const pct=Math.max(0,Math.round((1-bytes.length/f.size)*100));
-    status(st,"Done — <b>"+esc(baseName(f))+"-compressed.pdf</b> downloaded.<div class='stat' style='margin-top:8px'><span>Original<b>"+fmt(f.size)+"</b></span><span>Compressed<b>"+fmt(bytes.length)+"</b></span><span>Saved<b>"+pct+"%</b></span></div>"+(compTarget>0&&bytes.length>compTarget?"<br>This PDF could not be squeezed under "+fmt(compTarget)+" without making pages unreadable — you got the smallest readable version.":""), "ok");
-  }catch(e){ status(st,"Could not compress this PDF. It may be damaged or password-protected.","err"); }
-};
-
-/* ================= JPG TO PDF ================= */
-panel("jpg2pdf", dropHTML("in-j2p","image/*",true,"Add images (JPG, PNG, WebP)") +
- '<div class="row"><label class="fld"><span>Page size</span><select id="j2pSize"><option value="fit">Fit to image</option><option value="a4">A4</option><option value="letter">Letter</option></select></label>'+
- '<label class="fld"><span>Margin</span><select id="j2pMargin"><option value="0">None</option><option value="24">Small</option><option value="48">Large</option></select></label></div>'+
- '<div class="row"><span style="color:var(--muted);font-size:13px">Use ↑ ↓ on each image to set the page order.</span></div><button class="btn" id="go-j2p">Create PDF</button>');
-wireDrop("in-j2p");
-function loadImg(file){ return new Promise((res,rej)=>{ const url=URL.createObjectURL(file); const im=new Image(); im.onload=()=>res({im,url}); im.onerror=rej; im.src=url; }); }
-async function imageToJpegBytes(file){
-  const {im,url}=await loadImg(file);
-  if(/jpe?g$/i.test(file.type)){ URL.revokeObjectURL(url); return {bytes: await file.arrayBuffer(), w: im.naturalWidth, h: im.naturalHeight, jpg:true}; }
-  const cv=document.createElement("canvas"); cv.width=im.naturalWidth; cv.height=im.naturalHeight;
-  const cx=cv.getContext("2d"); cx.fillStyle="#fff"; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(im,0,0);
-  URL.revokeObjectURL(url);
-  const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",0.92));
-  return {bytes: await blob.arrayBuffer(), w: cv.width, h: cv.height, jpg:true};
-}
-$("#go-j2p").onclick = async ()=>{
-  const st=$("#st-jpg2pdf"), files=Array.from($("#in-j2p").files);
-  if(!files.length){ status(st,"Please add at least one image.","err"); return; }
-  if(!needLib()) return;
-  try{
-    status(st,"Building your PDF from "+files.length+" image(s)…","work");
-    const {PDFDocument}=PDFLib; const out=await PDFDocument.create();
-    const mode=$("#j2pSize").value, margin=parseInt($("#j2pMargin").value);
-    for(const f of files){
-      const d=await imageToJpegBytes(f);
-      const emb=await out.embedJpg(d.bytes);
-      let pw, ph;
-      if(mode==="a4"){ pw=595.28; ph=841.89; } else if(mode==="letter"){ pw=612; ph=792; }
-      else { const s=Math.min(1, 842/Math.max(d.w,d.h)); pw=d.w*0.75*s; ph=d.h*0.75*s; if(pw<60){pw=60;} if(ph<60){ph=60;} }
-      const page=out.addPage([pw,ph]);
-      const aw=pw-margin*2, ah=ph-margin*2, sc=Math.min(aw/d.w, ah/d.h);
-      const w=d.w*sc, h=d.h*sc;
-      page.drawImage(emb,{x:(pw-w)/2, y:(ph-h)/2, width:w, height:h});
-    }
-    const bytes=await out.save();
-    download(new Blob([bytes],{type:"application/pdf"}), "images.pdf");
-    status(st,"Done — <b>images.pdf</b> downloaded ("+fmt(bytes.length)+", "+out.getPageCount()+" pages).","ok");
-  }catch(e){ status(st,"Could not build the PDF from these images.","err"); }
-};
-
-/* ================= PDF TO IMAGE ================= */
-panel("pdf2img", dropHTML("in-p2i","application/pdf",false,"Add one PDF") +
- '<div class="row"><label class="fld"><span>Format</span><select id="p2iFmt"><option value="png">PNG (sharpest)</option><option value="jpeg">JPG (smaller)</option></select></label>'+
- '<label class="fld"><span>Resolution</span><select id="p2iScale"><option value="1">72 DPI — screen</option><option value="2" selected>144 DPI — good</option><option value="3">216 DPI — print</option></select></label></div>'+
- '<button class="btn" id="go-p2i">Convert pages to images</button>');
-wireDrop("in-p2i");
-$("#go-p2i").onclick = async ()=>{
-  const st=$("#st-pdf2img"), f=$("#in-p2i").files[0];
-  if(!f){ status(st,"Please add a PDF first.","err"); return; }
-  if(!window.pdfjsLib){ status(st,"PDF reader is still loading — try again in a few seconds.","err"); return; }
-  try{
-    const fmtSel=$("#p2iFmt").value, scale=parseFloat($("#p2iScale").value), mime=fmtSel==="png"?"image/png":"image/jpeg", ext=fmtSel==="png"?"png":"jpg";
-    const pdf=await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
-    const zip=new JSZip(); let single=null;
-    for(let i=1;i<=pdf.numPages;i++){
-      status(st,"Rendering page "+i+" of "+pdf.numPages+"…","work");
-      const page=await pdf.getPage(i); const v=page.getViewport({scale:scale});
-      const cv=document.createElement("canvas"); cv.width=v.width; cv.height=v.height;
-      const cx=cv.getContext("2d"); if(mime==="image/jpeg"){ cx.fillStyle="#fff"; cx.fillRect(0,0,cv.width,cv.height); }
-      await page.render({canvasContext:cx, viewport:v}).promise;
-      const blob=await new Promise(r=>cv.toBlob(r,mime,0.92));
-      if(pdf.numPages===1) single={blob,name:baseName(f)+"-page1."+ext}; else zip.file(baseName(f)+"-page"+String(i).padStart(2,"0")+"."+ext, blob);
-    }
-    if(single){ download(single.blob, single.name); status(st,"Done — <b>"+esc(single.name)+"</b> downloaded ("+fmt(single.blob.size)+").","ok"); }
-    else { const zb=await zip.generateAsync({type:"blob"}); download(zb, baseName(f)+"-pages.zip"); status(st,"Done — <b>"+esc(baseName(f))+"-pages.zip</b> downloaded with "+pdf.numPages+" page images ("+fmt(zb.size)+").","ok"); }
-  }catch(e){ status(st,"Could not read this PDF. It may be damaged or password-protected.","err"); }
-};
-
-/* ================= SPLIT ================= */
-panel("split", dropHTML("in-split","application/pdf",false,"Add one PDF") +
- '<div class="row"><label class="fld"><span>Pages to extract (e.g. 1-3, 5, 8-10)</span><input type="text" id="splitRange" placeholder="1-3, 5"></label></div>'+
- '<div class="row"><button class="btn" id="go-split-range">Extract these pages</button><button class="btn secondary" id="go-split-all">Split every page (ZIP)</button></div>');
-wireDrop("in-split");
-function parseRange(txt, max){
-  const set=new Set();
-  txt.split(",").forEach(part=>{ part=part.trim(); if(!part) return;
-    if(part.includes("-")){ const [a,b]=part.split("-").map(Number); for(let i=Math.min(a,b);i<=Math.max(a,b);i++) if(i>=1&&i<=max) set.add(i); }
-    else { const n=Number(part); if(n>=1&&n<=max) set.add(n); }
-  });
-  return Array.from(set).sort((a,b)=>a-b);
-}
-$("#go-split-range").onclick = async ()=>{
-  const st=$("#st-split"), f=$("#in-split").files[0], txt=$("#splitRange").value.trim();
-  if(!f){ status(st,"Please add a PDF first.","err"); return; }
-  if(!txt){ status(st,"Type the pages to extract, e.g. 1-3, 5.","err"); return; }
-  if(!needLib()) return;
-  try{
-    const {PDFDocument}=PDFLib; const src=await PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});
-    const pages=parseRange(txt, src.getPageCount());
-    if(!pages.length){ status(st,"No valid pages in that range — the PDF has "+src.getPageCount()+" pages.","err"); return; }
-    const out=await PDFDocument.create(); const copied=await out.copyPages(src, pages.map(p=>p-1)); copied.forEach(p=>out.addPage(p));
-    const bytes=await out.save();
-    download(new Blob([bytes],{type:"application/pdf"}), baseName(f)+"-pages-"+pages.join("-")+".pdf");
-    status(st,"Done — extracted "+pages.length+" page(s): "+pages.join(", ")+".","ok");
-  }catch(e){ status(st,"Could not split this PDF.","err"); }
-};
-$("#go-split-all").onclick = async ()=>{
-  const st=$("#st-split"), f=$("#in-split").files[0];
-  if(!f){ status(st,"Please add a PDF first.","err"); return; }
-  if(!needLib()) return;
-  try{
-    const {PDFDocument}=PDFLib; const src=await PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});
-    const zip=new JSZip();
-    for(let i=0;i<src.getPageCount();i++){
-      status(st,"Splitting page "+(i+1)+" of "+src.getPageCount()+"…","work");
-      const out=await PDFDocument.create(); const [p]=await out.copyPages(src,[i]); out.addPage(p);
-      zip.file(baseName(f)+"-page"+String(i+1).padStart(2,"0")+".pdf", await out.save());
-    }
-    const zb=await zip.generateAsync({type:"blob"});
-    download(zb, baseName(f)+"-split.zip");
-    status(st,"Done — <b>"+esc(baseName(f))+"-split.zip</b> with "+src.getPageCount()+" separate PDFs.","ok");
-  }catch(e){ status(st,"Could not split this PDF.","err"); }
-};
-</script>
-<script>
-/* ================= ORGANIZE ================= */
-let orgState = []; // {idx, rot, deleted}
-let orgFile = null;
-panel("organize", dropHTML("in-org","application/pdf",false,"Add one PDF to organize") +
- '<p style="color:var(--muted);font-size:13px">↻ rotates a page 90°, ✕ removes it, ← → changes its order. Nothing is final until you export.</p>'+
- '<div class="thumbs" id="orgThumbs"></div><div class="row"><button class="btn" id="go-org" disabled>Export organized PDF</button></div>');
-wireDrop("in-org", async ()=>{
-  const f=$("#in-org").files[0]; orgFile=f||null; orgState=[];
-  const box=$("#orgThumbs"); box.innerHTML=""; $("#go-org").disabled=true;
-  if(!f) return;
-  const st=$("#st-organize");
-  if(!window.pdfjsLib){ status(st,"PDF reader is still loading — re-add the file in a few seconds.","err"); return; }
-  try{
-    status(st,"Reading pages…","work");
-    const pdf=await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
-    for(let i=1;i<=pdf.numPages;i++){
-      const page=await pdf.getPage(i); const v=page.getViewport({scale:0.4});
-      const cv=document.createElement("canvas"); cv.width=v.width; cv.height=v.height;
-      await page.render({canvasContext:cv.getContext("2d"), viewport:v}).promise;
-      orgState.push({idx:i-1, rot:0, deleted:false, thumb:cv.toDataURL("image/jpeg",0.7)});
-    }
-    renderOrg(); status(st, pdf.numPages+" pages loaded. Arrange them, then export.","ok"); $("#go-org").disabled=false;
-  }catch(e){ status(st,"Could not read this PDF.","err"); }
-});
-function renderOrg(){
-  const box=$("#orgThumbs"); box.innerHTML="";
-  orgState.forEach((p,pos)=>{
-    const d=document.createElement("div"); d.className="thumb"; if(p.deleted) d.style.opacity=".35";
-    d.innerHTML='<img src="'+p.thumb+'" alt="Page '+(p.idx+1)+'" style="transform:rotate('+p.rot+'deg)"><div class="pg">Page '+(p.idx+1)+(p.rot?' · '+p.rot+'°':'')+(p.deleted?' · removed':'')+'</div>';
-    const acts=document.createElement("div"); acts.className="acts";
-    const mk=(t,fn)=>{ const b=document.createElement("button"); b.className="mini"; b.textContent=t; b.onclick=fn; return b; };
-    acts.append(
-      mk("←",()=>{ if(pos>0){ [orgState[pos-1],orgState[pos]]=[orgState[pos],orgState[pos-1]]; renderOrg(); } }),
-      mk("↻",()=>{ p.rot=(p.rot+90)%360; renderOrg(); }),
-      mk(p.deleted?"Restore":"✕",()=>{ p.deleted=!p.deleted; renderOrg(); }),
-      mk("→",()=>{ if(pos<orgState.length-1){ [orgState[pos+1],orgState[pos]]=[orgState[pos],orgState[pos+1]]; renderOrg(); } })
-    );
-    d.appendChild(acts); box.appendChild(d);
-  });
-}
-$("#go-org").onclick = async ()=>{
-  const st=$("#st-organize");
-  if(!orgFile||!orgState.some(p=>!p.deleted)){ status(st,"Add a PDF and keep at least one page.","err"); return; }
-  if(!needLib()) return;
-  try{
-    status(st,"Exporting…","work");
-    const {PDFDocument, degrees}=PDFLib;
-    const src=await PDFDocument.load(await orgFile.arrayBuffer(),{ignoreEncryption:true});
-    const out=await PDFDocument.create();
-    const keep=orgState.filter(p=>!p.deleted);
-    const copied=await out.copyPages(src, keep.map(p=>p.idx));
-    copied.forEach((pg,i)=>{ const existing=pg.getRotation().angle; pg.setRotation(degrees((existing+keep[i].rot)%360)); out.addPage(pg); });
-    const bytes=await out.save();
-    download(new Blob([bytes],{type:"application/pdf"}), baseName(orgFile)+"-organized.pdf");
-    status(st,"Done — <b>"+esc(baseName(orgFile))+"-organized.pdf</b> downloaded with "+keep.length+" pages.","ok");
-  }catch(e){ status(st,"Could not export this PDF.","err"); }
-};
-
-/* ================= WATERMARK ================= */
-panel("watermark", dropHTML("in-wm","application/pdf",false,"Add one PDF") +
- '<div class="row"><label class="fld"><span>Watermark text</span><input type="text" id="wmText" value="CONFIDENTIAL" maxlength="60"></label>'+
- '<label class="fld"><span>Style</span><select id="wmStyle"><option value="diag">Diagonal, across each page</option><option value="bottom">Bottom centre, small</option><option value="tile">Tiled, repeated</option></select></label></div>'+
- '<div class="row"><label class="fld"><span>Opacity: <b id="wmOpVal">35%</b></span><input type="range" id="wmOp" min="10" max="90" value="35"></label>'+
- '<label class="fld"><span>Colour</span><select id="wmColor"><option value="grey">Grey</option><option value="red">Red</option><option value="navy">Navy</option><option value="black">Black</option></select></label></div>'+
- '<button class="btn" id="go-wm">Add watermark &amp; download</button>');
-wireDrop("in-wm");
-$("#wmOp").oninput = e=> $("#wmOpVal").textContent = e.target.value+"%";
-$("#go-wm").onclick = async ()=>{
-  const st=$("#st-watermark"), f=$("#in-wm").files[0], text=$("#wmText").value.trim();
-  if(!f){ status(st,"Please add a PDF first.","err"); return; }
-  if(!text){ status(st,"Type the watermark text.","err"); return; }
-  if(!needLib()) return;
-  try{
-    status(st,"Stamping every page…","work");
-    const {PDFDocument, StandardFonts, rgb, degrees}=PDFLib;
-    const doc=await PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});
-    const font=await doc.embedFont(StandardFonts.HelveticaBold);
-    const colors={grey:rgb(0.45,0.47,0.52), red:rgb(0.85,0.14,0.14), navy:rgb(0.06,0.13,0.25), black:rgb(0.05,0.05,0.05)};
-    const col=colors[$("#wmColor").value], op=parseInt($("#wmOp").value)/100, style=$("#wmStyle").value;
-    doc.getPages().forEach(page=>{
-      const {width, height}=page.getSize();
-      if(style==="diag"){
-        const size=Math.max(24, Math.min(64, width/ (text.length*0.62) ));
-        const tw=font.widthOfTextAtSize(text,size);
-        page.drawText(text,{x:(width-tw*0.72)/2, y:height/2, size:size, font:font, color:col, opacity:op, rotate:degrees(38)});
-      } else if(style==="bottom"){
-        const size=13, tw=font.widthOfTextAtSize(text,size);
-        page.drawText(text,{x:(width-tw)/2, y:26, size:size, font:font, color:col, opacity:Math.min(1,op+0.25)});
-      } else {
-        const size=20, tw=font.widthOfTextAtSize(text,size);
-        for(let y=40;y<height;y+=150) for(let x=20;x<width;x+=tw+70)
-          page.drawText(text,{x:x, y:y, size:size, font:font, color:col, opacity:op, rotate:degrees(24)});
-      }
-    });
-    const bytes=await doc.save();
-    download(new Blob([bytes],{type:"application/pdf"}), baseName(f)+"-watermarked.pdf");
-    status(st,"Done — <b>"+esc(baseName(f))+"-watermarked.pdf</b> downloaded ("+doc.getPageCount()+" pages stamped).","ok");
-  }catch(e){ status(st,"Could not watermark this PDF.","err"); }
-};
-
-/* ================= IMAGE COMPRESSOR ================= */
-let icFile=null, icResult=null;
-panel("imgcompress", dropHTML("in-ic","image/*",false,"Add one image (JPG, PNG, WebP)") +
- '<div class="row"><label class="fld"><span>Quality: <b id="icQVal">70%</b></span><input type="range" id="icQ" min="10" max="95" value="70"></label>'+
- '<label class="fld"><span>Output format</span><select id="icFmt"><option value="keep">Keep original</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP (smallest)</option><option value="image/png">PNG</option></select></label></div>'+
- '<div class="result" id="icResult"></div>');
-wireDrop("in-ic", ()=>{ icFile=$("#in-ic").files[0]||null; runIC(); });
-$("#icQ").oninput = e=>{ $("#icQVal").textContent=e.target.value+"%"; runIC(); };
-$("#icFmt").onchange = runIC;
-let icTimer=null;
-function runIC(){ clearTimeout(icTimer); icTimer=setTimeout(doIC, 180); }
-async function doIC(){
-  const box=$("#icResult"); if(!icFile){ box.innerHTML=""; return; }
-  const {im,url}=await loadImg(icFile);
-  let mime=$("#icFmt").value; if(mime==="keep") mime=icFile.type||"image/jpeg";
-  const cv=document.createElement("canvas"); cv.width=im.naturalWidth; cv.height=im.naturalHeight;
-  const cx=cv.getContext("2d"); if(mime==="image/jpeg"){ cx.fillStyle="#fff"; cx.fillRect(0,0,cv.width,cv.height); }
-  cx.drawImage(im,0,0); URL.revokeObjectURL(url);
-  const q=parseInt($("#icQ").value)/100;
-  const blob=await new Promise(r=>cv.toBlob(r,mime,q)); icResult=blob;
-  const ext=mime==="image/png"?"png":mime==="image/webp"?"webp":"jpg";
-  const pct=Math.round((1-blob.size/icFile.size)*100);
-  box.innerHTML='<img src="'+URL.createObjectURL(blob)+'" alt="Compressed preview"><div><div class="stat"><span>Original<b>'+fmt(icFile.size)+'</b></span><span>Compressed<b>'+fmt(blob.size)+'</b></span><span>'+(pct>=0?"Saved":"Change")+'<b>'+Math.abs(pct)+'%</b></span></div><div class="row"><button class="btn" id="icDl">Download compressed image</button></div></div>';
-  $("#icDl").onclick=()=>download(blob, baseName(icFile)+"-compressed."+ext);
-}
-
-/* ================= IMAGE RESIZER ================= */
-let rzLock=true, rzRatio=1, rzFile=null;
-panel("imgresize", dropHTML("in-rz","image/*",false,"Add one image to resize") +
- '<div class="row"><label class="fld"><span>Width (px)</span><input type="number" id="rzW" min="1"></label>'+
- '<label class="fld"><span>Height (px)</span><input type="number" id="rzH" min="1"></label>'+
- '<label class="fld"><span>Aspect ratio</span><button class="chip sel" id="rzLockBtn" type="button">🔒 Locked</button></label></div>'+
- '<div class="row"><span style="font-weight:700;font-size:13px">Quick size:</span><div class="chips" id="rzChips"><button class="chip" data-p="25">25%</button><button class="chip" data-p="50">50%</button><button class="chip" data-p="75">75%</button><button class="chip" data-p="100">100%</button></div></div>'+
- '<div class="row"><label class="fld"><span>Output format</span><select id="rzFmt"><option value="keep">Keep original</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label></div>'+
- '<div class="row"><button class="btn" id="go-rz">Resize &amp; download</button></div><div class="result" id="rzResult"></div>');
-wireDrop("in-rz", async ()=>{ rzFile=$("#in-rz").files[0]||null; if(!rzFile) return; const {im,url}=await loadImg(rzFile); $("#rzW").value=im.naturalWidth; $("#rzH").value=im.naturalHeight; rzRatio=im.naturalWidth/im.naturalHeight; URL.revokeObjectURL(url); });
-$("#rzLockBtn").onclick=()=>{ rzLock=!rzLock; $("#rzLockBtn").textContent=rzLock?"🔒 Locked":"🔓 Free"; $("#rzLockBtn").classList.toggle("sel",rzLock); };
-$("#rzW").oninput=e=>{ if(rzLock&&e.target.value) $("#rzH").value=Math.max(1,Math.round(e.target.value/rzRatio)); };
-$("#rzH").oninput=e=>{ if(rzLock&&e.target.value) $("#rzW").value=Math.max(1,Math.round(e.target.value*rzRatio)); };
-document.querySelectorAll("#rzChips .chip").forEach(c=>c.onclick=async()=>{ if(!rzFile) return; const {im,url}=await loadImg(rzFile); const p=parseInt(c.dataset.p)/100; $("#rzW").value=Math.round(im.naturalWidth*p); $("#rzH").value=Math.round(im.naturalHeight*p); URL.revokeObjectURL(url); });
-$("#go-rz").onclick=async()=>{
-  const st=$("#st-imgresize"); if(!rzFile){ status(st,"Please add an image first.","err"); return; }
-  const w=parseInt($("#rzW").value), h=parseInt($("#rzH").value);
-  if(!w||!h||w<1||h<1){ status(st,"Enter a valid width and height.","err"); return; }
-  const {im,url}=await loadImg(rzFile);
-  let mime=$("#rzFmt").value; if(mime==="keep") mime=rzFile.type||"image/png";
-  const cv=document.createElement("canvas"); cv.width=w; cv.height=h;
-  const cx=cv.getContext("2d"); if(mime==="image/jpeg"){ cx.fillStyle="#fff"; cx.fillRect(0,0,w,h); }
-  cx.drawImage(im,0,0,w,h); URL.revokeObjectURL(url);
-  const blob=await new Promise(r=>cv.toBlob(r,mime,0.92));
-  const ext=mime==="image/png"?"png":mime==="image/webp"?"webp":"jpg";
-  download(blob, baseName(rzFile)+"-"+w+"x"+h+"."+ext);
-  $("#rzResult").innerHTML='<img src="'+URL.createObjectURL(blob)+'" alt="Resized preview"><div class="stat"><span>New size<b>'+w+' × '+h+' px</b></span><span>File<b>'+fmt(blob.size)+'</b></span></div>';
-  status(st,"Done — resized image downloaded.","ok");
-};
-
-/* ================= IMAGE CONVERTER ================= */
-panel("imgconvert", dropHTML("in-cv","image/*",false,"Add one image to convert") +
- '<div class="row"><label class="fld"><span>Convert to</span><select id="cvFmt"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></label>'+
- '<label class="fld"><span>Quality (JPG / WebP): <b id="cvQVal">90%</b></span><input type="range" id="cvQ" min="30" max="100" value="90"></label></div>'+
- '<div class="row"><button class="btn" id="go-cv">Convert &amp; download</button></div><div class="result" id="cvResult"></div>');
-wireDrop("in-cv");
-$("#cvQ").oninput=e=> $("#cvQVal").textContent=e.target.value+"%";
-$("#go-cv").onclick=async()=>{
-  const st=$("#st-imgconvert"), f=$("#in-cv").files[0];
-  if(!f){ status(st,"Please add an image first.","err"); return; }
-  const mime=$("#cvFmt").value, q=parseInt($("#cvQ").value)/100;
-  const {im,url}=await loadImg(f);
-  const cv=document.createElement("canvas"); cv.width=im.naturalWidth; cv.height=im.naturalHeight;
-  const cx=cv.getContext("2d"); if(mime==="image/jpeg"){ cx.fillStyle="#fff"; cx.fillRect(0,0,cv.width,cv.height); }
-  cx.drawImage(im,0,0); URL.revokeObjectURL(url);
-  const blob=await new Promise(r=>cv.toBlob(r,mime,q));
-  const ext=mime==="image/png"?"png":mime==="image/webp"?"webp":"jpg";
-  download(blob, baseName(f)+"."+ext);
-  $("#cvResult").innerHTML='<img src="'+URL.createObjectURL(blob)+'" alt="Converted preview"><div class="stat"><span>From<b>'+fmt(f.size)+'</b></span><span>To '+ext.toUpperCase()+'<b>'+fmt(blob.size)+'</b></span></div>';
-  status(st,"Done — converted image downloaded.","ok");
-};
-
-/* ================= BACKGROUND REMOVER ================= */
-let bgFile=null, bgBlob=null, bgTimer=null;
-panel("bgremove", dropHTML("in-bg","image/*",false,"Add one image (JPG, PNG, WebP)") +
- '<p style="color:var(--muted);font-size:13px">Works best on solid backgrounds — product photos, logos, portraits on a plain backdrop. Processed at up to 1600 px on the longest side.</p>'+
- '<div class="row"><label class="fld"><span>Tolerance: <b id="bgTolVal">20</b> — higher removes more</span><input type="range" id="bgTol" min="4" max="60" value="20"></label>'+
- '<label class="fld"><span>Edge softness</span><select id="bgFeather"><option value="0">Sharp</option><option value="1" selected>Soft</option><option value="2">Extra soft</option></select></label></div>'+
- '<div class="row"><button class="btn" id="go-bg" disabled>Download transparent PNG</button></div><div class="result" id="bgResult"></div>');
-wireDrop("in-bg", ()=>{ bgFile=$("#in-bg").files[0]||null; bgBlob=null; $("#go-bg").disabled=true; runBG(); });
-$("#bgTol").oninput=e=>{ $("#bgTolVal").textContent=e.target.value; queueBG(); };
-$("#bgFeather").onchange=queueBG;
-function queueBG(){ clearTimeout(bgTimer); bgTimer=setTimeout(runBG,220); }
-function sampleCorner(data,w,h,cx,cy){
-  let r=0,g=0,b=0,n=0; const R=4;
-  for(let y=Math.max(0,cy-R);y<=Math.min(h-1,cy+R);y++) for(let x=Math.max(0,cx-R);x<=Math.min(w-1,cx+R);x++){
-    const i=(y*w+x)*4; r+=data[i]; g+=data[i+1]; b+=data[i+2]; n++;
-  }
-  return [r/n,g/n,b/n];
-}
-async function runBG(){
-  const st=$("#st-bgremove"), box=$("#bgResult");
-  if(!bgFile){ box.innerHTML=""; return; }
-  try{
-    status(st,"Removing background…","work");
-    const {im,url}=await loadImg(bgFile);
-    const maxDim=1600, sc=Math.min(1, maxDim/Math.max(im.naturalWidth, im.naturalHeight));
-    const w=Math.max(1,Math.round(im.naturalWidth*sc)), h=Math.max(1,Math.round(im.naturalHeight*sc));
-    const cv=document.createElement("canvas"); cv.width=w; cv.height=h;
-    const cx=cv.getContext("2d",{willReadFrequently:true});
-    cx.drawImage(im,0,0,w,h); URL.revokeObjectURL(url);
-    const imgData=cx.getImageData(0,0,w,h), data=imgData.data;
-    const corners=[sampleCorner(data,w,h,0,0),sampleCorner(data,w,h,w-1,0),sampleCorner(data,w,h,0,h-1),sampleCorner(data,w,h,w-1,h-1)];
-    const bgc=[0,1,2].map(k=>(corners[0][k]+corners[1][k]+corners[2][k]+corners[3][k])/4);
-    const tol=parseInt($("#bgTol").value)*4.41; // slider 4–60 → euclidean distance 0–441 scale
-    const total=w*h;
-    const dist=new Float32Array(total);
-    for(let p=0;p<total;p++){
-      const i=p*4, dr=data[i]-bgc[0], dg=data[i+1]-bgc[1], db=data[i+2]-bgc[2];
-      dist[p]=Math.sqrt(dr*dr+dg*dg+db*db);
-    }
-    // Flood fill from every border pixel that looks like background
-    const isBg=new Uint8Array(total);
-    const stack=new Int32Array(total); let sp=0;
-    function push(p){ if(!isBg[p]&&dist[p]<=tol){ isBg[p]=1; stack[sp++]=p; } }
-    for(let x=0;x<w;x++){ push(x); push((h-1)*w+x); }
-    for(let y=0;y<h;y++){ push(y*w); push(y*w+w-1); }
-    while(sp>0){
-      const p=stack[--sp], px=p%w;
-      if(px>0) push(p-1);
-      if(px<w-1) push(p+1);
-      if(p>=w) push(p-w);
-      if(p<total-w) push(p+w);
-    }
-    let removed=0;
-    const alpha=new Uint8Array(total);
-    for(let p=0;p<total;p++){ if(isBg[p]){ alpha[p]=0; removed++; } else alpha[p]=255; }
-    if(removed===0){ status(st,"No background was detected at this tolerance — try raising the Tolerance slider.","err"); box.innerHTML=""; bgBlob=null; $("#go-bg").disabled=true; return; }
-    if(removed===total){ status(st,"Everything matched the background colour at this tolerance — try lowering the Tolerance slider.","err"); box.innerHTML=""; bgBlob=null; $("#go-bg").disabled=true; return; }
-    // Feather: blur the alpha mask (only edges change — solid areas stay solid)
-    const passes=parseInt($("#bgFeather").value);
-    for(let pass=0;pass<passes;pass++){
-      const srcA=alpha.slice();
-      for(let y=0;y<h;y++) for(let x=0;x<w;x++){
-        let sum=0,cnt=0;
-        for(let dy=-1;dy<=1;dy++){ const yy=y+dy; if(yy<0||yy>=h) continue;
-          for(let dx=-1;dx<=1;dx++){ const xx=x+dx; if(xx<0||xx>=w) continue; sum+=srcA[yy*w+xx]; cnt++; } }
-        alpha[y*w+x]=Math.round(sum/cnt);
-      }
-    }
-    for(let p=0;p<total;p++) data[p*4+3]=alpha[p];
-    cx.putImageData(imgData,0,0);
-    bgBlob=await new Promise(r=>cv.toBlob(r,"image/png"));
-    const pct=Math.round(removed/total*100);
-    box.innerHTML='<img class="checker" src="'+URL.createObjectURL(bgBlob)+'" alt="Background removed preview — checkerboard shows transparency"><div class="stat"><span>Background removed<b>'+pct+'% of image</b></span><span>Output<b>PNG · '+w+' × '+h+'</b></span><span>File<b>'+fmt(bgBlob.size)+'</b></span></div>';
-    $("#go-bg").disabled=false;
-    status(st,"Done — preview is above (the checkerboard is transparency, not part of the image). Download your transparent PNG, or adjust Tolerance and it will re-run.","ok");
-  }catch(e){ status(st,"Could not process this image. Try a JPG or PNG file.","err"); }
-}
-$("#go-bg").onclick=()=>{ if(bgBlob&&bgFile) download(bgBlob, baseName(bgFile)+"-no-bg.png"); };
-
-/* ================= WORD TO PDF (free basic) ================= */
-let w2pFile=null, w2pReady=false;
-panel("word2pdf", dropHTML("in-w2p",".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document",false,"Add one Word file (.docx)") +
- '<p style="color:var(--muted);font-size:13px"><b>Free basic version:</b> keeps your text, headings, lists, basic tables and images. Complex Word formatting — fancy fonts, headers &amp; footers, page numbers, tracked changes — may not carry over exactly. Only .docx files are supported (save older .doc files as .docx first). Check the preview below before converting.</p>'+
- '<div class="row"><button class="btn" id="go-w2p" disabled>Convert to PDF &amp; download</button></div>'+
- '<div class="docwrap" id="w2pWrap" style="display:none"><div class="docpage" id="w2pPage"></div></div>');
-wireDrop("in-w2p", async ()=>{
-  w2pFile=$("#in-w2p").files[0]||null; w2pReady=false; $("#go-w2p").disabled=true;
-  const wrap=$("#w2pWrap"), page=$("#w2pPage"); wrap.style.display="none"; page.innerHTML="";
-  if(!w2pFile) return;
-  const st=$("#st-word2pdf");
-  if(!/\.docx$/i.test(w2pFile.name)){ status(st,"That is not a .docx file. This free basic version supports Word .docx files only — if your file is an older .doc, open it in Word and save it as .docx first.","err"); return; }
-  if(!window.mammoth){ status(st,"The Word reader is still loading — check your connection and re-add the file in a few seconds.","err"); return; }
-  try{
-    status(st,"Reading your Word file…","work");
-    const result=await mammoth.convertToHtml({arrayBuffer: await w2pFile.arrayBuffer()});
-    if(!result.value || !result.value.trim()){ status(st,"No readable content was found in this Word file.","err"); return; }
-    page.innerHTML=result.value;
-    wrap.style.display="block"; w2pReady=true; $("#go-w2p").disabled=false;
-    status(st,"Preview is ready below — check it looks right, then convert. Long documents are split into A4 pages automatically.","ok");
-  }catch(e){ status(st,"Could not read this Word file. It may be damaged, or not a real .docx file.","err"); }
-});
-$("#go-w2p").onclick = async ()=>{
-  const st=$("#st-word2pdf");
-  if(!w2pFile||!w2pReady){ status(st,"Add a .docx file first and wait for the preview.","err"); return; }
-  if(!window.html2canvas||!window.jspdf){ status(st,"PDF libraries are still loading — try again in a few seconds.","err"); return; }
-  try{
-    status(st,"Building your PDF… this can take a few seconds for long documents.","work");
-    const el=$("#w2pPage");
-    const canvas=await html2canvas(el,{scale:2, useCORS:true, backgroundColor:"#ffffff", logging:false});
-    const { jsPDF } = window.jspdf;
-    const pdf=new jsPDF({unit:"pt", format:"a4", orientation:"portrait"});
-    const pageW=595.28, pageH=841.89;
-    const sliceH=Math.floor(canvas.width * pageH / pageW);
-    let rendered=0, pageNo=0;
-    while(rendered<canvas.height){
-      const h=Math.min(sliceH, canvas.height-rendered);
-      const pc=document.createElement("canvas"); pc.width=canvas.width; pc.height=h;
-      const pctx=pc.getContext("2d"); pctx.fillStyle="#fff"; pctx.fillRect(0,0,pc.width,pc.height);
-      pctx.drawImage(canvas, 0, rendered, canvas.width, h, 0, 0, canvas.width, h);
-      if(pageNo>0) pdf.addPage();
-      pdf.addImage(pc.toDataURL("image/jpeg",0.92), "JPEG", 0, 0, pageW, h*pageW/canvas.width);
-      rendered+=h; pageNo++;
-    }
-    pdf.save(baseName(w2pFile)+".pdf");
-    status(st,"Done — <b>"+esc(baseName(w2pFile))+".pdf</b> downloaded ("+pageNo+" page"+(pageNo>1?"s":"")+"). This is the free basic version: if the formatting looks different from Word, that is the known limit — a formatting-perfect converter is planned for later.","ok");
-  }catch(e){ status(st,"Could not build the PDF. Try a smaller or simpler document.","err"); }
-};
-
-/* ================= PDF TO WORD (free basic) ================= */
-panel("pdf2word", dropHTML("in-p2w","application/pdf",false,"Add one PDF") +
- '<p style="color:var(--muted);font-size:13px"><b>Free basic version:</b> extracts the text of your PDF into an editable Word (.docx) file, page by page and line by line. The original layout, columns, fonts and images are <b>not</b> preserved — you get clean editable text. Scanned PDFs (pictures of pages) contain no extractable text and will come out empty.</p>'+
- '<div class="row"><button class="btn" id="go-p2w">Convert to Word &amp; download</button></div>');
-wireDrop("in-p2w");
-$("#go-p2w").onclick = async ()=>{
-  const st=$("#st-pdf2word"), f=$("#in-p2w").files[0];
-  if(!f){ status(st,"Please add a PDF first.","err"); return; }
-  if(!window.pdfjsLib){ status(st,"PDF reader is still loading — try again in a few seconds.","err"); return; }
-  if(!window.docx){ status(st,"The Word writer is still loading — check your connection and try again in a few seconds.","err"); return; }
-  try{
-    status(st,"Reading your PDF…","work");
-    const pdf=await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
-    const { Document, Packer, Paragraph, TextRun, PageBreak } = window.docx;
-    const children=[]; let totalLines=0;
-    for(let p=1;p<=pdf.numPages;p++){
-      status(st,"Extracting text — page "+p+" of "+pdf.numPages+"…","work");
-      const page=await pdf.getPage(p);
-      const tc=await page.getTextContent();
-      // Group text items into lines by their Y position, then order top-to-bottom, left-to-right
-      const lines=[];
-      tc.items.forEach(it=>{
-        if(!it.str) return;
-        const x=it.transform[4], y=it.transform[5];
-        let line=lines.find(l=>Math.abs(l.y-y)<=2.5);
-        if(!line){ line={y:y, items:[]}; lines.push(line); }
-        line.items.push({x:x, str:it.str});
-      });
-      lines.sort((a,b)=>b.y-a.y);
-      let prevY=null;
-      lines.forEach(l=>{
-        l.items.sort((a,b)=>a.x-b.x);
-        const text=l.items.map(i=>i.str).join(" ").replace(/\s+/g," ").trim();
-        if(!text) return;
-        if(prevY!==null && (prevY-l.y)>26) children.push(new Paragraph("")); // blank line for a big vertical gap
-        children.push(new Paragraph({ children:[ new TextRun({ text:text, size:22 }) ] }));
-        prevY=l.y; totalLines++;
-      });
-      if(p<pdf.numPages) children.push(new Paragraph({ children:[ new PageBreak() ] }));
-    }
-    if(!totalLines){ status(st,"No extractable text was found in this PDF. If it is a scanned document (pictures of pages), this basic version cannot read it — it needs a PDF with real text.","err"); return; }
-    const doc=new Document({ sections:[{ children: children }] });
-    const blob=await Packer.toBlob(doc);
-    download(blob, baseName(f)+".docx");
-    status(st,"Done — <b>"+esc(baseName(f))+".docx</b> downloaded ("+pdf.numPages+" page"+(pdf.numPages>1?"s":"")+", "+totalLines+" lines of editable text). Layout and images are not carried over in this free basic version.","ok");
-  }catch(e){ status(st,"Could not convert this PDF. It may be damaged or password-protected.","err"); }
-};
-
-
 /* ================= ATS RESUME CHECKER + CV REVIEW (shared analyzer) ================= */
 /* 100% client-side: text is extracted with pdf.js (PDF) or Mammoth (DOCX), or read
    from pasted text / .txt. Nothing is uploaded. This is an automated rule-based
@@ -1746,30 +1209,6 @@ async function runAtsAnalysis(file, pasteText, jdText, st, resultEl, mode){
     status(st, "Could not read this file. It may be damaged, password-protected, or in an unsupported format — try a PDF, DOCX or TXT file.", "err");
   }
 }
-
-/* ================= ATS RESUME CHECKER ================= */
-panel("atscheck", dropHTML("in-ats",".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain",false,"Add your resume (PDF, DOCX or TXT)") +
- '<p style="color:var(--muted);font-size:13px;margin:12px 0 0"><b>Or paste your resume text:</b></p>'+
- '<textarea id="atsPaste" class="ats-ta" rows="6" placeholder="Paste your resume text here\u2026"></textarea>'+
- '<p style="color:var(--muted);font-size:13px;margin:12px 0 0"><b>Job description (optional — for keyword matching):</b></p>'+
- '<textarea id="atsJd" class="ats-ta" rows="4" placeholder="Paste the job ad here \u2014 the checker will list which of its keywords your resume is missing\u2026"></textarea>'+
- '<p style="color:var(--muted);font-size:13px">Your resume never leaves your device \u2014 checked entirely in your browser. This is an automated rule-based check, not a human recruiter and not a real ATS (real ATS systems vary); it checks what can be checked from text.</p>'+
- '<div class="row"><button class="btn" id="go-ats">Check my resume</button></div>'+
- '<div id="atsResult"></div>');
-wireDrop("in-ats");
-$("#go-ats").onclick = ()=>runAtsAnalysis($("#in-ats").files[0]||null, $("#atsPaste").value, $("#atsJd").value, $("#st-atscheck"), $("#atsResult"), "ats");
-
-/* ================= CV REVIEW ================= */
-panel("cvreview", dropHTML("in-cv",".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain",false,"Add your CV (PDF, DOCX or TXT)") +
- '<p style="color:var(--muted);font-size:13px;margin:12px 0 0"><b>Or paste your CV text:</b></p>'+
- '<textarea id="cvPaste" class="ats-ta" rows="6" placeholder="Paste your CV text here\u2026"></textarea>'+
- '<p style="color:var(--muted);font-size:13px;margin:12px 0 0"><b>Job description (optional — for keyword suggestions):</b></p>'+
- '<textarea id="cvJd" class="ats-ta" rows="4" placeholder="Paste the job ad here (optional)\u2026"></textarea>'+
- '<p style="color:var(--muted);font-size:13px">Your resume never leaves your device \u2014 checked entirely in your browser. This is automated feedback from the same rule-based engine as the ATS checker, not a human review.</p>'+
- '<div class="row"><button class="btn" id="go-cv">Review my CV</button></div>'+
- '<div id="cvResult"></div>');
-wireDrop("in-cv");
-$("#go-cv").onclick = ()=>runAtsAnalysis($("#in-cv").files[0]||null, $("#cvPaste").value, $("#cvJd").value, $("#st-cvreview"), $("#cvResult"), "cv");
 
 /* ================= ATS RESUME BUILDER ================= */
 /* 100% client-side: the visitor fills a form, picks one of four designer
@@ -2211,7 +1650,7 @@ document.getElementById("bldDocx").onclick = bldDownloadDocx;
 document.getElementById("bldScore").onclick = bldCheckScore;
 bldRender();
 
-activate("merge", false);
+activate("atsbuilder", false);
 </script>
 <script>activate("atsbuilder", false);</script>
 <script>
