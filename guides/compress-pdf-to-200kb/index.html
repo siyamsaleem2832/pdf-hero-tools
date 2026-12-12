@@ -227,16 +227,69 @@ a.card{text-decoration:none}
 .bld-entry{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;background:var(--surface2)}
 .bld-entry .row{margin:8px 0 0}
 .bld-resume h2{margin:18px 0 8px}
-.bld-tpl-classic .bld-name{text-align:center}
-.bld-tpl-classic .bld-role,.bld-tpl-classic .bld-contact{text-align:center}
-.bld-tpl-classic h2{text-align:center;text-transform:uppercase;letter-spacing:.08em;font-size:17px;border-bottom:1px solid #999;padding-bottom:4px}
-.bld-tpl-modern .bld-name{color:#0f2040}
-.bld-tpl-modern h2{text-transform:uppercase;font-size:16px;color:#0f2040;border-bottom:2px solid #0f2040;padding-bottom:4px}
-.bld-tpl-compact{font-size:14px;line-height:1.45}
-.bld-tpl-compact .bld-name{font-size:22px}
-.bld-tpl-compact h2{font-size:15px;margin:12px 0 5px}
-.bld-tpl-compact p{margin:0 0 5px}
-.bld-tpl-compact li{margin-bottom:2px}
+/* Classic — left-aligned, bold navy headings, 2px navy accent line */
+.bld-tpl-classic .bld-name{color:#0f2040}
+.bld-tpl-classic h2{text-transform:uppercase;font-size:16px;color:#0f2040;border-bottom:2px solid #0f2040;padding-bottom:4px}
+/* Modern — designer sidebar layout (navy header band, photo, grey sidebar, timeline) */
+.bld-tpl-modern{margin:-60px -68px;font-size:13.5px;line-height:1.55;color:#222;font-family:Arial,Helvetica,sans-serif}
+.bm-head{position:relative;background:#2e3a4a;color:#fff;min-height:150px}
+.bm-photo{position:absolute;left:44px;top:24px;width:172px;height:172px;border-radius:50%;border:8px solid #fff;background-color:#0f2040;background-size:cover;background-position:center;z-index:2;box-sizing:border-box}
+.bm-initials{display:flex;align-items:center;justify-content:center;color:#fff;font-size:56px;font-weight:800;letter-spacing:.02em}
+.bm-headtext{margin-left:238px;padding:36px 36px 30px 10px;text-align:center}
+.bm-name{margin:0;font-size:42px;line-height:1.1;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.bm-role{margin:12px 0 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#e8edf4}
+.bm-body{display:flex;align-items:stretch}
+.bm-side{flex:0 0 264px;background:#e9e9e9;padding:104px 26px 36px;box-sizing:border-box}
+.bm-sh{margin:28px 0 12px;font-size:19px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#1c1c1c;border-bottom:1px solid #666;padding-bottom:6px}
+.bm-side .bm-sh:first-child{margin-top:0}
+.bm-citem{margin:0 0 9px;font-size:13.5px;word-break:break-word}
+.bm-cicon{display:inline-block;width:20px;color:#2e3a4a;font-size:14px}
+.bm-in{display:inline-block;background:#0a66c2;color:#fff;font-weight:800;font-size:11px;border-radius:3px;padding:1px 4px;margin-right:6px;vertical-align:1px}
+.bm-slist{margin:0;padding-left:17px}
+.bm-slist li{margin-bottom:5px}
+.bm-edu{margin:0 0 14px}
+.bm-main{flex:1;position:relative;padding:32px 38px 36px 62px;box-sizing:border-box;background:#fff}
+.bm-main:before{content:"";position:absolute;left:33px;top:52px;bottom:44px;border-left:2px solid #2e3a4a}
+.bm-h{position:relative;margin:26px 0 12px;font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:.13em;color:#333;border-bottom:2px solid #2e3a4a;padding-bottom:7px}
+.bm-main .bm-h:first-child{margin-top:0}
+.bm-hicon{position:absolute;left:-45px;top:-4px;width:32px;height:32px;border-radius:50%;background:#2e3a4a;display:flex;align-items:center;justify-content:center}
+.bm-sum{text-align:justify;margin:0}
+.bm-job{position:relative;margin-bottom:18px}
+.bm-job:before{content:"";position:absolute;left:-35px;top:7px;width:9px;height:9px;border:2px solid #2e3a4a;border-radius:50%;background:#fff}
+.bm-jobhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.bm-jobtitle{font-weight:800;font-size:15px;color:#111}
+.bm-dates{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;color:#111}
+.bm-co{margin:1px 0 6px}
+.bm-bullets{margin:0;padding-left:19px;text-align:justify}
+.bm-bullets li{margin-bottom:4px}
+/* Professional / Executive — clean single-column designer layout */
+.bld-pro{font-size:13.5px;line-height:1.55;color:#1c1c1c;font-family:Arial,Helvetica,sans-serif;margin:-16px -10px}
+.bld-tpl-professional{--bp-main:#16324f;--bp-accent:#3d6185}
+.bld-tpl-executive{--bp-main:#23272f;--bp-accent:#b08d3e}
+.bp-name{margin:0;font-size:37px;line-height:1.12;font-weight:800;text-transform:uppercase;letter-spacing:.015em;color:var(--bp-main)}
+.bld-tpl-executive .bp-name{font-family:Georgia,"Times New Roman",serif;letter-spacing:.045em;font-weight:700}
+.bp-role{margin:7px 0 0;font-size:14.5px;font-weight:800;text-transform:uppercase;letter-spacing:.055em;color:var(--bp-accent)}
+.bld-tpl-executive .bp-role{letter-spacing:.11em}
+.bp-rule-dark{border-top:2.5px solid var(--bp-main);margin:13px 0 9px}
+.bp-contact{margin:0;font-size:12.5px;color:#444}
+.bp-contact span{margin-right:24px;white-space:nowrap}
+.bp-rule-light{border-top:1px solid #b9c4cf;margin:9px 0 2px}
+.bld-tpl-executive .bp-rule-light{border-top-color:#d8c9a3}
+.bp-h{margin:23px 0 11px;font-size:16.5px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--bp-main);border-bottom:1.5px solid var(--bp-main);padding-bottom:4px}
+.bld-tpl-executive .bp-h{letter-spacing:.19em;border-bottom-color:var(--bp-accent)}
+.bld-pro p{margin:0 0 8px;text-align:justify}
+.bp-skills{display:grid;grid-template-columns:1fr 1fr;gap:7px 36px}
+.bp-skills b{color:var(--bp-main)}
+.bp-jobhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:14px}
+.bp-jobtitle{font-weight:800;font-size:15px;color:#111}
+.bp-dates{font-size:12.5px;font-weight:700;color:#666;white-space:nowrap}
+.bp-co{margin:1px 0 6px;font-weight:800;color:var(--bp-accent);text-align:left}
+.bp-bullets{margin:0;padding-left:20px;text-align:justify}
+.bp-bullets li{margin-bottom:4px}
+.bp-edu{display:grid;grid-template-columns:38% 62%;gap:4px 20px;margin-bottom:8px}
+.bp-degree{font-weight:800;color:var(--bp-main)}
+.bp-foot{margin:28px 0 0;border-top:1px solid #b9c4cf;padding-top:9px;font-size:11.5px;color:#666;text-align:left}
+.bld-tpl-executive .bp-foot{border-top-color:#d8c9a3}
 </style>
 <script type="application/ld+json">
 {
@@ -518,7 +571,7 @@ a.card{text-decoration:none}
         <li><b>PDF to Word</b> — extract a PDF's text into an editable Word (.docx) file (basic free version: text only, layout not preserved).</li>
         <li><b>ATS Resume Checker</b> — score your resume against ATS rules, 0–100, with keyword matching against the job ad.</li>
         <li><b>CV Review</b> — section-by-section CV feedback with example fixes.</li>
-        <li><b>ATS Resume Builder</b> — build a professional ATS-friendly resume from a form, with 3 clean templates and PDF &amp; Word download.</li>
+        <li><b>ATS Resume Builder</b> — build a professional ATS-friendly resume from a form, with 4 designer templates and PDF &amp; Word download.</li>
       </ul>
       <h3>Why browser-based?</h3>
       <p>Most PDF tools upload your files to a server, process them there, and delete them later. We do it differently: everything happens in your browser, on your own device. That means:</p>
@@ -612,7 +665,7 @@ const TOOLS = [
  {id:"pdf2word", name:"PDF to Word", desc:"Turn a PDF into an editable Word (.docx) file — free basic version, text only.", icon:"M6 3h9l4 4v14H6zM15 3v4h4M9 13l1.5 4L12 14l1.5 3L15 13", tag:"New · Free basic"},
  {id:"atscheck", name:"ATS Resume Checker", desc:"Score your resume against ATS rules — 0–100, keyword match and the top 5 fixes. Free, in your browser.", icon:"M5 3h14v18H5zM9 8h6M9 12h6M9 16h4", tag:"New · Free"},
  {id:"cvreview", name:"CV Review", desc:"Section-by-section CV feedback with example fixes — free, in your browser.", icon:"M4 5h16v14H4zM8 9h8M8 13h8", tag:"New · Free"},
- {id:"atsbuilder", name:"ATS Resume Builder", desc:"Build a professional ATS-friendly resume from a form — 3 clean templates, PDF & Word download. Free, in your browser.", icon:"M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z", tag:"New · Free"},
+ {id:"atsbuilder", name:"ATS Resume Builder", desc:"Build a professional ATS-friendly resume from a form — 4 designer templates, PDF & Word download. Free, in your browser.", icon:"M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z", tag:"New · Free"},
  {id:"merge", name:"Merge PDF", desc:"Combine multiple PDFs into one, in your order.", icon:"M4 7h13M4 12h13M4 17h9", tag:"Most popular"},
  {id:"compress", name:"Compress PDF", desc:"Shrink a PDF — or hit an exact size: 100 KB, 200 KB, 500 KB, 1 MB.", icon:"M12 3v10m0 0l-4-4m4 4l4-4M4 19h16", tag:"Exact-size"},
  {id:"jpg2pdf", name:"JPG to PDF", desc:"Turn JPG, PNG or WebP images into one clean PDF.", icon:"M5 4h14v16H5zM9 14l2-3 2 2 2-3 2 4", tag:"High demand"},
@@ -1653,36 +1706,40 @@ wireDrop("in-cv");
 $("#go-cv").onclick = ()=>runAtsAnalysis($("#in-cv").files[0]||null, $("#cvPaste").value, $("#cvJd").value, $("#st-cvreview"), $("#cvResult"), "cv");
 
 /* ================= ATS RESUME BUILDER ================= */
-/* 100% client-side: the visitor fills a form, picks one of three plain
-   ATS-safe templates (single column, standard headings, normal fonts — no
-   tables, columns, graphics, photos or icons), and downloads a PDF
-   (html2canvas + jsPDF, same as Word to PDF) or a real .docx (docx lib,
-   same as PDF to Word). The built resume can be scored with the shared
+/* 100% client-side: the visitor fills a form, picks one of four designer
+   templates (Classic, Modern, Professional, Executive), and downloads a PDF
+   that keeps the designer look (html2canvas + jsPDF, same as Word to PDF) or
+   a real .docx (docx lib, same as PDF to Word) that is always a clean
+   single-column ATS version. The built resume can be scored with the shared
    analyzeResume engine — build → check in one flow. Nothing is uploaded. */
 let bldTpl = "classic";
+let bldPhoto = "";
 const BLD_TPL_DESC = {
-  classic: "Classic — centred name, traditional headings. The look recruiters expect.",
-  modern: "Modern — bold navy headings with a thin accent line. Clean and current.",
-  compact: "Compact — tighter spacing, more on one page. Best if you have 5+ years of experience."
+  classic: "Classic — left-aligned with bold navy headings and a thin accent line. Clean and current.",
+  modern: "Modern — designer look: navy header band, your photo, grey sidebar and a timeline. Best as PDF for human readers.",
+  professional: "Professional — navy and steel-blue with structured sections and core competencies. Corporate and clean.",
+  executive: "Executive — charcoal and gold with an elegant serif name. A premium, senior-level feel."
 };
 panel("atsbuilder",
- '<p style="color:var(--muted);font-size:14px">Fill in the form and your professional resume builds itself below — in one of three ATS-safe templates. Everything runs in your browser: your details never leave your device.</p>'+
- '<p style="color:var(--muted);font-size:13px"><b>Why the templates look plain:</b> ATS software fails on fancy designs — columns, tables, graphics, photos and icons. These three templates are deliberately plain (single column, standard headings, normal fonts) because that is what an ATS can actually read.</p>'+
+ '<p style="color:var(--muted);font-size:14px">Fill in the form and your professional resume builds itself below — pick from four designer templates. Everything runs in your browser: your details never leave your device.</p>'+
+ '<p style="color:var(--muted);font-size:13px"><b>Designer look, ATS-safe file:</b> the PDF download keeps the full designer look of the template you pick. The Word (.docx) download is a clean single-column ATS version of your resume — standard headings, normal fonts — because that is what applicant tracking software reads best. Send the Word file when a job portal asks you to upload a resume; send the PDF when a human will read it.</p>'+
  '<h4 style="margin:16px 0 6px">1. Choose a template</h4>'+
- '<div class="chips" id="bldTpls"><span class="chip sel" data-tpl="classic">Classic</span><span class="chip" data-tpl="modern">Modern</span><span class="chip" data-tpl="compact">Compact</span></div>'+
- '<p id="bldTplDesc" style="color:var(--muted);font-size:13px;margin:8px 0 0">Classic — centred name, traditional headings. The look recruiters expect.</p>'+
+ '<div class="chips" id="bldTpls"><span class="chip sel" data-tpl="classic">Classic</span><span class="chip" data-tpl="modern">Modern</span><span class="chip" data-tpl="professional">Professional</span><span class="chip" data-tpl="executive">Executive</span></div>'+
+ '<p id="bldTplDesc" style="color:var(--muted);font-size:13px;margin:8px 0 0">Classic — left-aligned with bold navy headings and a thin accent line. Clean and current.</p>'+
  '<h4 style="margin:16px 0 6px">2. Your details</h4>'+
  '<div id="bldForm">'+
  '<div class="bld-formgrid">'+
  '<label class="fld">Full name<input type="text" id="bldName" value="Emily Carter"></label>'+
- '<label class="fld">Job title<input type="text" id="bldTitle" value="Customer Service Representative"></label>'+
+ '<label class="fld">Job title<input type="text" id="bldTitle" value="Registered Nurse | ICU | BLS &amp; ACLS Certified"></label>'+
  '<label class="fld">Email<input type="text" id="bldEmail" value="emily.carter@email.com"></label>'+
  '<label class="fld">Phone<input type="text" id="bldPhone" value="+1 (555) 014-2288"></label>'+
  '<label class="fld">LinkedIn<input type="text" id="bldLinked" value="linkedin.com/in/emilycarter"></label>'+
  '<label class="fld">Location (City, Country)<input type="text" id="bldLoc" value="Austin, TX"></label>'+
+ '<label class="fld">Profile photo (optional — Modern template)<input type="file" id="bldPhoto" accept="image/*"></label>'+
  '</div>'+
+ '<div class="row" style="margin:8px 0 0"><button class="mini" id="bldPhotoDel" type="button">Remove photo</button><span style="color:var(--muted);font-size:12px">Photo is used only by the Modern template and never leaves your device.</span></div>'+
  '<p style="color:var(--muted);font-size:13px;margin:14px 0 0"><b>Professional summary</b> — 3–4 lines: who you are, how many years, your strongest result.</p>'+
- '<textarea id="bldSummary" class="ats-ta" rows="3">Customer-focused service representative with 3 years of experience helping customers by phone and email. Known for resolving complaints quickly and keeping customers happy.</textarea>'+
+ '<textarea id="bldSummary" class="ats-ta" rows="3">Registered Nurse with 7 years of experience in intensive care and medical-surgical units, caring for up to 5 critically ill patients per shift. Skilled in patient assessment, IV therapy, ventilator care and Epic EMR documentation, with a record of reducing patient falls by 30% through safety rounding. Known for calm critical thinking, attention to detail, clear communication with families, and mentoring new nurses.</textarea>'+
  '<h4 style="margin:16px 0 6px">Work experience</h4>'+
  '<div id="bldJobs"></div>'+
  '<div class="row"><button class="btn ghost" id="bldAddJob" type="button">+ Add another job</button></div>'+
@@ -1690,16 +1747,16 @@ panel("atsbuilder",
  '<div id="bldEdus"></div>'+
  '<div class="row"><button class="btn ghost" id="bldAddEdu" type="button">+ Add education</button></div>'+
  '<p style="color:var(--muted);font-size:13px;margin:14px 0 0"><b>Skills</b> — separated by commas.</p>'+
- '<input type="text" id="bldSkills" value="Customer Service, Communication, Problem Solving, MS Excel, CRM, Teamwork">'+
+ '<input type="text" id="bldSkills" value="Patient Assessment, IV Therapy, Medication Administration, Epic EMR, Ventilator Care, Wound Care, Care Planning, Infection Control, Critical Thinking, Communication, Teamwork, Documentation">'+
  '<p style="color:var(--muted);font-size:13px;margin:14px 0 0"><b>Certifications</b> (optional) — one per line.</p>'+
- '<textarea id="bldCerts" class="ats-ta" rows="2">Customer Service Excellence Certificate, 2023</textarea>'+
+ '<textarea id="bldCerts" class="ats-ta" rows="3">Registered Nurse (RN) License — Texas\nBasic Life Support (BLS)\nAdvanced Cardiovascular Life Support (ACLS)</textarea>'+
  '<p style="color:var(--muted);font-size:13px;margin:14px 0 0"><b>Job description</b> (optional — for keyword matching and the ATS score).</p>'+
  '<textarea id="bldJd" class="ats-ta" rows="3" placeholder="Paste the job ad here (optional)…"></textarea>'+
  '</div>'+
  '<div id="bldHints" style="margin-top:12px"></div>'+
  '<div class="row"><button class="btn" id="bldPdf">Download PDF</button><button class="btn secondary" id="bldDocx">Download Word (.docx)</button><button class="btn secondary" id="bldScore">Check my ATS score</button></div>'+
  '<div id="bldScoreResult"></div>'+
- '<h4 style="margin:20px 0 6px">Live preview — exactly what you will download</h4>'+
+ '<h4 style="margin:20px 0 6px">Live preview — exactly what your PDF will look like</h4>'+
  '<div class="docwrap" id="bldWrap"><div class="docpage" id="bldPage"></div></div>'+
  '<p style="color:var(--muted);font-size:13px;margin-top:14px">Your resume never leaves your device — built entirely in your browser. This tool does not write your content with AI: you write your own words, and it gives you the structure, wording tips and the score. Want a human expert to polish it? <a href="#contact"><b>Contact us →</b></a></p>');
 
@@ -1773,9 +1830,16 @@ function bldResumeText(d){
   if(d.certs.length){ L.push("CERTIFICATIONS"); d.certs.forEach(function(c){ L.push("- " + c); }); }
   return L.join("\n");
 }
-function bldPreviewHTML(d, tpl){
+function bldSkillList(d){
+  return (d.skills || "").split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+}
+function bldInitials(name){
+  return (name || "").split(/\s+/).filter(Boolean).slice(0, 2).map(function(w){ return w.charAt(0).toUpperCase(); }).join("") || "?";
+}
+/* CLASSIC — left-aligned, bold navy headings, 2px navy accent line. */
+function bldPreviewClassic(d){
   const h = [];
-  h.push('<div class="bld-resume bld-tpl-' + tpl + '">');
+  h.push('<div class="bld-resume bld-tpl-classic">');
   if(d.name) h.push('<h1 class="bld-name">' + esc(d.name) + '</h1>');
   if(d.title) h.push('<p class="bld-role">' + esc(d.title) + '</p>');
   const contact = [d.loc, d.phone, d.email, d.linked].filter(Boolean).join(" · ");
@@ -1794,10 +1858,100 @@ function bldPreviewHTML(d, tpl){
   }
   if(d.skills) h.push('<h2>Skills</h2><p>' + esc(d.skills) + '</p>');
   if(d.certs.length) h.push('<h2>Certifications</h2><ul>' + d.certs.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>');
-  if(!d.name && !d.title && !d.summary && !d.jobs.length && !d.edus.length && !d.skills)
-    h.push('<p style="color:var(--muted)">Fill in the form above — your resume preview appears here.</p>');
   h.push('</div>');
   return h.join("");
+}
+/* MODERN — designer sidebar layout: navy header band, circular photo,
+   grey sidebar (contact / skills / education / certifications), main column
+   with icon headings and a vertical timeline. */
+function bldPreviewModern(d){
+  const h = [];
+  const skills = bldSkillList(d);
+  h.push('<div class="bld-resume bld-tpl-modern">');
+  h.push('<div class="bm-head">');
+  if(bldPhoto) h.push('<div class="bm-photo" style="background-image:url(' + bldPhoto + ')"></div>');
+  else h.push('<div class="bm-photo bm-initials">' + esc(bldInitials(d.name)) + '</div>');
+  h.push('<div class="bm-headtext">');
+  if(d.name) h.push('<h1 class="bm-name">' + esc(d.name) + '</h1>');
+  if(d.title) h.push('<p class="bm-role">' + esc(d.title) + '</p>');
+  h.push('</div></div>');
+  h.push('<div class="bm-body"><div class="bm-side">');
+  const contactItems = [];
+  if(d.phone) contactItems.push('<p class="bm-citem"><span class="bm-cicon">☎</span>' + esc(d.phone) + '</p>');
+  if(d.email) contactItems.push('<p class="bm-citem"><span class="bm-cicon">✉</span>' + esc(d.email) + '</p>');
+  if(d.loc) contactItems.push('<p class="bm-citem"><span class="bm-cicon">◎</span>' + esc(d.loc) + '</p>');
+  if(d.linked) contactItems.push('<p class="bm-citem"><span class="bm-in">in</span><b>' + esc(d.linked) + '</b></p>');
+  if(contactItems.length) h.push('<h3 class="bm-sh">Contact</h3>' + contactItems.join(""));
+  if(skills.length) h.push('<h3 class="bm-sh">Skills</h3><ul class="bm-slist">' + skills.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("") + '</ul>');
+  if(d.edus.length){
+    h.push('<h3 class="bm-sh">Education</h3>');
+    d.edus.forEach(function(e){
+      h.push('<p class="bm-edu"><b>' + esc(e.degree) + '</b>' + (e.inst ? '<br>' + esc(e.inst) : '') + (e.year ? '<br>' + esc(e.year) : '') + '</p>');
+    });
+  }
+  if(d.certs.length) h.push('<h3 class="bm-sh">Certifications</h3><ul class="bm-slist">' + d.certs.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>');
+  h.push('</div><div class="bm-main">');
+  if(d.summary) h.push('<h2 class="bm-h"><span class="bm-hicon"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg></span>Professional Summary</h2><p class="bm-sum">' + esc(d.summary) + '</p>');
+  if(d.jobs.length){
+    h.push('<h2 class="bm-h"><span class="bm-hicon"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff"><path d="M9 6V5a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v1h4a2 2 0 0 1 2 2v3H3V8a2 2 0 0 1 2-2h4zm2 0h2V5a1 1 0 0 0-1-1h0a1 1 0 0 0-1 1v1zM3 13h18v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6z"/></svg></span>Work Experience</h2>');
+    d.jobs.forEach(function(j){
+      h.push('<div class="bm-job"><div class="bm-jobhead"><span class="bm-jobtitle">' + esc(j.title) + '</span>' + (j.dates ? '<span class="bm-dates">' + esc(j.dates) + '</span>' : '') + '</div>');
+      if(j.co) h.push('<p class="bm-co">' + esc(j.co) + '</p>');
+      if(j.bullets.length) h.push('<ul class="bm-bullets">' + j.bullets.map(function(b){ return '<li>' + esc(b) + '</li>'; }).join("") + '</ul>');
+      h.push('</div>');
+    });
+  }
+  h.push('</div></div></div>');
+  return h.join("");
+}
+/* PROFESSIONAL / EXECUTIVE — clean single-column designer layout; Executive
+   is the same structure in charcoal + gold with a serif name. */
+function bldPreviewPro(d, tpl){
+  const h = [];
+  const skills = bldSkillList(d);
+  h.push('<div class="bld-resume bld-pro bld-tpl-' + tpl + '">');
+  if(d.name) h.push('<h1 class="bp-name">' + esc(d.name) + '</h1>');
+  if(d.title) h.push('<p class="bp-role">' + esc(d.title) + '</p>');
+  h.push('<div class="bp-rule-dark"></div>');
+  const contact = [d.loc, d.phone, d.email, d.linked].filter(Boolean);
+  if(contact.length) h.push('<p class="bp-contact">' + contact.map(function(c){ return '<span>' + esc(c) + '</span>'; }).join("") + '</p>');
+  h.push('<div class="bp-rule-light"></div>');
+  if(d.summary) h.push('<h2 class="bp-h">Professional Summary</h2><p>' + esc(d.summary) + '</p>');
+  if(skills.length){
+    h.push('<h2 class="bp-h">Core Competencies</h2><div class="bp-skills">');
+    skills.forEach(function(s){
+      const i = s.indexOf(": ");
+      if(i > 0) h.push('<div><b>' + esc(s.slice(0, i + 1)) + '</b> ' + esc(s.slice(i + 2)) + '</div>');
+      else h.push('<div><b>' + esc(s) + '</b></div>');
+    });
+    h.push('</div>');
+  }
+  if(d.jobs.length){
+    h.push('<h2 class="bp-h">Professional Experience</h2>');
+    d.jobs.forEach(function(j){
+      h.push('<div class="bp-jobhead"><span class="bp-jobtitle">' + esc(j.title) + '</span>' + (j.dates ? '<span class="bp-dates">' + esc(j.dates) + '</span>' : '') + '</div>');
+      if(j.co) h.push('<p class="bp-co">' + esc(j.co) + '</p>');
+      if(j.bullets.length) h.push('<ul class="bp-bullets">' + j.bullets.map(function(b){ return '<li>' + esc(b) + '</li>'; }).join("") + '</ul>');
+    });
+  }
+  if(d.edus.length){
+    h.push('<h2 class="bp-h">Education</h2>');
+    d.edus.forEach(function(e){
+      h.push('<div class="bp-edu"><span class="bp-degree">' + esc(e.degree) + '</span><span>' + [e.inst, e.year].filter(Boolean).map(esc).join(", ") + '</span></div>');
+    });
+  }
+  if(d.certs.length) h.push('<h2 class="bp-h">Certifications</h2><ul class="bp-bullets">' + d.certs.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>');
+  const foot = [d.name, d.loc, d.email, d.phone].filter(Boolean).join(" – ");
+  if(foot) h.push('<p class="bp-foot">' + esc(foot) + '</p>');
+  h.push('</div>');
+  return h.join("");
+}
+function bldPreviewHTML(d, tpl){
+  if(!d.name && !d.title && !d.summary && !d.jobs.length && !d.edus.length && !d.skills)
+    return '<div class="bld-resume"><p style="color:var(--muted)">Fill in the form above — your resume preview appears here.</p></div>';
+  if(tpl === "modern") return bldPreviewModern(d);
+  if(tpl === "professional" || tpl === "executive") return bldPreviewPro(d, tpl);
+  return bldPreviewClassic(d);
 }
 /* Action-verb hints: flag bullets that start with a weak phrase, or with a
    word that is not a strong verb — using the same verb lists as the checker. */
@@ -1860,7 +2014,7 @@ async function bldDownloadDocx(){
   if(!window.docx){ status(st, "The Word writer is still loading — check your connection and try again in a few seconds.", "err"); return; }
   try{
     const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType } = window.docx;
-    const align = bldTpl === "classic" ? AlignmentType.CENTER : AlignmentType.LEFT;
+    const align = AlignmentType.LEFT; /* Word download is always the clean single-column ATS version */
     const children = [];
     const para = (text, bold, size) => new Paragraph({children: [new TextRun({text: text, bold: !!bold, size: size || 22})]});
     const heading = t => new Paragraph({heading: HeadingLevel.HEADING_2, spacing: {before: 280, after: 80}, children: [new TextRun({text: t, bold: true, size: 26})]});
@@ -1889,7 +2043,7 @@ async function bldDownloadDocx(){
     const blob = await Packer.toBlob(doc);
     const fname = bldFileName(d, ".docx");
     download(blob, fname);
-    status(st, "Done — <b>" + esc(fname) + "</b> downloaded as a real Word document (single column, standard headings).", "ok");
+    status(st, "Done — <b>" + esc(fname) + "</b> downloaded — a clean single-column ATS version of your resume (standard headings, normal fonts).", "ok");
   }catch(e){ status(st, "Could not build the Word file. Try again in a few seconds.", "err"); }
 }
 function bldCheckScore(){
@@ -1904,21 +2058,21 @@ function bldCheckScore(){
 (function(){
   const jobs = document.getElementById("bldJobs");
   jobs.innerHTML = bldJobHTML();
-  jobs.querySelector(".bld-job-title").value = "Customer Service Representative";
-  jobs.querySelector(".bld-job-co").value = "ABC Inc.";
-  jobs.querySelector(".bld-job-dates").value = "Jan 2022 – Present";
-  jobs.querySelector(".bld-job-bullets").value = "Helped customers with orders and complaints by phone and email\nResolved 40+ customer issues every week and raised satisfaction scores by 18%\nTrained 5 new team members on the helpdesk system";
+  jobs.querySelector(".bld-job-title").value = "ICU Registered Nurse";
+  jobs.querySelector(".bld-job-co").value = "Austin General Hospital";
+  jobs.querySelector(".bld-job-dates").value = "Jan 2021 – Present";
+  jobs.querySelector(".bld-job-bullets").value = "Delivered direct care to 4–5 critically ill patients per shift in a 24-bed ICU, including ventilator and cardiac monitoring\nReduced patient falls by 30% in 12 months by leading hourly safety rounding and bedside handover audits\nAdministered IV medications and titrated drips for 100+ patients monthly with zero medication errors in 2024\nTrained and mentored 12 new graduate nurses, improving unit retention by 15%\nCoordinated with physicians and families on care plans, raising patient satisfaction scores to 96%";
   jobs.insertAdjacentHTML("beforeend", bldJobHTML());
   const job2 = jobs.querySelectorAll(".bld-entry")[1];
-  job2.querySelector(".bld-job-title").value = "Sales Associate";
-  job2.querySelector(".bld-job-co").value = "XYZ Retail";
-  job2.querySelector(".bld-job-dates").value = "Jun 2020 – Dec 2021";
-  job2.querySelector(".bld-job-bullets").value = "Grew monthly sales by 12% through friendly upselling\nHandled cash and card payments for 100+ customers a day";
+  job2.querySelector(".bld-job-title").value = "Staff Nurse, Medical-Surgical Unit";
+  job2.querySelector(".bld-job-co").value = "Riverside Community Hospital";
+  job2.querySelector(".bld-job-dates").value = "Jun 2018 – Dec 2021";
+  job2.querySelector(".bld-job-bullets").value = "Managed care for 6–8 post-surgical patients per shift, completing assessments and documentation in Epic EMR\nImproved discharge education compliance from 72% to 94% through teach-back checklists\nImplemented infection control audits that cut central line infections by 25%";
   const edus = document.getElementById("bldEdus");
   edus.innerHTML = bldEduHTML();
-  edus.querySelector(".bld-edu-degree").value = "BBA";
+  edus.querySelector(".bld-edu-degree").value = "Bachelor of Science in Nursing (BSN)";
   edus.querySelector(".bld-edu-inst").value = "University of Texas at Austin";
-  edus.querySelector(".bld-edu-year").value = "2021";
+  edus.querySelector(".bld-edu-year").value = "2018";
 })();
 document.getElementById("bldAddJob").onclick = function(){ document.getElementById("bldJobs").insertAdjacentHTML("beforeend", bldJobHTML()); bldRender(); };
 document.getElementById("bldAddEdu").onclick = function(){ document.getElementById("bldEdus").insertAdjacentHTML("beforeend", bldEduHTML()); bldRender(); };
@@ -1935,6 +2089,18 @@ document.getElementById("panel-atsbuilder").addEventListener("click", function(e
     bldRender();
   }
 });
+document.getElementById("bldPhoto").addEventListener("change", function(){
+  const f = this.files && this.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = function(){ bldPhoto = r.result; bldRender(); };
+  r.readAsDataURL(f);
+});
+document.getElementById("bldPhotoDel").onclick = function(){
+  bldPhoto = "";
+  document.getElementById("bldPhoto").value = "";
+  bldRender();
+};
 document.getElementById("bldPdf").onclick = bldDownloadPDF;
 document.getElementById("bldDocx").onclick = bldDownloadDocx;
 document.getElementById("bldScore").onclick = bldCheckScore;
