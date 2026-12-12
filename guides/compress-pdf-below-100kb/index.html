@@ -172,6 +172,16 @@ footer .cols2{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between
 .backlink{display:inline-block;margin-bottom:18px;font-weight:700;text-decoration:none}
 .contact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;max-width:640px}
 .contact-card label.fld{margin-bottom:14px}
+/* Founder card (About) */
+.founder-card{display:flex;gap:20px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:var(--radius);padding:22px;margin:20px 0 26px}
+.founder-card img{width:120px;height:120px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--navy)}
+.founder-card .f-name{font-family:"Archivo";font-size:22px;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin:0}
+.founder-card .f-title{color:var(--red);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:3px 0 0}
+.founder-card .f-head{color:var(--ink);font-weight:700;font-size:15px;margin:8px 0 0}
+.founder-card p{margin:8px 0 0}
+.founder-card .f-link{display:inline-block;margin-top:12px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:9px}
+.founder-card .f-link:hover{background:var(--navy2)}
+@media(max-width:560px){.founder-card{flex-direction:column;align-items:center;text-align:center}}
 .mail-big{font-family:"Archivo";font-size:20px;font-weight:800}
 footer a{color:#dbe3f0;text-decoration:none}
 footer a:hover{color:#fff;text-decoration:underline}
@@ -450,7 +460,7 @@ a.card{text-decoration:none}
   <a class="logo" href="#top"><span class="logo-mark">H</span><span><b>PDF<span>Hero</span>Tools</b><small>PDFHeroTools.com — free PDF &amp; image tools</small></span></a>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="main" id="mainNav">
-    <a href="#tools">All tools</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#tools">All tools</a><a href="/guides/">Guides</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#contact">Contact</a>
   </nav>
   <span class="badge-free">100% FREE · NO SIGN-UP</span>
 </div></header>
@@ -617,6 +627,16 @@ a.card{text-decoration:none}
     <div class="prose">
       <h2>About PDF Hero Tools</h2>
       <p>PDF Hero Tools is a free set of PDF and image tools that run entirely in your browser. No sign-up. No uploads. No cost.</p>
+      <div class="founder-card">
+        <img src="/founder.jpg" alt="Siyam Saleem, Founder of PDF Hero Tools" width="120" height="120" loading="lazy">
+        <div>
+          <p class="f-name">Siyam Saleem</p>
+          <p class="f-title">Founder, PDF Hero Tools</p>
+          <p class="f-head">ATS Resume Writer for IT &amp; Healthcare Professionals</p>
+          <p>Siyam helps IT and healthcare professionals get shortlisted in the US, UK, Canada and Australia with ATS-optimized resumes. He built PDF Hero Tools so students, job seekers and offices can fix PDFs and build strong resumes free, privately, right in the browser — no sign-up, no uploads, no cost.</p>
+          <a class="f-link" href="https://www.linkedin.com/in/siyamsaleem786/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        </div>
+      </div>
       <h3>What you can do here</h3>
       <p>All 16 tools are free, with no limits on how often you use them:</p>
       <ul>
