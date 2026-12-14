@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/compress-pdf-to-100kb/</loc>
@@ -123,5 +123,9 @@
   <url>
     <loc>https://pdfherotools.com/guides/delete-page-from-pdf/</loc>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://pdfherotools.com/guides/add-watermark-to-pdf/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
 </urlset>
