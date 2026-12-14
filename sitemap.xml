@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/compress-pdf-to-100kb/</loc>
@@ -119,5 +119,9 @@
   <url>
     <loc>https://pdfherotools.com/guides/scanned-pdf-to-jpg/</loc>
     <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://pdfherotools.com/guides/delete-page-from-pdf/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>
