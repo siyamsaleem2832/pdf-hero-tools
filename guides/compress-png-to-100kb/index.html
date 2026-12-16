@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<!-- Google Analytics 4 — Measurement ID G-0S1LMZ4XK9 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0S1LMZ4XK9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-0S1LMZ4XK9');
+</script>
+
+<meta name="description" content="Compress a PNG to 100KB free in your browser: keep PNG and resize it, or convert a photo PNG to JPG and slide quality under 100KB — no sign-up, no upload."/>
+<link rel="icon" href="data:,"/>
+<title>How to Compress a PNG to 100KB (Free) | PDF Hero Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f4f5f7; --surface:#ffffff; --surface2:#eef0f3; --ink:#101828; --muted:#5b6577; --line:#dde1e8;
+  --red:#d92323; --red-dark:#b91c1c; --navy:#0f2040; --navy2:#16294f; --green:#0e7a4f; --amber:#b45309;
+  --radius:14px; --shadow:0 10px 30px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1117; --surface:#161c26; --surface2:#1e2634; --ink:#eef1f6; --muted:#9aa6b8; --line:#2a3446; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3,.brand{font-family:"Archivo",sans-serif}
+a{color:var(--red)}
+button,[role="button"],select,input,summary{min-height:40px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* Header */
+header.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff}
+.top-in{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.logo-mark{width:38px;height:38px;background:var(--red);border-radius:9px;display:grid;place-items:center;font-family:"Archivo";font-weight:900;font-size:19px;color:#fff;flex:none}
+.logo b{font-family:"Archivo";font-size:19px;letter-spacing:-.02em}
+.logo b span{color:#ff6b5e}
+.logo small{display:block;font-family:"Public Sans";font-weight:500;font-size:11px;color:#b9c4d8;letter-spacing:.02em}
+nav.main{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{color:#dbe3f0;text-decoration:none;font-size:14px;font-weight:600;padding:9px 12px;border-radius:8px}
+nav.main a:hover{background:var(--navy2);color:#fff}
+.badge-free{background:#fff;color:var(--navy);font-weight:800;font-size:12px;padding:6px 10px;border-radius:999px}
+.menu-btn{display:none;margin-left:auto;background:var(--navy2);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:9px;width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn svg{width:22px;height:22px}
+/* Hero */
+.hero{background:var(--navy);color:#fff;padding:38px 0 46px;border-bottom:6px solid var(--red)}
+.hero h1{font-size:clamp(30px,5vw,50px);line-height:1.04;letter-spacing:-.03em;margin:0 0 14px;max-width:760px}
+.hero h1 em{font-style:normal;color:#ff6b5e}
+.hero p{color:#c6d0e2;font-size:17px;max-width:640px;margin:0 0 22px}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.trust span{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;flex:none}
+/* Tool grid */
+.section{padding:38px 0}
+.section h2{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+.section .sub{color:var(--muted);margin:0 0 20px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:8px;min-height:132px}
+.card:hover{border-color:var(--red);box-shadow:var(--shadow)}
+.card.active{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.card .ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:#fdecec;color:var(--red)}
+@media (prefers-color-scheme: dark){.card .ic{background:#3a1d1d}}
+.card b{font-family:"Archivo";font-size:16px}
+.card small{color:var(--muted);font-size:13px;line-height:1.45}
+.card .tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--green);background:rgba(14,122,79,.1);padding:3px 8px;border-radius:999px}
+/* Workspace */
+.workspace{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.ws-head{background:var(--surface2);padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ws-head h3{margin:0;font-size:21px}
+.ws-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.ws-body{padding:22px}
+.panel{display:none}.panel.on{display:block}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:28px 18px;text-align:center;background:var(--bg);cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--red)}
+.drop .plus{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;background:var(--red);color:#fff;font-size:42px;font-weight:400;line-height:1;display:grid;place-items:center;box-shadow:0 6px 18px rgba(217,35,35,.35)}
+.drop:hover .plus,.drop.over .plus{background:var(--red-dark);transform:scale(1.06)}
+.drop .plus{transition:transform .15s ease,background .15s ease}
+.drop strong{display:block;font-size:17px;margin-bottom:4px}
+.drop span{color:var(--muted);font-size:13px}
+.docwrap{overflow-x:auto;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:16px}
+.docpage{background:#fff;color:#1a1a1a;width:794px;margin:0 auto;padding:60px 68px;font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.6;box-shadow:0 2px 12px rgba(0,0,0,.18);text-align:left;overflow-wrap:break-word}
+.docpage h1{font-size:27px;line-height:1.25;margin:.4em 0 .5em}.docpage h2{font-size:22px;margin:.7em 0 .4em}.docpage h3{font-size:18px;margin:.7em 0 .4em}
+.docpage p{margin:0 0 .7em}.docpage ul,.docpage ol{margin:0 0 .7em;padding-left:26px}
+.docpage table{border-collapse:collapse;width:100%;margin:0 0 .8em;font-size:14px}
+.docpage td,.docpage th{border:1px solid #c9ced6;padding:6px 8px;text-align:left}
+.docpage img{max-width:100%;height:auto}
+/* Builder live preview: the sheet is a fixed 794px A4 page. On narrow screens
+   it is scaled down to fit its container (JS sets the wrapper size), so the
+   right edge is never cut off. Desktop (scale 1) is unchanged. */
+#bldWrap{overflow:hidden}
+.docscale{margin:0 auto}
+#bldPage{margin:0;transform-origin:top left}
+.drop input{display:none}
+.filelist{margin:14px 0 0;padding:0;list-style:none}
+.filelist li{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.filelist .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.filelist .sz{color:var(--muted);font-size:12px;flex:none}
+.mini{border:1px solid var(--line);background:var(--surface);border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;padding:6px 10px;color:var(--ink);min-height:36px}
+.mini:hover{border-color:var(--red);color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+label.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;flex:1;min-width:150px}
+label.fld span{color:var(--muted);font-weight:600}
+input[type=text],input[type=number],select{border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;font-size:15px;background:var(--surface);color:var(--ink);width:100%}
+input[type=range]{width:100%}
+.btn{background:var(--red);color:#fff;border:0;border-radius:10px;font-weight:800;font-size:16px;padding:13px 26px;cursor:pointer;font-family:"Archivo"}
+.btn:hover{background:var(--red-dark)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.secondary{background:var(--navy);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
+.chip.sel{background:var(--red);border-color:var(--red);color:#fff}
+.status{margin-top:16px;border-radius:10px;padding:13px 15px;font-size:14px;display:none}
+.status.show{display:block}
+.status.ok{background:rgba(14,122,79,.1);border:1px solid rgba(14,122,79,.35)}
+.status.err{background:rgba(217,35,35,.08);border:1px solid rgba(217,35,35,.35)}
+.status.work{background:var(--surface2);border:1px solid var(--line)}
+.result{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.result img{max-width:220px;max-height:220px;border-radius:10px;border:1px solid var(--line)}
+.result img.checker{background:conic-gradient(#cfd4dc 25%,#ffffff 0 50%,#cfd4dc 0 75%,#ffffff 0);background-size:20px 20px}
+.stat{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.stat b{display:block;font-size:19px;font-family:"Archivo"}
+/* Organizer thumbs */
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:16px}
+.thumb{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.thumb img{width:100%;height:130px;object-fit:contain;background:#fff;border-radius:8px}
+.thumb .pg{font-size:12px;font-weight:800;margin:6px 0}
+.thumb .acts{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.thumb .acts button{min-height:32px;padding:4px 8px;font-size:12px}
+/* Info sections */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.info h3{margin:0 0 8px;font-size:17px}
+.info p,.info li{color:var(--muted);font-size:14px}
+.info ul{margin:8px 0 0;padding-left:18px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface2);font-family:"Archivo";font-size:13px}
+tr:last-child td{border-bottom:0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+details p{color:var(--muted);font-size:14px;margin:0 0 14px}
+footer{background:var(--navy);color:#b9c4d8;padding:34px 0;margin-top:20px;font-size:14px}
+footer b{color:#fff;font-family:"Archivo"}
+footer .cols2{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between}
+.priv{display:inline-flex;gap:8px;align-items:center;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#a7f3d0;padding:9px 13px;border-radius:10px;font-weight:700;font-size:13px}
+.group-title{font-family:"Archivo";font-size:19px;margin:30px 0 12px;letter-spacing:-.01em}
+.group-title:first-of-type{margin-top:6px}
+/* Sub-pages (Privacy, Terms, About, Contact) */
+.pageview{display:none}
+.pageview.on{display:block}
+.pageview .prose{max-width:760px}
+.pageview h2{font-size:30px;letter-spacing:-.02em;margin:0 0 4px}
+.pageview .updated{color:var(--muted);font-size:13px;margin:0 0 20px}
+.pageview h3{font-size:17px;margin:24px 0 6px}
+.pageview p,.pageview li{color:var(--muted);font-size:15px}
+.pageview ul{padding-left:20px;margin:6px 0}
+.pageview a{font-weight:600}
+.backlink{display:inline-block;margin-bottom:18px;font-weight:700;text-decoration:none}
+.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;max-width:640px}
+.contact-card label.fld{margin-bottom:14px}
+/* Founder card (About) */
+.founder-card{display:flex;gap:20px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:var(--radius);padding:22px;margin:20px 0 26px}
+.founder-card img{width:120px;height:120px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--navy)}
+.founder-card .f-name{font-family:"Archivo";font-size:22px;font-weight:800;letter-spacing:-.01em;color:var(--ink);margin:0}
+.founder-card .f-title{color:var(--red);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin:3px 0 0}
+.founder-card .f-head{color:var(--ink);font-weight:700;font-size:15px;margin:8px 0 0}
+.founder-card p{margin:8px 0 0}
+.founder-card .f-sub{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--navy);margin:16px 0 0}
+.founder-card ul{margin:6px 0 0;padding-left:20px}
+.founder-card li{margin:3px 0}
+.founder-card .f-link{display:inline-block;margin-top:12px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:9px}
+.founder-card .f-link:hover{background:var(--navy2)}
+@media(max-width:560px){.founder-card{flex-direction:column;align-items:center}.founder-card>div{width:100%}.founder-card .f-name,.founder-card .f-title,.founder-card .f-head{text-align:center}.founder-card .f-link{display:block;text-align:center}}
+.mail-big{font-family:"Archivo";font-size:20px;font-weight:800}
+footer a{color:#dbe3f0;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .flinks{list-style:none;margin:0;padding:0;line-height:2}
+@media(max-width:760px){
+  .hero{padding:28px 0 34px}
+  .menu-btn{display:inline-flex}
+  .badge-free{display:none}
+  nav.main{display:none;width:100%;flex-direction:column;gap:2px;margin:8px 0 4px}
+  nav.main.open{display:flex}
+  nav.main a{padding:11px 12px}
+  .ws-body{padding:16px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+</style>
+<link rel="canonical" href="https://pdfherotools.com/guides/compress-png-to-100kb/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="PDF Hero Tools"/>
+<meta property="og:title" content="How to Compress a PNG to 100KB (Free) | PDF Hero Tools"/>
+<meta property="og:description" content="Compress a PNG to 100KB free in your browser: keep PNG and resize it, or convert a photo PNG to JPG and slide quality under 100KB — no sign-up, no upload."/>
+<meta property="og:url" content="https://pdfherotools.com/guides/compress-png-to-100kb/"/>
+<meta property="og:image" content="https://pdfherotools.com/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="PDF Hero Tools — free PDF and image tools that run in your browser"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="How to Compress a PNG to 100KB (Free) | PDF Hero Tools"/>
+<meta name="twitter:description" content="Compress a PNG to 100KB free in your browser: keep PNG and resize it, or convert a photo PNG to JPG and slide quality under 100KB — no sign-up, no upload."/>
+<meta name="twitter:image" content="https://pdfherotools.com/og-image.png"/>
+<meta name="theme-color" content="#0f2040"/>
+<meta name="robots" content="index, follow"/>
+<style>
+a.card{text-decoration:none}
+/* Sticky header is ~62px tall: anchored sections (workspace after a hero
+   button click, #tools/#how/#faq) must land below it, not under it. */
+.section,#workspace{scroll-margin-top:76px}
+.cardlink{display:block;font-size:12px;font-weight:700;color:var(--red);margin-top:2px}
+.toolintro{max-width:780px}
+.toolintro p,.toolintro li{color:var(--muted);font-size:15px}
+.toolintro h2{font-size:23px;margin:26px 0 8px}
+.toolintro h3{font-size:17px;margin:20px 0 6px}
+.toolintro ul,.toolintro ol{padding-left:20px;margin:6px 0}
+.crumb{font-size:13px;color:#c6d0e2;margin:0 0 10px}
+.crumb a{color:#fff}
+.guidebody{max-width:780px}
+.guidebody p,.guidebody li{color:var(--muted);font-size:15px}
+.guidebody h2{font-size:23px;margin:28px 0 8px}
+.guidebody h3{font-size:17px;margin:20px 0 6px}
+.guidebody ul,.guidebody ol{padding-left:20px;margin:6px 0}
+.guidebody .lede{font-size:17px;color:var(--ink)}
+.ats-ta{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);margin-top:6px;resize:vertical}
+.ats-score{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+.ats-bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:10px}
+.ats-bar div{height:100%;border-radius:999px}
+.ats-cat{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.ats-ic{width:24px;height:24px;flex:none;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.ats-sec{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
+.ats-sec h4{margin:0 0 6px;font-size:16px}
+.ats-sec ul{margin:4px 0 10px;padding-left:20px}
+.ats-sec p{margin:6px 0}
+.bld-formgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}
+.bld-entry{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;background:var(--surface2)}
+.bld-entry .row{margin:8px 0 0}
+.bld-resume h2{margin:18px 0 8px}
+/* Classic — left-aligned, bold navy headings, 2px navy accent line */
+.bld-tpl-classic .bld-name{color:#0f2040}
+.bld-tpl-classic h2{text-transform:uppercase;font-size:16px;color:#0f2040;border-bottom:2px solid #0f2040;padding-bottom:4px}
+/* Modern — designer sidebar layout (navy header band, photo, grey sidebar, timeline) */
+.bld-tpl-modern{margin:-60px -68px;font-size:13.5px;line-height:1.55;color:#222;font-family:Arial,Helvetica,sans-serif}
+.bm-head{position:relative;background:#2e3a4a;color:#fff;min-height:150px}
+.bm-photo{position:absolute;left:44px;top:24px;width:172px;height:172px;border-radius:50%;border:8px solid #fff;background-color:#0f2040;background-size:cover;background-position:center;z-index:2;box-sizing:border-box}
+.bm-initials{display:flex;align-items:center;justify-content:center;color:#fff;font-size:56px;font-weight:800;letter-spacing:.02em}
+.bm-headtext{margin-left:238px;padding:36px 36px 30px 10px;text-align:center}
+.bm-name{margin:0;font-size:42px;line-height:1.1;font-weight:800;text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.bm-role{margin:12px 0 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#e8edf4}
+.bm-body{display:flex;align-items:stretch}
+.bm-side{flex:0 0 264px;background:#e9e9e9;padding:104px 26px 36px;box-sizing:border-box}
+.bm-sh{margin:28px 0 12px;font-size:19px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#1c1c1c;border-bottom:1px solid #666;padding-bottom:6px}
+.bm-side .bm-sh:first-child{margin-top:0}
+.bm-citem{margin:0 0 9px;font-size:13.5px;word-break:break-word}
+.bm-cicon{display:inline-block;width:20px;color:#2e3a4a;font-size:14px}
+.bm-in{display:inline-block;background:#0a66c2;color:#fff;font-weight:800;font-size:11px;border-radius:3px;padding:1px 4px;margin-right:6px;vertical-align:1px}
+.bm-slist{margin:0;padding-left:17px}
+.bm-slist li{margin-bottom:5px}
+.bm-edu{margin:0 0 14px}
+.bm-main{flex:1;position:relative;padding:32px 38px 36px 62px;box-sizing:border-box;background:#fff}
+.bm-main:before{content:"";position:absolute;left:33px;top:52px;bottom:44px;border-left:2px solid #2e3a4a}
+.bm-h{position:relative;margin:26px 0 12px;font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:.13em;color:#333;border-bottom:2px solid #2e3a4a;padding-bottom:7px}
+.bm-main .bm-h:first-child{margin-top:0}
+.bm-hicon{position:absolute;left:-45px;top:-4px;width:32px;height:32px;border-radius:50%;background:#2e3a4a;display:flex;align-items:center;justify-content:center}
+.bm-sum{text-align:justify;margin:0}
+.bm-job{position:relative;margin-bottom:18px}
+.bm-job:before{content:"";position:absolute;left:-35px;top:7px;width:9px;height:9px;border:2px solid #2e3a4a;border-radius:50%;background:#fff}
+.bm-jobhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.bm-jobtitle{font-weight:800;font-size:15px;color:#111}
+.bm-dates{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;color:#111}
+.bm-co{margin:1px 0 6px}
+.bm-bullets{margin:0;padding-left:19px;text-align:justify}
+.bm-bullets li{margin-bottom:4px}
+/* Professional / Executive — clean single-column designer layout */
+.bld-pro{font-size:13.5px;line-height:1.55;color:#1c1c1c;font-family:Arial,Helvetica,sans-serif;margin:-16px -10px}
+.bld-tpl-professional{--bp-main:#16324f;--bp-accent:#3d6185}
+.bld-tpl-executive{--bp-main:#23272f;--bp-accent:#b08d3e}
+.bp-name{margin:0;font-size:37px;line-height:1.12;font-weight:800;text-transform:uppercase;letter-spacing:.015em;color:var(--bp-main)}
+.bld-tpl-executive .bp-name{font-family:Georgia,"Times New Roman",serif;letter-spacing:.045em;font-weight:700}
+.bp-role{margin:7px 0 0;font-size:14.5px;font-weight:800;text-transform:uppercase;letter-spacing:.055em;color:var(--bp-accent)}
+.bld-tpl-executive .bp-role{letter-spacing:.11em}
+.bp-rule-dark{border-top:2.5px solid var(--bp-main);margin:13px 0 9px}
+.bp-contact{margin:0;font-size:12.5px;color:#444}
+.bp-contact span{margin-right:24px;white-space:nowrap}
+.bp-rule-light{border-top:1px solid #b9c4cf;margin:9px 0 2px}
+.bld-tpl-executive .bp-rule-light{border-top-color:#d8c9a3}
+.bp-h{margin:23px 0 11px;font-size:16.5px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--bp-main);border-bottom:1.5px solid var(--bp-main);padding-bottom:4px}
+.bld-tpl-executive .bp-h{letter-spacing:.19em;border-bottom-color:var(--bp-accent)}
+.bld-pro p{margin:0 0 8px;text-align:justify}
+.bp-skills{display:grid;grid-template-columns:1fr 1fr;gap:7px 36px}
+.bp-skills b{color:var(--bp-main)}
+.bp-jobhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:14px}
+.bp-jobtitle{font-weight:800;font-size:15px;color:#111}
+.bp-dates{font-size:12.5px;font-weight:700;color:#666;white-space:nowrap}
+.bp-co{margin:1px 0 6px;font-weight:800;color:var(--bp-accent);text-align:left}
+.bp-bullets{margin:0;padding-left:20px;text-align:justify}
+.bp-bullets li{margin-bottom:4px}
+.bp-edu{display:grid;grid-template-columns:38% 62%;gap:4px 20px;margin-bottom:8px}
+.bp-degree{font-weight:800;color:var(--bp-main)}
+.bp-foot{margin:28px 0 0;border-top:1px solid #b9c4cf;padding-top:9px;font-size:11.5px;color:#666;text-align:left}
+.bld-tpl-executive .bp-foot{border-top-color:#d8c9a3}
+/* Scroll-reveal (JS adds .reveal, then .in; no-JS and reduced-motion stay visible) */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
+/* Homepage resume-tools hero banner */
+.resume-hero{background:linear-gradient(135deg,#0f2040 0%,#16294f 58%,#1d3560 100%);color:#fff;border-radius:18px;padding:30px;display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:center;overflow:hidden;margin-bottom:20px;border-bottom:5px solid var(--red)}
+.resume-hero .rh-eyebrow{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ff8a7a}
+.resume-hero h2{color:#fff;font-size:clamp(26px,3.6vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px}
+.resume-hero p{color:#c6d0e2;font-size:16px;margin:0 0 20px;max-width:520px}
+.rh-btns{display:flex;gap:10px;flex-wrap:wrap}
+.rh-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:10px;font-family:"Archivo";font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff}
+.rh-btn:hover{background:rgba(255,255,255,.18);color:#fff}
+.rh-btn.primary{background:var(--red);border-color:var(--red)}
+.rh-btn.primary:hover{background:var(--red-dark)}
+.rh-art svg{width:100%;height:auto;display:block}
+@media(max-width:760px){
+  .resume-hero{grid-template-columns:1fr;padding:24px 20px;gap:18px}
+  .rh-art{max-width:340px;margin:0 auto;width:100%}
+  .rh-btn{flex:1 1 150px}
+}
+/* Builder landing page rich sections */
+.bldpage{max-width:980px}
+.bldpage>p,.bldpage li{color:var(--muted);font-size:15px}
+.bldpage h2{font-size:24px;margin:30px 0 10px;letter-spacing:-.01em}
+.bld-hero{background:linear-gradient(135deg,#0f2040 0%,#16294f 58%,#1d3560 100%);color:#fff;border-radius:18px;padding:30px;border-bottom:5px solid var(--red);margin-bottom:22px}
+.bld-hero h2{color:#fff;font-size:clamp(25px,3.4vw,36px);line-height:1.1;margin:0 0 12px}
+.bld-hero p{color:#c6d0e2;font-size:16px;margin:0 0 18px;max-width:640px}
+.bld-hero .priv-line{display:flex;align-items:center;gap:8px;color:#a7f3d0;font-size:13px;font-weight:700;margin:14px 0 0}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}
+.tpl-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px}
+.tpl-card h3{margin:0;font-size:16px}
+.tpl-card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.tpl-use{padding:10px 14px;font-size:14px;align-self:flex-start}
+.tpl-mock{height:148px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;position:relative;padding:14px;box-sizing:border-box}
+.mock-line{display:block;height:6px;border-radius:3px;background:#d5dbe5;margin-bottom:7px}
+.mock-name{display:block;height:13px;border-radius:3px;margin-bottom:8px}
+.mock-head{display:block;height:8px;border-radius:3px;margin:13px 0 8px}
+.mock-classic .mock-name{background:#0f2040;width:62%}
+.mock-classic .mock-head{background:#0f2040;width:38%}
+.mock-modern{padding:0}
+.mock-modern .mm-band{background:#2e3a4a;height:44px;position:relative}
+.mock-modern .mm-photo{position:absolute;left:14px;top:12px;width:44px;height:44px;border-radius:50%;background:#0f2040;border:4px solid #fff;box-sizing:border-box}
+.mock-modern .mm-side{position:absolute;left:0;top:44px;bottom:0;width:34%;background:#e9e9e9;padding:26px 10px 0;box-sizing:border-box}
+.mock-modern .mm-main{position:absolute;left:34%;right:0;top:44px;bottom:0;padding:14px 14px 0 18px;box-sizing:border-box}
+.mock-pro .mock-name{background:#16324f;width:74%}
+.mock-pro .mock-head{background:#16324f;width:46%}
+.mock-pro .mock-accent{background:#3d6185;width:56%}
+.mock-exec .mock-name{background:#23272f;width:70%}
+.mock-exec .mock-head{background:#23272f;width:44%}
+.mock-exec .mock-accent{background:#b08d3e;width:54%}
+.cta-band{background:var(--navy);color:#fff;border-radius:16px;padding:26px;text-align:center;margin-top:30px}
+.cta-band h2{color:#fff;margin:0 0 8px}
+.cta-band p{color:#c6d0e2;margin:0 auto 18px;max-width:560px}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to compress a PNG to 100KB (and when to use JPG)",
+  "description": "Compress a PNG to 100KB free in your browser: keep PNG and resize it, or convert a photo PNG to JPG and slide quality under 100KB — no sign-up, no upload.",
+  "url": "https://pdfherotools.com/guides/compress-png-to-100kb/",
+  "author": {
+    "@type": "Organization",
+    "name": "PDF Hero Tools"
+  },
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I compress a PNG to 100KB free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a photo, open Image Compressor, drop the PNG, set Output format to JPG, and slide quality down until the Compressed size is 100 KB or less. To stay PNG, resize the pixels smaller in Image Resizer and download as PNG."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the quality slider not shrink my PNG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PNG is lossless, so it has no quality setting to lower. The slider affects JPG and WebP output. Keeping PNG at the same pixel size gives almost the same file size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will converting PNG to JPG lose transparency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. JPG cannot store transparency, so transparent areas become white. Keep PNG — and resize instead — for logos and cut-out images that need a transparent background."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How small should I resize a PNG screenshot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Resize to the width it will be displayed at, then check the file size and read the smallest text. Cropping empty margins first helps you keep more width for the same 100 KB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my PNG uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The image is compressed or resized entirely in your browser, so screenshots, signatures, and ID images never leave your device."
+      }
+    }
+  ],
+  "url": "https://pdfherotools.com/guides/compress-png-to-100kb/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://pdfherotools.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://pdfherotools.com/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to compress a PNG to 100KB (and when to use JPG)",
+      "item": "https://pdfherotools.com/guides/compress-png-to-100kb/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="#top"><span class="logo-mark">H</span><span><b>PDF<span>Hero</span>Tools</b><small>PDFHeroTools.com — free PDF &amp; image tools</small></span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="main" id="mainNav">
+    <a href="/">Home</a><a href="/#tools">All tools</a><a href="/guides/">Guides</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <span class="badge-free">100% FREE · NO SIGN-UP</span>
+</div></header>
+
+<div id="homeView">
+<div class="hero" id="top"><div class="wrap">
+  <p class="crumb"><a href="/">Home</a> &rsaquo; <a href="/guides/">Guides</a> &rsaquo; How to compress a PNG to 100KB (and when to use JPG)</p>
+  <h1>How to compress a PNG to 100KB (and when to use JPG)</h1>
+  <p>Compress a PNG to 100KB free in your browser: keep PNG and resize it, or convert a photo PNG to JPG and slide quality under 100KB — no sign-up, no upload.</p>
+  <div class="trust">
+    <span><i class="dot"></i> Files never leave your device — every tool runs 100% in your browser</span>
+  </div>
+</div></div>
+
+<main class="wrap">
+
+  
+<section class="section" style="padding-top:0"><div class="guidebody">
+<p class="lede">A PNG that must fit under 100 KB needs a different trick from a JPG: PNG is lossless, so a quality slider alone will not shrink it. Keep PNG and reduce its pixels, or convert a photo to JPG — here is how to choose, free, in your browser, with nothing uploaded.</p>
+<h2>Why a PNG will not shrink like a JPG</h2>
+<p>PNG stores every pixel exactly. That is perfect for screenshots, logos, diagrams, and images with transparent backgrounds, because text edges stay crisp and nothing is blurred. The price is file size: a photographic PNG can be several megabytes, because the format refuses to throw detail away. JPG does the opposite — it discards detail your eye barely notices, which is why the same photo is often a tenth of the size as a JPG.</p>
+<p>This matters in the <a href="/compress-image/">Image Compressor</a> on this site. Its Quality slider starts at 70% and runs from 10% to 95%, but that slider controls JPG and WebP output. If you leave the output format on Keep original for a PNG, the image is re-saved as PNG and the size barely moves, however far you slide. That is not a fault in your file; it is how PNG works. So there are only two honest routes under 100 KB: fewer pixels while staying PNG, or a different format.</p>
+<h2>Step by step: compress a PNG to 100KB</h2>
+<ol><li>Decide what the PNG is. A screenshot, logo, signature, diagram, or anything with transparency or small text should usually stay PNG. A photograph that happens to be saved as PNG should usually become JPG. Also check whether the form or website actually accepts PNG — many photo fields accept JPG only, whatever the size.</li><li>Open <a href="/compress-image/">Image Compressor</a> on PDF Hero Tools. No sign-up and no app — it works in any modern browser, on a computer or a phone, and the tool is ready at the bottom of this page too.</li><li>Drop your PNG on the big red + or tap it to browse and pick the file. One image at a time. It is read on your device and never uploaded. The preview shows the original size, the compressed size, and how much you saved, so you can see the problem before changing anything.<figure style="margin:14px 0 6px"><img src="step-1.png" alt="Step 3: drop your PNG on the big red plus in Image Compressor to compress a PNG to 100KB — never uploaded" width="1200" height="675" loading="lazy" style="max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px"><figcaption style="font-size:13px;color:var(--muted);margin-top:6px">One image at a time. Nothing is uploaded.</figcaption></figure></li><li>For a photo, set Output format to JPG, then move the Quality slider down until the Compressed size reads 100 KB or less. Aim for 90–99 KB rather than crushing it to 30 KB. Remember that JPG has no transparency: any transparent area is filled white, which is fine for a form photo and wrong for a logo.<figure style="margin:14px 0 6px"><img src="step-2.png" alt="Step 4: set the output format to JPG so a photographic PNG can compress to 100KB with the quality slider" width="1200" height="675" loading="lazy" style="max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px"><figcaption style="font-size:13px;color:var(--muted);margin-top:6px">JPG for photos; transparency becomes white.</figcaption></figure></li><li>To stay PNG, resize first with <a href="/resize-image/">Image Resizer</a>: drop the PNG, set a smaller width (the height follows while the aspect ratio is locked), set Output format to PNG, and tap Resize &amp; download. Halving the width and height leaves a quarter of the pixels, so the file usually falls dramatically. Then check the new size, and repeat smaller only if needed.<figure style="margin:14px 0 6px"><img src="step-3.png" alt="Step 5: keep PNG output in Image Resizer and reduce the pixel width, because the quality slider cannot shrink a PNG" width="1200" height="675" loading="lazy" style="max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px"><figcaption style="font-size:13px;color:var(--muted);margin-top:6px">Fewer pixels is the only way a PNG gets much smaller.</figcaption></figure></li><li>Check the preview at the size it will actually be used. Screenshot text must stay readable, logo edges clean, and a face still clear. Tap Download compressed image for the JPG route; the file saves with “-compressed” added to its name. Upload that new file and keep the original PNG untouched.<figure style="margin:14px 0 6px"><img src="step-4.png" alt="Step 6: download the compressed image under 100 KB and check text, edges and transparency before uploading" width="1200" height="675" loading="lazy" style="max-width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px"><figcaption style="font-size:13px;color:var(--muted);margin-top:6px">Check the preview; keep the original PNG untouched.</figcaption></figure></li></ol>
+<h2>Worked example: one PNG, two very different answers</h2>
+<p>Take a common case: a 2400 × 1600 pixel PNG screenshot of a certificate, 1.8 MB, for an upload field capped at 100 KB. The right answer depends on what is in the picture, as the table shows.</p>
+<table><thead><tr><th></th><th>Setting</th><th>Result</th></tr></thead><tbody><tr><td>Original PNG screenshot</td><td>2400 × 1600 px, PNG</td><td>1.8 MB — rejected</td></tr><tr><td>Quality slider only, keep PNG</td><td>PNG, same pixels</td><td>Still about 1.8 MB</td></tr><tr><td>Resize to 1200 px wide, stay PNG</td><td>1200 × 800 px, PNG</td><td>About 420 KB — still over</td></tr><tr><td>Resize to 800 px wide, stay PNG</td><td>800 × 533 px, PNG</td><td>About 190 KB — still over</td></tr><tr><td>Convert to JPG at 55% quality</td><td>2400 × 1600 px, JPG</td><td>About 94 KB — accepted</td></tr></tbody></table>
+<p>For a certificate photo, the JPG wins easily: it keeps every pixel and still fits, because photographs compress well as JPG. For a screenshot full of small text, the same JPG can make letters fuzzy, while a smaller PNG stays sharp but may never reach 100 KB. In that case crop away empty margins first, resize to the largest width that fits the limit, and read the smallest line before you submit. If it is unreadable, the honest answer is that this image cannot be both PNG and 100 KB — ask for a larger limit or send it as a PDF instead.</p>
+<h2>Tips that save a second attempt</h2>
+<p>Crop before you compress. Empty borders and browser toolbars cost kilobytes and add nothing; a tight crop often does more than any slider.</p>
+<p>WebP is the third option in the compressor and is labelled smallest for a reason: it usually beats JPG at the same quality and can keep transparency. Use it for your own website, but check acceptance first — many exam, visa, and job portals still reject WebP even when the size is perfect. And never compress a copy of a copy: each JPG round loses a little more, so always start again from the original PNG. If the upload field wants a document rather than an image, our guide to <a href="/guides/reduce-photo-to-100kb/">reducing a photo to 100KB for a form</a> covers the form-photo case, and <a href="/convert-image/">Image Converter</a> converts a PNG to JPG or WebP when you do not need the slider.</p>
+<h2 id="faq">Frequently asked questions</h2>
+<details><summary>How do I compress a PNG to 100KB free?</summary><p>For a photo, open Image Compressor, drop the PNG, set Output format to JPG, and slide quality down until the Compressed size is 100 KB or less. To stay PNG, resize the pixels smaller in Image Resizer and download as PNG.</p></details>
+<details><summary>Why does the quality slider not shrink my PNG?</summary><p>PNG is lossless, so it has no quality setting to lower. The slider affects JPG and WebP output. Keeping PNG at the same pixel size gives almost the same file size.</p></details>
+<details><summary>Will converting PNG to JPG lose transparency?</summary><p>Yes. JPG cannot store transparency, so transparent areas become white. Keep PNG — and resize instead — for logos and cut-out images that need a transparent background.</p></details>
+<details><summary>How small should I resize a PNG screenshot?</summary><p>Resize to the width it will be displayed at, then check the file size and read the smallest text. Cropping empty margins first helps you keep more width for the same 100 KB.</p></details>
+<details><summary>Is my PNG uploaded to a server?</summary><p>No. The image is compressed or resized entirely in your browser, so screenshots, signatures, and ID images never leave your device.</p></details>
+<h2>Try it yourself</h2>
+<p>Open the tool this guide uses and try it with your own file — free, no sign-up, and your file never leaves your device.</p>
+<ul><li><a href="/compress-image/">Image Compressor</a></li><li><a href="/resize-image/">Image Resizer</a></li><li><a href="/convert-image/">Image Converter</a></li></ul>
+<h2>Related guides</h2><ul><li><a href="/guides/reduce-photo-to-100kb/">How to Reduce a Photo to 100KB for a Form (Free)</a></li><li><a href="/guides/compress-pdf-to-100kb/">How to Compress a PDF to 100KB (Free, Exact Size)</a></li></ul>
+<p><a href="/guides/"><b>&larr; All guides</b></a> &nbsp;·&nbsp; <a href="/#tools"><b>All 16 free tools &rarr;</b></a></p>
+</div></section>
+<section class="section" style="padding-top:0">
+    <div class="workspace" id="workspace">
+      <div class="ws-head"><div><h3 id="wsTitle">Image Compressor</h3><p id="wsDesc">Compress an image to 100KB or any size free. JPG, PNG and WebP with a quality slider and side-by-side size preview — no sign-up, no upload.</p></div></div>
+      <div class="ws-body" id="wsBody"><!-- panels injected --></div>
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin-top:12px">Best results with files under 50–100 MB per tool — very large PDFs use a lot of browser memory. If a file is password-protected, remove the password first in your PDF reader.</p>
+  </section>
+</main>
+</div><!-- /homeView -->
+
+<main class="wrap">
+  <!-- ================= PRIVACY ================= -->
+  <section class="section pageview" id="page-privacy">
+    <a class="backlink" href="#top" data-home>← Back to tools</a>
+    <div class="prose">
+      <h2>Privacy Policy</h2>
+      <p class="updated">Last updated: 4 December 2026</p>
+      <p>PDF Hero Tools (pdfherotools.com) is a free collection of PDF and image tools. This policy explains what information we collect — and what we do not collect.</p>
+      <h3>1. Your files stay on your device</h3>
+      <p>All tools on this site run entirely in your web browser. When you merge, compress, split, convert, or edit a file, the processing happens on your computer or phone. <b>We do not upload your files to any server. We do not store, view, or share your files.</b> When you close the page, your files are gone from the site. Nothing is kept.</p>
+      <h3>2. No accounts, no sign-up</h3>
+      <p>You do not need an account to use PDF Hero Tools. We do not ask for your name, address, or any personal details to use the tools.</p>
+      <h3>3. Analytics</h3>
+      <p>We use standard analytics tools (Google Analytics and Google Search Console) to understand how the site is used — for example, which pages are visited, how many visitors the site has, and which countries visitors come from. These tools use cookies and may collect your IP address, browser type, device type, and the pages you visit. They do <b>not</b> collect the content of your files. You can block cookies in your browser settings; the tools will still work.</p>
+      <h3>4. Cookies</h3>
+      <p>The site uses cookies only for the analytics described above. We do not use advertising cookies, and we do not sell or share your information with advertisers. If we add advertising in the future (for example, Google AdSense), this policy will be updated to explain it.</p>
+      <h3>5. Third-party services</h3>
+      <p>Our tools use standard open-source libraries loaded from public content delivery networks (CDNs) to process files in your browser. These services may log your IP address when your browser loads them, as any website does. They do not receive your files.</p>
+      <h3>6. Data retention</h3>
+      <p>Because we do not collect your files or your personal information, there is nothing to retain or delete. Analytics data is kept by Google under its own retention settings.</p>
+      <h3>7. Children's privacy</h3>
+      <p>PDF Hero Tools is a general-purpose tool site. We do not knowingly collect personal information from children under 13.</p>
+      <h3>8. Changes to this policy</h3>
+      <p>We may update this policy from time to time. The “Last updated” date at the top will change when we do.</p>
+      <h3>9. Contact</h3>
+      <p>If you have questions about this policy, please get in touch through the <a href="#contact">Contact page</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= TERMS ================= -->
+  <section class="section pageview" id="page-terms">
+    <a class="backlink" href="#top" data-home>← Back to tools</a>
+    <div class="prose">
+      <h2>Terms of Service</h2>
+      <p class="updated">Last updated: 4 December 2026</p>
+      <p>By using PDF Hero Tools (pdfherotools.com), you agree to these terms. If you do not agree, please do not use the site.</p>
+      <h3>1. Free service</h3>
+      <p>All tools on PDF Hero Tools are free to use. There is no sign-up, no subscription, and no payment required.</p>
+      <h3>2. How the tools work</h3>
+      <p>The tools run entirely in your web browser. Your files are processed on your own device and are never uploaded to our servers. You are responsible for keeping your own copies of your files — the site does not store them.</p>
+      <h3>3. Fair use</h3>
+      <p>The tools are for normal, personal and business use. Do not use them in a way that abuses the service, overloads it, or interferes with other users.</p>
+      <h3>4. No illegal use</h3>
+      <p>Do not use PDF Hero Tools to process, create, or distribute material that is illegal, infringing, or harmful — including copyrighted material you do not have the right to use, or documents intended to deceive or defraud others.</p>
+      <h3>5. Your content</h3>
+      <p>You keep all rights to the files you process. We claim no ownership over your files, and we do not store or access them.</p>
+      <h3>6. No warranty</h3>
+      <p>The tools are provided “as is” and “as available”, without any warranty of any kind. We do not guarantee that the tools will be error-free, uninterrupted, or suitable for any particular purpose. Always check your output files before using them for important work.</p>
+      <h3>7. Limitation of liability</h3>
+      <p>To the fullest extent allowed by law, PDF Hero Tools is not liable for any loss or damage arising from your use of the site, including lost files, incorrect output, or any interruption of service. Processed files exist only in your browser; if you close the page before downloading the result, the result is lost.</p>
+      <h3>8. Third-party content</h3>
+      <p>The site may link to other websites. We are not responsible for the content or privacy practices of those sites.</p>
+      <h3>9. Changes</h3>
+      <p>We may change these terms or the tools at any time. Continued use of the site after a change means you accept the updated terms.</p>
+      <h3>10. Contact</h3>
+      <p>Questions about these terms? Please get in touch through the <a href="#contact">Contact page</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section pageview" id="page-about">
+    <a class="backlink" href="#top" data-home>← Back to tools</a>
+    <div class="prose">
+      <h2>About PDF Hero Tools</h2>
+      <p>PDF Hero Tools is a free set of PDF and image tools that run entirely in your browser. No sign-up. No uploads. No cost.</p>
+      <div class="founder-card">
+        <img src="/founder.jpg" alt="Siyam Saleem, Founder of PDF Hero Tools" width="120" height="120" loading="lazy">
+        <div>
+          <p class="f-name">Siyam Saleem</p>
+          <p class="f-title">Founder, PDF Hero Tools</p>
+          <p class="f-head">ATS Resume Writer for IT &amp; Healthcare Professionals</p>
+          <p>IT and healthcare professionals are often better at their jobs than their resumes show.</p>
+          <p>A support engineer who looked after hundreds of users ends up with “Provided technical support.” A nurse who ran a busy ward shift ends up with “Provided patient care.”</p>
+          <p>That is how a solid career ends up reading like a job description.</p>
+          <p>I write resumes, CVs and LinkedIn profiles for mid-level IT and healthcare professionals applying in the US, UK, Canada and Australia.</p>
+          <p class="f-sub">I start with questions, not templates</p>
+          <ul>
+            <li>How many users, patients, systems or sites?</li>
+            <li>What did you change or improve?</li>
+            <li>What does the next employer need to see first?</li>
+          </ul>
+          <p>Then I build the document around the role you want next, and make sure it reads cleanly in ATS software and in a recruiter’s quick scan.</p>
+          <p class="f-sub">What I do</p>
+          <ul>
+            <li>Resume and CV writing (US, UK, Canada and Australia formats)</li>
+            <li>LinkedIn headline, About section and keywords</li>
+            <li>Cover letters written for one specific job</li>
+            <li>Selection criteria responses for Australian roles (STAR format)</li>
+          </ul>
+          <p class="f-sub">Who I work with</p>
+          <p>IT support, cloud, cybersecurity, data and software professionals. Nurses, pharmacists and allied health staff.</p>
+          <p>I’m a PharmD graduate, so healthcare roles and terminology are familiar to me.</p>
+          <p class="f-sub">Proof</p>
+          <p>4.9/5 from 21 client reviews on LinkedIn Services, plus 31 written recommendations.</p>
+          <p>I don’t promise a job. I make sure your experience is clear, accurate and easy to say yes to.</p>
+          <p>Send me your current CV and the job you want, and I’ll tell you where to start.</p>
+          <a class="f-link" href="https://www.linkedin.com/in/siyamsaleem786/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        </div>
+      </div>
+      <h3>What you can do here</h3>
+      <p>All 16 tools are free, with no limits on how often you use them:</p>
+      <ul>
+        <li><b>Merge PDF</b> — combine multiple PDF files into one.</li>
+        <li><b>Compress PDF</b> — shrink a PDF to an exact size: 100 KB, 200 KB, 500 KB, or 1 MB.</li>
+        <li><b>JPG to PDF</b> — turn one or more images into a PDF.</li>
+        <li><b>PDF to JPG / PNG</b> — convert PDF pages into images.</li>
+        <li><b>Split PDF</b> — split a PDF into separate pages or ranges.</li>
+        <li><b>Organize PDF</b> — rotate, reorder, or delete pages in a PDF.</li>
+        <li><b>Watermark PDF</b> — add a text watermark to a PDF.</li>
+        <li><b>Image Compressor</b> — reduce the size of JPG, PNG, and WebP images.</li>
+        <li><b>Image Resizer</b> — resize images to exact dimensions.</li>
+        <li><b>Image Converter</b> — convert between JPG, PNG, and WebP.</li>
+        <li><b>Background Remover</b> — remove the background from a photo.</li>
+        <li><b>Word to PDF</b> — convert a Word (.docx) file to PDF (basic free version: text, headings, lists, basic tables and images).</li>
+        <li><b>PDF to Word</b> — extract a PDF's text into an editable Word (.docx) file (basic free version: text only, layout not preserved).</li>
+        <li><b>ATS Resume Checker</b> — score your resume against ATS rules, 0–100, with keyword matching against the job ad.</li>
+        <li><b>CV Review</b> — section-by-section CV feedback with example fixes.</li>
+        <li><b>ATS Resume Builder</b> — build a professional ATS-friendly resume from a form, with 4 designer templates and PDF &amp; Word download.</li>
+      </ul>
+      <h3>Why browser-based?</h3>
+      <p>Most PDF tools upload your files to a server, process them there, and delete them later. We do it differently: everything happens in your browser, on your own device. That means:</p>
+      <ul>
+        <li><b>Your files stay private.</b> They never leave your computer or phone.</li>
+        <li><b>It is free.</b> There are no processing servers to pay for, so there is nothing to charge you for.</li>
+        <li><b>It is fast.</b> There is no upload or download wait — the work starts immediately.</li>
+        <li><b>No account needed.</b> Open the site, use the tool, download the result, done.</li>
+      </ul>
+      <h3>Who it is for</h3>
+      <p>Anyone who works with PDFs and images: students submitting forms, job seekers compressing a CV to 100 KB, offices merging reports, sellers cleaning up product photos, and anyone who just needs a quick conversion without installing software or creating an account.</p>
+      <h3>Contact</h3>
+      <p>Questions, suggestions, or a tool you would like us to add? Get in touch through the <a href="#contact">Contact page</a>.</p>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section pageview" id="page-contact">
+    <a class="backlink" href="#top" data-home>← Back to tools</a>
+    <div class="prose">
+      <h2>Contact us</h2>
+      <p>Have a question, a suggestion, or a problem with a tool? We would like to hear from you. Fill in the form below and tap Send — it opens your own email app with your message ready to send to us.</p>
+      <p>We read every message and aim to reply within 2–3 working days.</p>
+      <h3>Send a message</h3>
+      <div class="contact-card">
+        <form id="contactForm">
+          <label class="fld"><span>Your name (optional)</span><input type="text" id="cfName" autocomplete="name"></label>
+          <label class="fld"><span>Your email — so we can reply</span><input type="text" id="cfEmail" inputmode="email" autocomplete="email" required></label>
+          <label class="fld"><span>Subject</span><select id="cfSubject"><option>A tool is not working</option><option>Suggestion for a new tool</option><option>Question about the site</option><option>Other</option></select></label>
+          <label class="fld"><span>Your message</span><input type="text" id="cfMsg" required></label>
+          <button class="btn" type="submit">Open in my email app</button>
+          <p style="color:var(--muted);font-size:13px;margin:12px 0 0">Tapping Send opens your own email app (Gmail, Outlook, Apple Mail…) with the message addressed to us and ready to send — just press Send there. Your files are processed in your browser and never uploaded, so we cannot see them; if a tool failed, tell us the file type and size and what happened.</p>
+        </form>
+      </div>
+      <h3>Before you write</h3>
+      <ul>
+        <li><b>A tool is not working?</b> Tell us which tool, which browser you are using, and what happened. A screenshot helps.</li>
+        <li><b>Want a new tool?</b> Tell us what it should do — suggestions from users decide what we build next.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols2">
+    <div style="max-width:420px"><b>PDF Hero Tools</b> · PDFHeroTools.com<br>Free PDF &amp; image tools that run in your browser.<br><br><span class="priv">Privacy first: your files are never uploaded. No file is stored, read, or shared.</span></div>
+    <div><b>Popular tools</b><ul class="flinks">
+      <li><a href="/word-to-pdf/" data-open-tool="word2pdf">Word to PDF</a></li>
+      <li><a href="/pdf-to-word/" data-open-tool="pdf2word">PDF to Word</a></li>
+      <li><a href="/ats-resume-checker/" data-open-tool="atscheck">ATS Resume Checker</a></li>
+      <li><a href="/cv-review/" data-open-tool="cvreview">CV Review</a></li>
+      <li><a href="/ats-resume-builder/" data-open-tool="atsbuilder">ATS Resume Builder</a></li>
+      <li><a href="/merge-pdf/" data-open-tool="merge">Merge PDF</a></li>
+      <li><a href="/compress-pdf/" data-open-tool="compress">Compress PDF</a></li>
+      <li><a href="/jpg-to-pdf/" data-open-tool="jpg2pdf">JPG to PDF</a></li>
+      <li><a href="/pdf-to-jpg/" data-open-tool="pdf2img">PDF to JPG / PNG</a></li>
+      <li><a href="/split-pdf/" data-open-tool="split">Split PDF</a></li>
+      <li><a href="/split-pdf-into-multiple-files/">Split PDF into Multiple Files</a></li>
+      <li><a href="/organize-pdf/" data-open-tool="organize">Organize PDF</a></li>
+      <li><a href="/watermark-pdf/" data-open-tool="watermark">Watermark PDF</a></li>
+      <li><a href="/compress-image/" data-open-tool="imgcompress">Image Compressor</a></li>
+      <li><a href="/resize-image/" data-open-tool="imgresize">Image Resizer</a></li>
+      <li><a href="/convert-image/" data-open-tool="imgconvert">Image Converter</a></li>
+      <li><a href="/remove-background/" data-open-tool="bgremove">Background Remover</a></li>
+    </ul></div>
+    <div><b>Site</b><ul class="flinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#privacy">Privacy Policy</a></li>
+      <li><a href="#terms">Terms of Service</a></li>
+    </ul></div>
+    <div><b>Contact</b><ul class="flinks">
+      <li><a href="#contact">Contact page</a></li>
+    </ul></div>
+  </div>
+  <p style="margin-top:24px;font-size:12px;color:#8494ad">© 2026 PDF Hero Tools · PDFHeroTools.com — free PDF &amp; image tools that run in your browser.</p>
+</div></footer>
+
+<script>
+if (window.pdfjsLib) { pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"; }
+const $ = s => document.querySelector(s);
+const fmt = b => b < 1024 ? b + " B" : b < 1048576 ? (b/1024).toFixed(1) + " KB" : (b/1048576).toFixed(2) + " MB";
+function download(blob, name){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},800); }
+function status(el, msg, kind){ el.className = "status show " + (kind||"work"); el.innerHTML = msg; }
+function baseName(f){ return f.name.replace(/\.[^.]+$/,""); }
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* ---------- Tool registry & cards ---------- */
+const TOOL_SLUGS = {"word2pdf": "word-to-pdf", "pdf2word": "pdf-to-word", "merge": "merge-pdf", "compress": "compress-pdf", "jpg2pdf": "jpg-to-pdf", "pdf2img": "pdf-to-jpg", "split": "split-pdf", "organize": "organize-pdf", "watermark": "watermark-pdf", "imgcompress": "compress-image", "imgresize": "resize-image", "imgconvert": "convert-image", "bgremove": "remove-background", "atscheck": "ats-resume-checker", "cvreview": "cv-review", "atsbuilder": "ats-resume-builder"};
+const TOOLS = [
+ {id:"word2pdf", name:"Word to PDF", desc:"Convert a Word (.docx) file to PDF — free basic version, in your browser.", icon:"M6 3h9l4 4v14H6zM15 3v4h4M9 12h6M9 16h6", tag:"New · Free basic"},
+ {id:"pdf2word", name:"PDF to Word", desc:"Turn a PDF into an editable Word (.docx) file — free basic version, text only.", icon:"M6 3h9l4 4v14H6zM15 3v4h4M9 13l1.5 4L12 14l1.5 3L15 13", tag:"New · Free basic"},
+ {id:"atscheck", name:"ATS Resume Checker", desc:"Score your resume against ATS rules — 0–100, keyword match and the top 5 fixes. Free, in your browser.", icon:"M5 3h14v18H5zM9 8h6M9 12h6M9 16h4", tag:"New · Free"},
+ {id:"cvreview", name:"CV Review", desc:"Section-by-section CV feedback with example fixes — free, in your browser.", icon:"M4 5h16v14H4zM8 9h8M8 13h8", tag:"New · Free"},
+ {id:"atsbuilder", name:"ATS Resume Builder", desc:"Build a professional ATS-friendly resume from a form — 4 designer templates, PDF & Word download. Free, in your browser.", icon:"M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z", tag:"New · Free"},
+ {id:"merge", name:"Merge PDF", desc:"Combine multiple PDFs into one, in your order.", icon:"M4 7h13M4 12h13M4 17h9", tag:"Most popular"},
+ {id:"compress", name:"Compress PDF", desc:"Shrink a PDF — or hit an exact size: 100 KB, 200 KB, 500 KB, 1 MB.", icon:"M12 3v10m0 0l-4-4m4 4l4-4M4 19h16", tag:"Exact-size"},
+ {id:"jpg2pdf", name:"JPG to PDF", desc:"Turn JPG, PNG or WebP images into one clean PDF.", icon:"M5 4h14v16H5zM9 14l2-3 2 2 2-3 2 4", tag:"High demand"},
+ {id:"pdf2img", name:"PDF to JPG / PNG", desc:"Export every page of a PDF as images, in one ZIP.", icon:"M5 4h14v16H5zM8 9h8M8 13h5", tag:"Easy"},
+ {id:"split", name:"Split PDF", desc:"Extract a page range, or save every page as its own PDF.", icon:"M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5", tag:"Easy"},
+ {id:"organize", name:"Organize PDF", desc:"See every page. Rotate, delete and reorder, then export.", icon:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z", tag:"Rotate · Delete"},
+ {id:"watermark", name:"Watermark PDF", desc:"Stamp your text on every page — name, DRAFT, CONFIDENTIAL…", icon:"M5 19L19 5M7 7h4M13 17h4", tag:"Easy"},
+ {id:"imgcompress", name:"Image Compressor", desc:"Compress JPG, PNG and WebP images with a quality slider.", icon:"M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5", tag:"Images"},
+ {id:"imgresize", name:"Image Resizer", desc:"Resize an image by pixels or percentage, keeping quality.", icon:"M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6", tag:"Images"},
+ {id:"imgconvert", name:"Image Converter", desc:"Convert between JPG, PNG and WebP in one click.", icon:"M4 8h13m0 0l-3-3m3 3l-3 3l-3M20 16H7m0 0l3 3m-3-3l3-3", tag:"Images"},
+ {id:"bgremove", name:"Background Remover", desc:"Remove a solid background and download a transparent PNG. Free, in your browser.", icon:"M4 4h6v6H4zM14 14h6v6h-6zM14 4l6 6M20 4l-6 6M4 20l5-5", tag:"New · Free"}
+];
+/* All 16 tools render exactly once, in TOOLS order — Word to PDF and PDF to Word first. */
+function makeCard(t){
+  const b=document.createElement("a"); b.className="card"; b.dataset.id=t.id;
+  b.href="/"+(TOOL_SLUGS[t.id]||t.id)+"/";
+  b.innerHTML = '<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+t.icon+'"/></svg></span><b>'+t.name+'</b><small>'+t.desc+'</small><span class="cardlink">Open the '+t.name+' page \u2192</span>';
+  b.addEventListener("click", e=>{ if(e.target.closest(".cardlink")) return; e.preventDefault(); activate(t.id, true); });
+  return b;
+}
+const gridAll=document.getElementById("gridAll");
+if(gridAll) TOOLS.forEach(t=>gridAll.appendChild(makeCard(t)));
+function activate(id, scroll){
+  document.querySelectorAll(".card").forEach(c=>c.classList.toggle("active", c.dataset.id===id));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on", p.id==="panel-"+id));
+  const t = TOOLS.find(x=>x.id===id);
+  $("#wsTitle").textContent = t.name; $("#wsDesc").textContent = t.desc;
+  if(id==="atsbuilder" && typeof bldFitPreview==="function") requestAnimationFrame(bldFitPreview);
+  if(scroll) $("#workspace").scrollIntoView({behavior:"smooth", block:"start"});
+}
+/* Guide & footer shortcuts that open a specific tool */
+document.querySelectorAll("[data-open-tool]").forEach(a=>{
+  a.addEventListener("click", e=>{
+    if(a.dataset.openTool!=="imgcompress") return; /* follow the link to that tool's page */
+    e.preventDefault();
+    showPage("home");
+    activate(a.dataset.openTool, true);
+  });
+});
+/* ---------- Sub-page routing (Privacy / Terms / About / Contact) ---------- */
+const PAGES = ["privacy","terms","about","contact"];
+function showPage(name){
+  const isPage = PAGES.includes(name);
+  document.getElementById("homeView").style.display = isPage ? "none" : "";
+  PAGES.forEach(p=>{
+    document.getElementById("page-"+p).classList.toggle("on", p===name);
+  });
+  document.getElementById("mainNav").classList.remove("open");
+  document.getElementById("menuBtn").setAttribute("aria-expanded","false");
+  window.scrollTo({top:0});
+}
+function route(){
+  const h = location.hash.replace("#","");
+  if(PAGES.includes(h)){ showPage(h); return; }
+  /* Any other hash is an in-page anchor on the home view (#tools, #how, #faq, #top) */
+  if(document.getElementById("homeView").style.display==="none"){
+    document.getElementById("homeView").style.display="";
+    PAGES.forEach(p=>document.getElementById("page-"+p).classList.remove("on"));
+    document.getElementById("mainNav").classList.remove("open");
+  }
+}
+route();
+window.addEventListener("hashchange", route);
+/* Mobile menu */
+$("#menuBtn").addEventListener("click", ()=>{
+  const nav = $("#mainNav"), open = nav.classList.toggle("open");
+  $("#menuBtn").setAttribute("aria-expanded", open ? "true" : "false");
+});
+document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click", ()=>{
+  $("#mainNav").classList.remove("open");
+  $("#menuBtn").setAttribute("aria-expanded","false");
+}));
+/* "Back to tools" links */
+document.querySelectorAll("[data-home]").forEach(a=>a.addEventListener("click", e=>{
+  e.preventDefault(); history.pushState(null,"","#top"); showPage("home");
+}));
+/* Contact form -> opens the visitor's own email app with the message addressed
+   to the owner (mailto). The address is assembled from pieces at runtime so it
+   never appears as readable text anywhere on the page or in the source. */
+$("#contactForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const name=$("#cfName").value.trim(), email=$("#cfEmail").value.trim(),
+        subj=$("#cfSubject").value, msg=$("#cfMsg").value.trim();
+  if(!email || !msg){ showToast("Please add your email and a message first."); return; }
+  const to = ["Siyamsaleem786","gmail.com"].join("@");
+  const body = "Name: "+(name||"—")+"\nEmail: "+email+"\n\n"+msg;
+  const href = "mailto:"+to+"?subject="+encodeURIComponent("PDF Hero Tools — "+subj)+"&body="+encodeURIComponent(body);
+  const a=document.createElement("a"); a.href=href; document.body.appendChild(a); a.click(); a.remove();
+  showToast("Your email app should open now with the message ready — just press Send there.");
+});
+
+/* ---------- Panel scaffolding ---------- */
+const wsBody = $("#wsBody");
+function dropHTML(inputId, accept, multiple, label){
+  return '<div class="drop" data-drop="'+inputId+'"><span class="plus" aria-hidden="true">+</span><strong>'+label+'</strong><span>Drop your file here, or tap the + to browse — files stay on your device</span><input type="file" id="'+inputId+'" accept="'+accept+'" '+(multiple?"multiple":"")+'></div><ul class="filelist" id="'+inputId+'-list"></ul>';
+}
+function wireDrop(inputId, onFiles){
+  const input = document.getElementById(inputId), drop = document.querySelector('[data-drop="'+inputId+'"]'), list = document.getElementById(inputId+"-list");
+  drop.addEventListener("click", ()=>input.click());
+  drop.addEventListener("dragover", e=>{e.preventDefault(); drop.classList.add("over");});
+  drop.addEventListener("dragleave", ()=>drop.classList.remove("over"));
+  drop.addEventListener("drop", e=>{e.preventDefault(); drop.classList.remove("over"); if(e.dataTransfer.files.length){ input.files = e.dataTransfer.files; render(); }});
+  input.addEventListener("change", render);
+  function render(){
+    list.innerHTML="";
+    Array.from(input.files).forEach((f,i)=>{
+      const li=document.createElement("li");
+      const nm=document.createElement("span"); nm.className="nm"; nm.textContent=f.name;
+      const sz=document.createElement("span"); sz.className="sz"; sz.textContent=fmt(f.size);
+      li.append(nm,sz);
+      if(input.multiple){ const up=document.createElement("button"); up.className="mini"; up.textContent="↑"; up.title="Move up"; up.onclick=ev=>{ev.stopPropagation(); moveFile(input,i,-1); render(); onFiles&&onFiles();}; const dn=document.createElement("button"); dn.className="mini"; dn.textContent="↓"; dn.onclick=ev=>{ev.stopPropagation(); moveFile(input,i,1); render(); onFiles&&onFiles();}; const rm=document.createElement("button"); rm.className="mini"; rm.textContent="✕"; rm.onclick=ev=>{ev.stopPropagation(); removeFile(input,i); render(); onFiles&&onFiles();}; li.append(up,dn,rm); }
+      list.appendChild(li);
+    });
+    onFiles && onFiles();
+  }
+}
+function moveFile(input,i,dir){ const arr=Array.from(input.files); const j=i+dir; if(j<0||j>=arr.length) return; [arr[i],arr[j]]=[arr[j],arr[i]]; const dt=new DataTransfer(); arr.forEach(f=>dt.items.add(f)); input.files=dt.files; }
+function removeFile(input,i){ const arr=Array.from(input.files); arr.splice(i,1); const dt=new DataTransfer(); arr.forEach(f=>dt.items.add(f)); input.files=dt.files; }
+function panel(id, inner){ const d=document.createElement("div"); d.className="panel"; d.id="panel-"+id; d.innerHTML=inner+'<div class="status" id="st-'+id+'"></div>'; wsBody.appendChild(d); return d; }
+function showToast(msg){ let t=document.getElementById("toast"); if(!t){ t=document.createElement("div"); t.id="toast"; t.style.cssText="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#101828;color:#fff;padding:13px 18px;border-radius:10px;font-size:14px;font-weight:600;z-index:99;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.3)"; document.body.appendChild(t); } t.textContent=msg; t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none",4200); }
+const needLib = ()=>{ if(!window.PDFLib){ showToast("PDF library is still loading — check your connection and try again in a few seconds."); return false; } return true; };
+</script>
+<script>
+/* ================= IMAGE COMPRESSOR ================= */
+let icFile=null, icResult=null;
+panel("imgcompress", dropHTML("in-ic","image/*",false,"Add one image (JPG, PNG, WebP)") +
+ '<div class="row"><label class="fld"><span>Quality: <b id="icQVal">70%</b></span><input type="range" id="icQ" min="10" max="95" value="70"></label>'+
+ '<label class="fld"><span>Output format</span><select id="icFmt"><option value="keep">Keep original</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP (smallest)</option><option value="image/png">PNG</option></select></label></div>'+
+ '<div class="result" id="icResult"></div>');
+wireDrop("in-ic", ()=>{ icFile=$("#in-ic").files[0]||null; runIC(); });
+$("#icQ").oninput = e=>{ $("#icQVal").textContent=e.target.value+"%"; runIC(); };
+$("#icFmt").onchange = runIC;
+let icTimer=null;
+function runIC(){ clearTimeout(icTimer); icTimer=setTimeout(doIC, 180); }
+async function doIC(){
+  const box=$("#icResult"); if(!icFile){ box.innerHTML=""; return; }
+  const {im,url}=await loadImg(icFile);
+  let mime=$("#icFmt").value; if(mime==="keep") mime=icFile.type||"image/jpeg";
+  const cv=document.createElement("canvas"); cv.width=im.naturalWidth; cv.height=im.naturalHeight;
+  const cx=cv.getContext("2d"); if(mime==="image/jpeg"){ cx.fillStyle="#fff"; cx.fillRect(0,0,cv.width,cv.height); }
+  cx.drawImage(im,0,0); URL.revokeObjectURL(url);
+  const q=parseInt($("#icQ").value)/100;
+  const blob=await new Promise(r=>cv.toBlob(r,mime,q)); icResult=blob;
+  const ext=mime==="image/png"?"png":mime==="image/webp"?"webp":"jpg";
+  const pct=Math.round((1-blob.size/icFile.size)*100);
+  box.innerHTML='<img src="'+URL.createObjectURL(blob)+'" alt="Compressed preview"><div><div class="stat"><span>Original<b>'+fmt(icFile.size)+'</b></span><span>Compressed<b>'+fmt(blob.size)+'</b></span><span>'+(pct>=0?"Saved":"Change")+'<b>'+Math.abs(pct)+'%</b></span></div><div class="row"><button class="btn" id="icDl">Download compressed image</button></div></div>';
+  $("#icDl").onclick=()=>download(blob, baseName(icFile)+"-compressed."+ext);
+}
+
+activate("imgcompress", false);
+</script>
+</body>
+</html>
