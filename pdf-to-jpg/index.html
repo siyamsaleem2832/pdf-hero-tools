@@ -464,7 +464,7 @@ a.card{text-decoration:none}
 <details><summary>JPG or PNG — which should I choose?</summary><p>JPG for photos and scanned pages (smaller files). PNG for text pages, diagrams, and screenshots (sharper edges).</p></details>
 <details><summary>Can I convert just one page?</summary><p>Yes. Use Split PDF first to extract the page you need, then convert that single-page PDF to JPG or PNG.</p></details>
 <details><summary>Is my PDF uploaded?</summary><p>No. The conversion happens inside your browser. Your file never leaves your device.</p></details>
-<h2>Related tools and guides</h2><ul><li><a href="/jpg-to-pdf/">JPG to PDF</a> — Convert JPG, PNG or WebP images to PDF free. Combine multiple photos into one PDF, in your browser. No upload, no watermark.</li><li><a href="/split-pdf/">Split PDF</a> — Split a PDF into single pages or page ranges free. Extract one page or a range, in your browser. No sign-up, no watermark.</li><li><a href="/compress-pdf/">Compress PDF</a> — Compress a PDF to an exact size — 100KB, 200KB, 500KB or 1MB. Free, no sign-up, no upload. Perfect for job portals and visa forms.</li><li><a href="/guides/compress-pdf-without-losing-quality/">Guide: How to Compress a PDF Without Losing Quality</a></li></ul>
+<h2>Related tools and guides</h2><ul><li><a href="/jpg-to-pdf/">JPG to PDF</a> — Convert JPG, PNG or WebP images to PDF free. Combine multiple photos into one PDF, in your browser. No upload, no watermark.</li><li><a href="/split-pdf/">Split PDF</a> — Split a PDF into single pages or page ranges free. Extract one page or a range, in your browser. No sign-up, no watermark.</li><li><a href="/compress-pdf/">Compress PDF</a> — Compress a PDF to an exact size — 50KB, 100KB, 200KB, 500KB or 1MB. Free, no sign-up, no upload. Perfect for job portals, exam and visa forms.</li><li><a href="/pdf-to-png/">PDF to PNG</a> — Convert PDF to PNG free, every page as a sharp PNG image in one ZIP, up to 216 DPI for print. No sign-up, no upload, no watermark — runs in your browser.</li><li><a href="/guides/compress-pdf-without-losing-quality/">Guide: How to Compress a PDF Without Losing Quality</a></li></ul>
 <p><a href="/guides/"><b>See all how-to guides &rarr;</b></a> &nbsp;·&nbsp; <a href="/#tools"><b>All 16 free tools &rarr;</b></a></p>
 </div></section>
 <section class="section" style="padding-top:0">
@@ -727,7 +727,7 @@ const TOOLS = [
  {id:"cvreview", name:"CV Review", desc:"Section-by-section CV feedback with example fixes — free, in your browser.", icon:"M4 5h16v14H4zM8 9h8M8 13h8", tag:"New · Free"},
  {id:"atsbuilder", name:"ATS Resume Builder", desc:"Build a professional ATS-friendly resume from a form — 4 designer templates, PDF & Word download. Free, in your browser.", icon:"M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z", tag:"New · Free"},
  {id:"merge", name:"Merge PDF", desc:"Combine multiple PDFs into one, in your order.", icon:"M4 7h13M4 12h13M4 17h9", tag:"Most popular"},
- {id:"compress", name:"Compress PDF", desc:"Shrink a PDF — or hit an exact size: 100 KB, 200 KB, 500 KB, 1 MB.", icon:"M12 3v10m0 0l-4-4m4 4l4-4M4 19h16", tag:"Exact-size"},
+ {id:"compress", name:"Compress PDF", desc:"Shrink a PDF — or hit an exact size: 50 KB, 100 KB, 200 KB, 500 KB, 1 MB.", icon:"M12 3v10m0 0l-4-4m4 4l4-4M4 19h16", tag:"Exact-size"},
  {id:"jpg2pdf", name:"JPG to PDF", desc:"Turn JPG, PNG or WebP images into one clean PDF.", icon:"M5 4h14v16H5zM9 14l2-3 2 2 2-3 2 4", tag:"High demand"},
  {id:"pdf2img", name:"PDF to JPG / PNG", desc:"Export every page of a PDF as images, in one ZIP.", icon:"M5 4h14v16H5zM8 9h8M8 13h5", tag:"Easy"},
  {id:"split", name:"Split PDF", desc:"Extract a page range, or save every page as its own PDF.", icon:"M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5", tag:"Easy"},
@@ -869,7 +869,7 @@ $("#go-merge").onclick = async ()=>{
 let compTarget = 200*1024;
 panel("compress", dropHTML("in-comp","application/pdf",false,"Add one PDF to compress") +
  '<div class="row"><label class="fld"><span>Target size</span><div class="chips" id="compChips">'+
- '<button class="chip" data-kb="100">100 KB</button><button class="chip sel" data-kb="200">200 KB</button><button class="chip" data-kb="500">500 KB</button><button class="chip" data-kb="1024">1 MB</button><button class="chip" data-kb="0">Balanced (no target)</button></div></label></div>'+
+ '<button class="chip" data-kb="50">50 KB</button><button class="chip" data-kb="100">100 KB</button><button class="chip sel" data-kb="200">200 KB</button><button class="chip" data-kb="500">500 KB</button><button class="chip" data-kb="1024">1 MB</button><button class="chip" data-kb="0">Balanced (no target)</button></div></label></div>'+
  '<p style="color:var(--muted);font-size:13px;margin:0">Pages are re-rendered as optimised images and quality is adjusted until the file is at or under your target. Best for scanned &amp; photo-heavy PDFs and for portal/form uploads with a size limit.</p>'+
  '<div class="row"><button class="btn" id="go-comp">Compress PDF</button></div><div class="result" id="compResult"></div>');
 wireDrop("in-comp");
@@ -899,7 +899,7 @@ $("#go-comp").onclick = async ()=>{
       status(st,"Compressing (balanced quality)…","work");
       bytes=await buildCompressed(f,1.6,0.62); label="balanced quality";
     } else {
-      const attempts=[{s:1.7,q:.72},{s:1.5,q:.55},{s:1.3,q:.42},{s:1.1,q:.3},{s:.9,q:.2}];
+      const attempts=[{s:1.7,q:.72},{s:1.5,q:.55},{s:1.3,q:.42},{s:1.1,q:.3},{s:.9,q:.2},{s:.75,q:.15},{s:.6,q:.1}];
       for(let i=0;i<attempts.length;i++){
         status(st,"Compressing… attempt "+(i+1)+" of "+attempts.length+" (target "+fmt(compTarget)+")","work");
         bytes=await buildCompressed(f,attempts[i].s,attempts[i].q);
@@ -1441,7 +1441,7 @@ function analyzeResume(rawText, jobDesc){
   const hasEmail = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(text);
   const hasPhone = /(\+\d[\d\s\-()]{7,}\d|03\d{2}[-.\s]?\d{7}|\b\d{3}[-.\s]\d{3}[-.\s]\d{4}\b)/.test(text);
   const hasLinked = /linkedin\.com\/in\/[a-z0-9\-_]+/i.test(text);
-  const hasLoc = /[A-Z][a-z]{2,},\s*[A-Z][a-z]{2,}/.test(headerText);
+  const hasLoc = /[A-Z][a-z]{2,},\s*(?:[A-Z]{2}\b|[A-Z][a-z]{2,})/.test(headerText);
   const missingC = [];
   if(!hasEmail) missingC.push("email address");
   if(!hasPhone) missingC.push("phone number");
