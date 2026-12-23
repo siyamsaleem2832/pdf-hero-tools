@@ -433,6 +433,47 @@ a.card{text-decoration:none}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to delete a page from a PDF (free, no upload)",
+  "description": "Delete a page from a PDF free in your browser: drop the file, tap the ✕ on the page thumbnail, export the clean PDF — no sign-up, no upload, original untouched.",
+  "url": "https://pdfherotools.com/guides/delete-page-from-pdf/",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Open Organize PDF on PDF Hero Tools. No sign-up and no app — it works in any modern browser, on a computer or a phone, and the tool is ready at the bottom of this page too."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Drop your PDF on the big red + or tap it to browse and pick the file. The tool reads it on your device and shows every page as a thumbnail, labelled Page 1, Page 2, and so on. Your document is never uploaded to a server."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Find the page you want gone and tap the ✕ under its thumbnail. The thumbnail fades and is labelled “removed”, so you can see exactly what will be left out. Repeat for every page you want to delete — one page or ten, each gets its own ✕."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Changed your mind? Tap Restore under a faded thumbnail and the page comes back. Nothing is final until you export, so check the faded pages once more before you finish. While you are here you can also fix a sideways page with the ↻ button or move a page with the ← and → arrows."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Tap Export organized PDF. The tool builds a new PDF with only the pages you kept, in the order shown, and downloads it with “-organized” added to the file name. You must keep at least one page — a PDF with no pages cannot be exported."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 6,
+      "text": "Open the downloaded file and flip through it once: page count right, no blank page hiding at the end, first and last pages correct. Your original PDF is untouched, so if anything looks wrong, just run it again."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
     {
@@ -503,7 +544,7 @@ a.card{text-decoration:none}
 <details><summary>Is my PDF uploaded to a server?</summary><p>No. The pages are read and rebuilt entirely in your browser, so application bundles, ID copies, and signed forms never leave your device.</p></details>
 <h2>Try it yourself</h2>
 <p>Open the tool this guide uses and try it with your own file — free, no sign-up, and your file never leaves your device.</p>
-<ul><li><a href="/organize-pdf/">Organize PDF</a></li><li><a href="/split-pdf/">Split PDF</a></li><li><a href="/merge-pdf/">Merge PDF</a></li></ul>
+<ul><li><a href="/organize-pdf/">Organize PDF</a></li><li><a href="/split-pdf/">Split PDF</a></li><li><a href="/merge-pdf/">Merge PDF</a></li><li><a href="/delete-pages-from-pdf/">Delete Pages from PDF</a></li><li><a href="/rotate-pdf-page/">Rotate PDF Page</a></li></ul>
 <h2>Related guides</h2><ul><li><a href="/guides/extract-pages-from-pdf/">How to Extract Pages from a PDF (One Page or a Range)</a></li><li><a href="/guides/split-pdf-into-separate-files/">How to Split a PDF Into Separate Files</a></li></ul>
 <p><a href="/guides/"><b>&larr; All guides</b></a> &nbsp;·&nbsp; <a href="/#tools"><b>All 16 free tools &rarr;</b></a></p>
 </div></section>
@@ -731,7 +772,7 @@ const TOOLS = [
  {id:"cvreview", name:"CV Review", desc:"Section-by-section CV feedback with example fixes — free, in your browser.", icon:"M4 5h16v14H4zM8 9h8M8 13h8", tag:"New · Free"},
  {id:"atsbuilder", name:"ATS Resume Builder", desc:"Build a professional ATS-friendly resume from a form — 4 designer templates, PDF & Word download. Free, in your browser.", icon:"M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z", tag:"New · Free"},
  {id:"merge", name:"Merge PDF", desc:"Combine multiple PDFs into one, in your order.", icon:"M4 7h13M4 12h13M4 17h9", tag:"Most popular"},
- {id:"compress", name:"Compress PDF", desc:"Shrink a PDF — or hit an exact size: 100 KB, 200 KB, 500 KB, 1 MB.", icon:"M12 3v10m0 0l-4-4m4 4l4-4M4 19h16", tag:"Exact-size"},
+ {id:"compress", name:"Compress PDF", desc:"Shrink a PDF — or hit an exact size: 50 KB, 100 KB, 200 KB, 500 KB, 1 MB.", icon:"M12 3v10m0 0l-4-4m4 4l4-4M4 19h16", tag:"Exact-size"},
  {id:"jpg2pdf", name:"JPG to PDF", desc:"Turn JPG, PNG or WebP images into one clean PDF.", icon:"M5 4h14v16H5zM9 14l2-3 2 2 2-3 2 4", tag:"High demand"},
  {id:"pdf2img", name:"PDF to JPG / PNG", desc:"Export every page of a PDF as images, in one ZIP.", icon:"M5 4h14v16H5zM8 9h8M8 13h5", tag:"Easy"},
  {id:"split", name:"Split PDF", desc:"Extract a page range, or save every page as its own PDF.", icon:"M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5", tag:"Easy"},
