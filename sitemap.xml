@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pdfherotools.com/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/word-to-pdf/</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://pdfherotools.com/ats-resume-checker/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/cv-review/</loc>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://pdfherotools.com/merge-pdf/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/compress-pdf/</loc>
@@ -42,31 +42,31 @@
   </url>
   <url>
     <loc>https://pdfherotools.com/split-pdf/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/organize-pdf/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/watermark-pdf/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/compress-image/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/resize-image/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/convert-image/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/remove-background/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/split-pdf-into-multiple-files/</loc>
@@ -78,7 +78,7 @@
   </url>
   <url>
     <loc>https://pdfherotools.com/compress-photo-to-50kb/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/png-to-pdf/</loc>
@@ -93,12 +93,36 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
+    <loc>https://pdfherotools.com/compress-signature-to-20kb/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://pdfherotools.com/compress-image-to-100kb/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://pdfherotools.com/jpg-to-png/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://pdfherotools.com/webp-to-png/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://pdfherotools.com/delete-pages-from-pdf/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://pdfherotools.com/rotate-pdf-page/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
     <loc>https://pdfherotools.com/guides/</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/compress-pdf-to-100kb/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/compress-pdf-to-200kb/</loc>
@@ -114,11 +138,11 @@
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/extract-pages-from-pdf/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/convert-jpg-to-pdf-iphone-android/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/compress-scanned-pdf/</loc>
@@ -134,15 +158,15 @@
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/compress-pdf-below-100kb/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/scanned-pdf-to-jpg/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/delete-page-from-pdf/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/add-watermark-to-pdf/</loc>
@@ -150,15 +174,15 @@
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/reduce-photo-to-100kb/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/compress-png-to-100kb/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/resize-image-for-passport-photo/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/resize-image-for-instagram/</loc>
