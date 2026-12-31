@@ -118,7 +118,7 @@
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://pdfherotools.com/guides/compress-pdf-to-100kb/</loc>
@@ -235,5 +235,9 @@
   <url>
     <loc>https://pdfherotools.com/guides/compress-image-to-50kb/</loc>
     <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pdfherotools.com/guides/how-to-compress-pdf-to-50kb/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
 </urlset>
