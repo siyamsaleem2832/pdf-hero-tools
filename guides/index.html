@@ -513,6 +513,40 @@ a.card{text-decoration:none}
     </div>
   </section>
 
+  <!-- ================= DISCLAIMER ================= -->
+  <section class="section pageview" id="page-disclaimer">
+    <a class="backlink" href="#top" data-home>← Back to tools</a>
+    <div class="prose">
+      <h2>Disclaimer</h2>
+      <p class="updated">Last updated: 1 January 2027</p>
+      <p>PDF Hero Tools provides free browser-based tools and how-to guides for general information and everyday document jobs. Everything on this site is provided “as is”, without any guarantee that a tool’s output will be accepted by a particular employer, university, government portal, or other organisation.</p>
+      <h3>Check your output</h3>
+      <p>Always open and check a converted, compressed, or edited file before you submit it anywhere important, and keep your original file. Exact size limits, photo dimensions, and document rules differ between organisations — confirm the requirement on the form or portal you are applying to, not only in our guides.</p>
+      <h3>Resume tools</h3>
+      <p>The ATS Resume Checker score and CV Review feedback are guidance based on common resume-screening checks. They are not a guarantee of passing any employer’s applicant tracking system or of being shortlisted or hired.</p>
+      <h3>External links</h3>
+      <p>Guides may link to other websites for reference. We do not control those sites and are not responsible for their content or policies.</p>
+      <h3>Contact</h3>
+      <p>Found something wrong in a guide? Please tell us through the <a href="#contact">Contact page</a> and we will fix it.</p>
+    </div>
+  </section>
+
+  <!-- ================= COOKIE POLICY ================= -->
+  <section class="section pageview" id="page-cookies">
+    <a class="backlink" href="#top" data-home>← Back to tools</a>
+    <div class="prose">
+      <h2>Cookie Policy</h2>
+      <p class="updated">Last updated: 1 January 2027</p>
+      <p>This page explains the cookies and similar storage PDF Hero Tools uses. The short version: the tools themselves need no cookies and your files are never uploaded or stored.</p>
+      <h3>Analytics cookies</h3>
+      <p>We use Google Analytics to understand how many people visit, which pages and tools are used, and which countries visitors come from. Google Analytics sets cookies in your browser for this measurement. It does not receive the content of any file you process with our tools.</p>
+      <h3>Your choices</h3>
+      <p>You can block or delete cookies in your browser settings at any time; every tool on this site will still work. You can also use Google’s Analytics opt-out add-on for your browser if you prefer not to be measured.</p>
+      <h3>Changes</h3>
+      <p>If we add advertising or any new service that sets cookies, we will update this page and our <a href="#privacy">Privacy Policy</a> first.</p>
+    </div>
+  </section>
+
   <!-- ================= ABOUT ================= -->
   <section class="section pageview" id="page-about">
     <a class="backlink" href="#top" data-home>← Back to tools</a>
@@ -642,12 +676,14 @@ a.card{text-decoration:none}
       <li><a href="#contact">Contact</a></li>
       <li><a href="#privacy">Privacy Policy</a></li>
       <li><a href="#terms">Terms of Service</a></li>
+      <li><a href="#disclaimer">Disclaimer</a></li>
+      <li><a href="#cookies">Cookie Policy</a></li>
     </ul></div>
     <div><b>Contact</b><ul class="flinks">
       <li><a href="#contact">Contact page</a></li>
     </ul></div>
   </div>
-  <p style="margin-top:24px;font-size:12px;color:#8494ad">© 2026 PDF Hero Tools · PDFHeroTools.com — free PDF &amp; image tools that run in your browser.</p>
+  <p style="margin-top:24px;font-size:12px;color:#8494ad">© 2026–2027 PDF Hero Tools · PDFHeroTools.com — free PDF &amp; image tools that run in your browser.</p>
 </div></footer>
 
 <script>
@@ -707,7 +743,7 @@ document.querySelectorAll("[data-open-tool]").forEach(a=>{
   });
 });
 /* ---------- Sub-page routing (Privacy / Terms / About / Contact) ---------- */
-const PAGES = ["privacy","terms","about","contact"];
+const PAGES = ["privacy","terms","disclaimer","cookies","about","contact"];
 function showPage(name){
   const isPage = PAGES.includes(name);
   document.getElementById("homeView").style.display = isPage ? "none" : "";
